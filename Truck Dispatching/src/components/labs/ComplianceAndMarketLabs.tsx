@@ -9,6 +9,7 @@ import {
   DollarSign,
   ChevronDown,
 } from 'lucide-react';
+import { GlossaryText } from '../GlossaryPopup';
 import {
   ResponsiveContainer,
   AreaChart,
@@ -440,13 +441,13 @@ export const UsMarketMapLab: React.FC = () => {
                   </div>
                   <div className="bg-white/90 dark:bg-slate-800/90 rounded-lg p-3 border border-slate-200/70 dark:border-slate-700">
                     <div className="font-bold text-slate-500 dark:text-slate-400 uppercase text-[11px] mb-0.5">Primary Commodities</div>
-                    <div className="text-slate-800 dark:text-slate-200">{reg.commodities}</div>
+                    <div className="text-slate-800 dark:text-slate-200"><GlossaryText text={reg.commodities} /></div>
                   </div>
                   <div className="bg-white/90 dark:bg-slate-800/90 rounded-lg p-3 border border-slate-200/70 dark:border-slate-700">
                     <div className="font-bold text-emerald-700 dark:text-emerald-400 uppercase text-[11px] mb-0.5 flex items-center gap-1">
                       <DollarSign className="w-3.5 h-3.5" /> Pro Dispatcher Playbook
                     </div>
-                    <div className="text-slate-800 dark:text-slate-200 font-medium">{reg.dispatchTip}</div>
+                    <div className="text-slate-800 dark:text-slate-200 font-medium"><GlossaryText text={reg.dispatchTip} /></div>
                   </div>
                 </div>
               )}
@@ -506,13 +507,13 @@ export const UsMarketMapLab: React.FC = () => {
           </div>
           <div>
             <div className="font-bold text-slate-500 dark:text-slate-400 uppercase text-[11px] mb-1">Primary Commodities</div>
-            <div className="text-slate-800 dark:text-slate-200">{activeRegion.commodities}</div>
+            <div className="text-slate-800 dark:text-slate-200"><GlossaryText text={activeRegion.commodities} /></div>
           </div>
           <div>
             <div className="font-bold text-emerald-700 dark:text-emerald-400 uppercase text-[11px] mb-1 flex items-center gap-1">
               <DollarSign className="w-3.5 h-3.5" /> Pro Dispatcher Playbook
             </div>
-            <div className="text-slate-800 dark:text-slate-200 font-medium">{activeRegion.dispatchTip}</div>
+            <div className="text-slate-800 dark:text-slate-200 font-medium"><GlossaryText text={activeRegion.dispatchTip} /></div>
           </div>
         </div>
       </div>

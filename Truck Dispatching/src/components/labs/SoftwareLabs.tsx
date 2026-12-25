@@ -10,6 +10,7 @@ import {
   Sparkles,
   ChevronDown,
 } from 'lucide-react';
+import { GlossaryText } from '../GlossaryPopup';
 
 interface MockLoad {
   id: string;
@@ -295,7 +296,7 @@ export const MockLoadBoardLab: React.FC = () => {
                   </div>
 
                   <p className="text-xs text-slate-600 dark:text-slate-300">
-                    <strong>Broker Notes:</strong> {load.notes}
+                    <strong>Broker Notes:</strong> <GlossaryText text={load.notes} />
                   </p>
 
                   <button
@@ -320,7 +321,7 @@ export const MockLoadBoardLab: React.FC = () => {
                       ) : (
                         <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
                       )}
-                      <span>{load.feedback}</span>
+                      <span><GlossaryText text={load.feedback} /></span>
                     </div>
                   )}
                 </div>
@@ -440,7 +441,7 @@ export const MockLoadBoardLab: React.FC = () => {
           </div>
         </div>
         <p className="text-xs text-slate-600 dark:text-slate-300">
-          <strong>Broker Notes:</strong> {selected.notes}
+          <strong>Broker Notes:</strong> <GlossaryText text={selected.notes} />
         </p>
 
         {pickedIds.includes(selected.id) && (
@@ -456,7 +457,7 @@ export const MockLoadBoardLab: React.FC = () => {
             ) : (
               <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
             )}
-            <span>{selected.feedback}</span>
+            <span><GlossaryText text={selected.feedback} /></span>
           </div>
         )}
       </div>
@@ -566,7 +567,7 @@ export const MockTmsBoardLab: React.FC = () => {
                   Status: {st.name}
                 </div>
                 <div className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
-                  Action: {st.action}
+                  Action: <GlossaryText text={st.action} />
                 </div>
               </div>
 

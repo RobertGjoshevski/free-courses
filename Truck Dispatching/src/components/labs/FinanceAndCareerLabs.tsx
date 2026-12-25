@@ -7,6 +7,7 @@ import {
   Briefcase,
   Building,
 } from 'lucide-react';
+import { GlossaryText } from '../GlossaryPopup';
 import {
   ResponsiveContainer,
   BarChart,
@@ -173,7 +174,7 @@ export const ScamDetectorLab: React.FC = () => {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <div className="text-sm font-bold text-slate-900 dark:text-white">{c.title}</div>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">{c.details}</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 mt-1"><GlossaryText text={c.details} /></p>
                 </div>
                 <div className="flex gap-2 shrink-0">
                   <button
@@ -205,7 +206,7 @@ export const ScamDetectorLab: React.FC = () => {
                   }`}
                 >
                   {correct ? <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" /> : <XCircle className="w-4 h-4 shrink-0 mt-0.5" />}
-                  <span>{c.reason}</span>
+                  <span><GlossaryText text={c.reason} /></span>
                 </div>
               )}
             </div>

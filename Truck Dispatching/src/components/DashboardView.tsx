@@ -174,7 +174,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
           <div className="font-bold text-slate-900 dark:text-white text-sm">Interactive Freight Glossary</div>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Instant searchable dictionary of 36+ US trucking terms, acronyms, and real-world dispatch examples.
+            Instant searchable dictionary of 50 US trucking terms, acronyms, and real-world dispatch examples.
           </p>
         </button>
 

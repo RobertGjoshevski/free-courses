@@ -22,6 +22,7 @@ import { LessonView } from './components/LessonView';
 import { ModuleQuizView } from './components/ModuleQuizView';
 import { FinalExamView } from './components/FinalExamView';
 import { CheatSheetsView, GlossaryView, SettingsView } from './components/ResourcesView';
+import { GlossaryProvider } from './components/GlossaryPopup';
 
 type ActiveView = 'dashboard' | 'lesson' | 'quiz' | 'exam' | 'cheatsheets' | 'glossary' | 'settings';
 
@@ -95,6 +96,7 @@ export function App() {
       : [];
 
   return (
+    <GlossaryProvider onOpenFullGlossary={() => navigateTo('glossary')}>
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
       {/* Top Sticky Navbar */}
       <header className="no-print sticky top-0 z-40 h-16 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 flex items-center justify-between gap-3">
@@ -405,6 +407,7 @@ export function App() {
         </main>
       </div>
     </div>
+    </GlossaryProvider>
   );
 }
 

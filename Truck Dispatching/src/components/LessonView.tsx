@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { CourseModule, CalloutData } from '../types/course';
 import { LabRenderer } from './labs/LabRenderer';
+import { GlossaryText } from './GlossaryPopup';
 
 interface LessonViewProps {
   module: CourseModule;
@@ -71,14 +72,14 @@ const CalloutBox: React.FC<{ callout: CalloutData }> = ({ callout }) => {
         <div className="space-y-1.5 flex-1">
           <div className={`font-extrabold text-sm ${styles.title}`}>{callout.title}</div>
           <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line">
-            {callout.body}
+            <GlossaryText text={callout.body} />
           </p>
           {callout.bullets && (
             <ul className="space-y-1 pt-1 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
               {callout.bullets.map((b, i) => (
                 <li key={i} className="flex items-start gap-2">
                   <span className="font-bold">•</span>
-                  <span>{b}</span>
+                  <span><GlossaryText text={b} /></span>
                 </li>
               ))}
             </ul>
@@ -211,7 +212,12 @@ export const LessonView: React.FC<LessonViewProps> = ({
               <Clock className="w-3.5 h-3.5" /> {lesson.duration} read + interactive practice
             </div>
             <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">{lesson.title}</h2>
-            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{lesson.summary}</p>
+            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <GlossaryText text={lesson.summary} />
+            </p>
+            <p className="text-[11px] font-medium text-sky-700 dark:text-sky-400">
+              Tip: Tap any <span className="underline decoration-dotted decoration-2 underline-offset-2 font-bold">underlined freight term</span> (like POA, Rate Con, or DAT) for an instant definition.
+            </p>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
@@ -287,7 +293,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
                 className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-200 bg-white/80 dark:bg-slate-900/70 p-3 rounded-xl border border-slate-200/70 dark:border-slate-700"
               >
                 <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" style={{ color: module.theme.hex }} />
-                <span className="leading-relaxed">{kt}</span>
+                <span className="leading-relaxed"><GlossaryText text={kt} /></span>
               </div>
             ))}
           </div>
@@ -307,7 +313,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
 
               {sec.paragraphs?.map((p, pIdx) => (
                 <p key={pIdx} className="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
-                  {p}
+                  <GlossaryText text={p} />
                 </p>
               ))}
 
@@ -323,8 +329,8 @@ export const LessonView: React.FC<LessonViewProps> = ({
                         style={{ backgroundColor: module.theme.hex }}
                       />
                       <div className="text-xs sm:text-sm leading-relaxed">
-                        <strong className="text-slate-900 dark:text-white">{b.label}: </strong>
-                        <span className="text-slate-700 dark:text-slate-300">{b.detail}</span>
+                        <strong className="text-slate-900 dark:text-white"><GlossaryText text={b.label} />: </strong>
+                        <span className="text-slate-700 dark:text-slate-300"><GlossaryText text={b.detail} /></span>
                       </div>
                     </div>
                   ))}
@@ -340,7 +346,9 @@ export const LessonView: React.FC<LessonViewProps> = ({
                       style={{ borderTopWidth: '3px', borderTopColor: module.theme.hex }}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <h4 className="font-extrabold text-sm text-slate-900 dark:text-white">{card.title}</h4>
+                        <h4 className="font-extrabold text-sm text-slate-900 dark:text-white">
+                          <GlossaryText text={card.title} />
+                        </h4>
                         {card.badge && (
                           <span
                             className="text-[10px] font-extrabold px-2 py-0.5 rounded-full text-white shrink-0"
@@ -353,7 +361,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
                       <ul className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
                         {card.points.map((pt, ptIdx) => (
                           <li key={ptIdx} className="leading-relaxed">
-                            • {pt}
+                            • <GlossaryText text={pt} />
                           </li>
                         ))}
                       </ul>
@@ -372,7 +380,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
                             key={hIdx}
                             className="py-3 px-4 font-extrabold text-slate-900 dark:text-white whitespace-nowrap"
                           >
-                            {h}
+                            <GlossaryText text={h} />
                           </th>
                         ))}
                       </tr>
@@ -389,7 +397,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
                                   : 'text-slate-700 dark:text-slate-300'
                               }`}
                             >
-                              {cell}
+                              <GlossaryText text={cell} />
                             </td>
                           ))}
                         </tr>
@@ -413,13 +421,15 @@ export const LessonView: React.FC<LessonViewProps> = ({
                         {st.step}
                       </div>
                       <div className="space-y-1">
-                        <div className="font-extrabold text-sm text-slate-900 dark:text-white">{st.title}</div>
+                        <div className="font-extrabold text-sm text-slate-900 dark:text-white">
+                          <GlossaryText text={st.title} />
+                        </div>
                         <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                          {st.detail}
+                          <GlossaryText text={st.detail} />
                         </p>
                         {st.proTip && (
                           <div className="text-xs font-semibold text-amber-700 dark:text-amber-400 pt-1">
-                            💡 Pro Tip: {st.proTip}
+                            💡 Pro Tip: <GlossaryText text={st.proTip} />
                           </div>
                         )}
                       </div>

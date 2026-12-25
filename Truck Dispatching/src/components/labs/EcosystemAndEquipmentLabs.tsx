@@ -12,6 +12,7 @@ import {
   ArrowRight,
   ChevronDown,
 } from 'lucide-react';
+import { GlossaryText } from '../GlossaryPopup';
 
 interface EcosystemNode {
   id: string;
@@ -175,7 +176,7 @@ export const EcosystemFlowLab: React.FC = () => {
                     <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1">
                       Money Flow
                     </div>
-                    <p className="text-slate-700 dark:text-slate-200 text-xs leading-relaxed">{node.moneyFlow}</p>
+                    <p className="text-slate-700 dark:text-slate-200 text-xs leading-relaxed"><GlossaryText text={node.moneyFlow} /></p>
                   </div>
                   <div className="bg-white/90 dark:bg-slate-800/90 rounded-lg p-3 border border-slate-200/70 dark:border-slate-700">
                     <div className="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1">
@@ -183,7 +184,7 @@ export const EcosystemFlowLab: React.FC = () => {
                     </div>
                     <ul className="space-y-1 text-xs text-slate-700 dark:text-slate-200">
                       {node.documents.map((doc) => (
-                        <li key={doc}>• {doc}</li>
+                        <li key={doc}>• <GlossaryText text={doc} /></li>
                       ))}
                     </ul>
                   </div>
@@ -191,7 +192,7 @@ export const EcosystemFlowLab: React.FC = () => {
                     <div className="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-1">
                       Pro Insider Note
                     </div>
-                    <p className="text-slate-700 dark:text-slate-200 text-xs leading-relaxed">{node.proNote}</p>
+                    <p className="text-slate-700 dark:text-slate-200 text-xs leading-relaxed"><GlossaryText text={node.proNote} /></p>
                   </div>
                 </div>
               )}
@@ -269,7 +270,7 @@ export const EcosystemFlowLab: React.FC = () => {
             <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1">
               Money Flow
             </div>
-            <p className="text-slate-700 dark:text-slate-200 text-xs leading-relaxed">{selected.moneyFlow}</p>
+            <p className="text-slate-700 dark:text-slate-200 text-xs leading-relaxed"><GlossaryText text={selected.moneyFlow} /></p>
           </div>
           <div className="bg-white/80 dark:bg-slate-800/80 rounded-lg p-3 border border-slate-200/70 dark:border-slate-700">
             <div className="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1">
@@ -277,7 +278,7 @@ export const EcosystemFlowLab: React.FC = () => {
             </div>
             <ul className="space-y-1 text-xs text-slate-700 dark:text-slate-200">
               {selected.documents.map((doc) => (
-                <li key={doc}>• {doc}</li>
+                <li key={doc}>• <GlossaryText text={doc} /></li>
               ))}
             </ul>
           </div>
@@ -285,7 +286,7 @@ export const EcosystemFlowLab: React.FC = () => {
             <div className="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-1">
               Pro Insider Note
             </div>
-            <p className="text-slate-700 dark:text-slate-200 text-xs leading-relaxed">{selected.proNote}</p>
+            <p className="text-slate-700 dark:text-slate-200 text-xs leading-relaxed"><GlossaryText text={selected.proNote} /></p>
           </div>
         </div>
       </div>
@@ -309,7 +310,7 @@ export const EcosystemFlowLab: React.FC = () => {
                 className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-medium">{sc.text}</p>
+                  <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-medium"><GlossaryText text={sc.text} /></p>
                   <div className="flex gap-2 shrink-0">
                     <button
                       type="button"
@@ -349,7 +350,7 @@ export const EcosystemFlowLab: React.FC = () => {
                       <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                     )}
                     <span>
-                      <strong>{correct ? 'Spot on!' : 'Watch out!'}</strong> {sc.reason}
+                      <strong>{correct ? 'Spot on!' : 'Watch out!'}</strong> <GlossaryText text={sc.reason} />
                     </span>
                   </div>
                 )}

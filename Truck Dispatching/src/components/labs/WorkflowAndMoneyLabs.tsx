@@ -8,6 +8,7 @@ import {
   Award,
   TrendingUp,
 } from 'lucide-react';
+import { GlossaryText } from '../GlossaryPopup';
 import {
   ResponsiveContainer,
   BarChart,
@@ -151,7 +152,7 @@ export const RateConAuditGame: React.FC = () => {
                       {item.label}
                     </div>
                     <div className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white mt-0.5">
-                      {item.value}
+                      <GlossaryText text={item.value} />
                     </div>
                   </div>
                   {revealed && (
@@ -170,7 +171,7 @@ export const RateConAuditGame: React.FC = () => {
                       item.isTrap ? 'text-rose-800 dark:text-rose-200' : 'text-emerald-800 dark:text-emerald-200'
                     }`}
                   >
-                    {item.explanation}
+                    <GlossaryText text={item.explanation} />
                   </p>
                 )}
               </button>
@@ -568,7 +569,7 @@ export const NegotiationSimulator: React.FC = () => {
         <div className="text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-1">
           Broker (Apex Freight — Live Call)
         </div>
-        <p className="text-sm leading-relaxed">{node.brokerLine}</p>
+        <p className="text-sm leading-relaxed"><GlossaryText text={node.brokerLine} /></p>
       </div>
 
       {/* Choices or Final Verdict */}
@@ -603,7 +604,7 @@ export const NegotiationSimulator: React.FC = () => {
             <Award className="w-5 h-5" />
             Negotiation Result: {node.rating} ({node.currentOffer > 0 ? `$${node.currentOffer.toLocaleString()} booked` : 'No Deal'})
           </div>
-          <p className="text-xs sm:text-sm leading-relaxed">{node.summary}</p>
+          <p className="text-xs sm:text-sm leading-relaxed"><GlossaryText text={node.summary || ''} /></p>
           <button
             type="button"
             onClick={restart}
