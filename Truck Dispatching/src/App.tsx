@@ -185,7 +185,7 @@ export function App() {
       </header>
 
       <div className="max-w-[1600px] mx-auto flex relative">
-        {/* Color-Coded Left Sidebar */}
+        {/* Left Sidebar */}
         <aside
           className={`no-print fixed lg:sticky top-16 left-0 z-30 h-[calc(100vh-4rem)] w-72 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 overflow-y-auto p-4 space-y-5 transition-transform duration-200 ${
             mobileMenuOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full lg:translate-x-0'
@@ -228,10 +228,10 @@ export function App() {
             </button>
           </div>
 
-          {/* 10 Color-Coded Modules */}
+          {/* Course Modules */}
           <div className="space-y-1.5">
             <div className="px-3 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-              10 Color-Coded Modules
+              Course Modules (10)
             </div>
             {COURSE_MODULES.map((mod) => {
               const isSelected = (view === 'lesson' || view === 'quiz') && activeModuleId === mod.id;
