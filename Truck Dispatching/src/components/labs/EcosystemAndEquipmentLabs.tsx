@@ -10,6 +10,7 @@ import {
   ShieldAlert,
   Scale,
   ArrowRight,
+  ChevronDown,
 } from 'lucide-react';
 
 interface EcosystemNode {
@@ -107,11 +108,11 @@ export const EcosystemFlowLab: React.FC = () => {
   const selected = ECOSYSTEM_NODES.find((n) => n.id === selectedId) || ECOSYSTEM_NODES[2];
 
   return (
-    <div className="rounded-2xl border border-sky-200 dark:border-sky-800/60 bg-white dark:bg-slate-900 p-5 md:p-6 shadow-sm space-y-6">
+    <div className="rounded-2xl border border-sky-200 dark:border-sky-800/60 bg-white dark:bg-slate-900 p-4 sm:p-6 shadow-sm space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
-            Interactive Lab · Click Any Role
+            Interactive Lab · Tap Any Role to Inspect
           </span>
           <h4 className="text-lg font-bold text-slate-900 dark:text-white">
             US Freight Ecosystem & Money-Flow Explorer
@@ -122,10 +123,87 @@ export const EcosystemFlowLab: React.FC = () => {
         </span>
       </div>
 
-      {/* Clickable 5-step chain */}
-      <div className="grid grid-cols-1 sm:grid-cols-5 gap-2 items-stretch">
-        {ECOSYSTEM_NODES.map((node, idx) => {
+      {/* Mobile: Inline Accordion Cards (details expand directly under the tapped role) */}
+      <div className="sm:hidden space-y-2.5">
+        {ECOSYSTEM_NODES.map((node) => {
           const active = node.id === selectedId;
+          return (
+            <div
+              key={node.id}
+              className={`rounded-xl border-2 overflow-hidden transition-all ${
+                active ? 'shadow-md' : 'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40'
+              }`}
+              style={
+                active
+                  ? {
+                      borderColor: node.color,
+                      backgroundColor: `${node.color}0D`,
+                    }
+                  : undefined
+              }
+            >
+              <button
+                type="button"
+                aria-expanded={active}
+                onClick={() => setSelectedId(active ? '' : node.id)}
+                className="w-full text-left p-3.5 flex items-center gap-3 cursor-pointer"
+              >
+                <div
+                  className="w-9 h-9 rounded-lg flex items-center justify-center text-white shrink-0"
+                  style={{ backgroundColor: node.color }}
+                >
+                  {node.icon}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-sm font-bold text-slate-900 dark:text-white leading-snug">
+                    {node.role}
+                  </div>
+                  <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    {node.subtitle}
+                  </div>
+                </div>
+                <ChevronDown
+                  className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${
+                    active ? 'rotate-180 text-slate-700 dark:text-white' : ''
+                  }`}
+                />
+              </button>
+
+              {active && (
+                <div className="px-3.5 pb-3.5 pt-1 space-y-2.5 border-t border-slate-200/70 dark:border-slate-700/70 animate-fade-in">
+                  <div className="bg-white/90 dark:bg-slate-800/90 rounded-lg p-3 border border-slate-200/70 dark:border-slate-700">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1">
+                      Money Flow
+                    </div>
+                    <p className="text-slate-700 dark:text-slate-200 text-xs leading-relaxed">{node.moneyFlow}</p>
+                  </div>
+                  <div className="bg-white/90 dark:bg-slate-800/90 rounded-lg p-3 border border-slate-200/70 dark:border-slate-700">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1">
+                      Key Paperwork
+                    </div>
+                    <ul className="space-y-1 text-xs text-slate-700 dark:text-slate-200">
+                      {node.documents.map((doc) => (
+                        <li key={doc}>• {doc}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="bg-white/90 dark:bg-slate-800/90 rounded-lg p-3 border border-slate-200/70 dark:border-slate-700">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-1">
+                      Pro Insider Note
+                    </div>
+                    <p className="text-slate-700 dark:text-slate-200 text-xs leading-relaxed">{node.proNote}</p>
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Desktop/Tablet: Horizontal 5-step chain + detail panel */}
+      <div className="hidden sm:grid sm:grid-cols-5 gap-2 items-stretch">
+        {ECOSYSTEM_NODES.map((node, idx) => {
+          const active = node.id === selected.id;
           return (
             <div key={node.id} className="flex items-center gap-1">
               <button
@@ -159,16 +237,16 @@ export const EcosystemFlowLab: React.FC = () => {
                 </div>
               </button>
               {idx < ECOSYSTEM_NODES.length - 1 && (
-                <ArrowRight className="hidden sm:block w-4 h-4 text-slate-400 shrink-0" />
+                <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
               )}
             </div>
           );
         })}
       </div>
 
-      {/* Selected Detail Panel */}
+      {/* Desktop/Tablet Selected Detail Panel */}
       <div
-        className="rounded-xl p-4 md:p-5 border transition-all"
+        className="hidden sm:block rounded-xl p-4 md:p-5 border transition-all"
         style={{
           borderColor: `${selected.color}55`,
           backgroundColor: `${selected.color}0D`,
@@ -347,8 +425,29 @@ export const AxleWeightSimulator: React.FC = () => {
         </span>
       </div>
 
-      {/* Equipment Selector */}
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+      {/* Mobile Sticky Live Axle Summary */}
+      <div
+        className={`sm:hidden sticky top-[4.25rem] z-20 -mx-1 px-3 py-2.5 rounded-xl border shadow-md backdrop-blur-md flex items-center justify-between gap-2 text-xs ${
+          isLegal
+            ? 'bg-emerald-950/90 border-emerald-500/50 text-emerald-100'
+            : 'bg-rose-950/95 border-rose-500/60 text-rose-100'
+        }`}
+      >
+        <div className="min-w-0">
+          <div className="font-extrabold truncate">
+            {isLegal ? 'LEGAL' : 'OVERWEIGHT'} · {grossWeight.toLocaleString()} lbs
+          </div>
+          <div className="text-[11px] opacity-85 truncate">
+            Drives {(driveWeight / 1000).toFixed(1)}k · Tandems {(tandemWeight / 1000).toFixed(1)}k · {spec.name}
+          </div>
+        </div>
+        <span className="shrink-0 font-mono text-[11px] font-bold px-2 py-0.5 rounded-lg bg-white/15">
+          {spec.rpmRange}
+        </span>
+      </div>
+
+      {/* Equipment Selector: single-row horizontal scroll on mobile, 5-col grid on desktop */}
+      <div className="flex sm:grid sm:grid-cols-5 gap-2 overflow-x-auto pb-1 -mx-1 px-1 snap-x">
         {TRAILER_SPECS.map((t) => (
           <button
             key={t.id}
@@ -358,7 +457,7 @@ export const AxleWeightSimulator: React.FC = () => {
               if (t.id === 'hotshot' && cargoWeight > 24000) setCargoWeight(16000);
               if (t.id !== 'hotshot' && cargoWeight < 25000) setCargoWeight(42000);
             }}
-            className={`p-2.5 rounded-xl border text-left transition cursor-pointer ${
+            className={`shrink-0 w-36 sm:w-auto snap-start p-2.5 rounded-xl border text-left transition cursor-pointer ${
               trailerId === t.id
                 ? 'border-orange-500 bg-orange-50 dark:bg-orange-950/40 ring-2 ring-orange-500/20'
                 : 'border-slate-200 dark:border-slate-700 hover:border-orange-300'

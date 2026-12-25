@@ -48,6 +48,18 @@ export const FactoringComparisonLab: React.FC = () => {
         </h4>
       </div>
 
+      {/* Mobile Sticky Live Fee Summary */}
+      <div className="sm:hidden sticky top-[4.25rem] z-20 -mx-1 px-3 py-2.5 rounded-xl border border-teal-500/40 bg-slate-950/92 text-white shadow-md backdrop-blur-md grid grid-cols-2 gap-2 text-center text-xs">
+        <div>
+          <div className="text-[10px] text-teal-300">Factoring ({factorRate}%)</div>
+          <div className="font-extrabold">${factoringAnnualCost.toLocaleString()}/yr</div>
+        </div>
+        <div>
+          <div className="text-[10px] text-amber-300">QuickPay ({quickPayRate}%)</div>
+          <div className="font-extrabold">${quickPayAnnualCost.toLocaleString()}/yr</div>
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl text-xs">
         <div>
           <div className="flex justify-between font-bold mb-1">
@@ -275,6 +287,22 @@ export const AgencyScalingCalculator: React.FC = () => {
           <Building className="w-5 h-5 text-amber-600" />
           Independent Dispatch Income & Scaling Simulator
         </h4>
+      </div>
+
+      {/* Mobile Sticky Live Agency Net Summary */}
+      <div className="sm:hidden sticky top-[4.25rem] z-20 -mx-1 px-3 py-2.5 rounded-xl border border-amber-500/40 bg-slate-950/92 text-white shadow-md backdrop-blur-md grid grid-cols-3 gap-2 text-center text-xs">
+        <div>
+          <div className="text-[10px] text-amber-300">Weekly</div>
+          <div className="font-extrabold">${Math.round(weeklyRev).toLocaleString()}</div>
+        </div>
+        <div>
+          <div className="text-[10px] text-emerald-300">Monthly Net</div>
+          <div className="font-extrabold">${monthlyNet.toLocaleString()}</div>
+        </div>
+        <div>
+          <div className="text-[10px] text-slate-300">Annual Net</div>
+          <div className="font-extrabold">${(annualNet / 1000).toFixed(0)}k</div>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl text-xs">

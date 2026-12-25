@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   FileWarning,
   CheckCircle2,
@@ -246,6 +246,30 @@ export const ProfitRpmCalculator: React.FC = () => {
         </span>
       </div>
 
+      {/* Mobile Sticky Live Profit Summary */}
+      <div
+        className={`sm:hidden sticky top-[4.25rem] z-20 -mx-1 px-3 py-2.5 rounded-xl border shadow-md backdrop-blur-md grid grid-cols-3 gap-2 text-center text-xs ${
+          netProfit >= 450
+            ? 'bg-emerald-950/92 border-emerald-500/50 text-emerald-100'
+            : netProfit > 0
+            ? 'bg-amber-950/92 border-amber-500/50 text-amber-100'
+            : 'bg-rose-950/95 border-rose-500/60 text-rose-100'
+        }`}
+      >
+        <div>
+          <div className="text-[10px] opacity-80">True RPM</div>
+          <div className="font-extrabold">${trueRpm.toFixed(2)}</div>
+        </div>
+        <div>
+          <div className="text-[10px] opacity-80">Break-Even</div>
+          <div className="font-extrabold">${breakEvenRpm.toFixed(2)}</div>
+        </div>
+        <div>
+          <div className="text-[10px] opacity-80">Net Profit</div>
+          <div className="font-extrabold">${Math.round(netProfit).toLocaleString()}</div>
+        </div>
+      </div>
+
       {/* Sliders Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl text-xs">
         <div>
@@ -470,6 +494,7 @@ const NEG_TREE: Record<string, NegNode> = {
 export const NegotiationSimulator: React.FC = () => {
   const [nodeId, setNodeId] = useState<string>('start');
   const [history, setHistory] = useState<{ speaker: 'Broker' | 'You'; text: string }[]>([]);
+  const dialogueRef = useRef<HTMLDivElement>(null);
 
   const node = NEG_TREE[nodeId];
   const gain = node.currentOffer > 0 ? node.currentOffer - 1650 : 0;
@@ -481,6 +506,9 @@ export const NegotiationSimulator: React.FC = () => {
       { speaker: 'You', text: choiceText },
     ]);
     setNodeId(nextId);
+    setTimeout(() => {
+      dialogueRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 60);
   };
 
   const restart = () => {
@@ -536,7 +564,7 @@ export const NegotiationSimulator: React.FC = () => {
       )}
 
       {/* Active Broker Dialogue */}
-      <div className="p-4 rounded-xl bg-slate-900 text-white border border-slate-700">
+      <div ref={dialogueRef} className="p-4 rounded-xl bg-slate-900 text-white border border-slate-700 scroll-mt-24">
         <div className="text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-1">
           Broker (Apex Freight — Live Call)
         </div>

@@ -7,6 +7,7 @@ import {
   TrendingUp,
   Mountain,
   DollarSign,
+  ChevronDown,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -61,6 +62,27 @@ export const HosSimulatorLab: React.FC = () => {
           }`}
         >
           {isLegal ? `LEGAL TRIP (~${estMiles} MI)` : 'HOS VIOLATION DETECTED'}
+        </span>
+      </div>
+
+      {/* Mobile Sticky Live HOS Clocks */}
+      <div
+        className={`sm:hidden sticky top-[4.25rem] z-20 -mx-1 px-3 py-2.5 rounded-xl border shadow-md backdrop-blur-md flex items-center justify-between gap-2 text-xs ${
+          isLegal
+            ? 'bg-emerald-950/90 border-emerald-500/50 text-emerald-100'
+            : 'bg-rose-950/95 border-rose-500/60 text-rose-100'
+        }`}
+      >
+        <div className="min-w-0">
+          <div className="font-extrabold truncate">
+            {isLegal ? `LEGAL (~${estMiles} mi)` : 'HOS VIOLATION'}
+          </div>
+          <div className="text-[11px] opacity-90 truncate">
+            Drive {totalDrive.toFixed(1)}/11h · 14h: {effective14Clock.toFixed(1)}/14h
+          </div>
+        </div>
+        <span className="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-lg bg-white/15">
+          {splitQualifies ? `Split -${dockWaitHrs}h` : 'Std Clock'}
         </span>
       </div>
 
@@ -358,7 +380,7 @@ export const UsMarketMapLab: React.FC = () => {
     <div className="rounded-2xl border border-emerald-200 dark:border-emerald-800/60 bg-white dark:bg-slate-900 p-5 md:p-6 shadow-sm space-y-6">
       <div>
         <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-          Interactive Market Intelligence · Click Any US Freight Region
+          Interactive Market Intelligence · Tap Any US Freight Region
         </span>
         <h4 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
           <MapPin className="w-5 h-5 text-emerald-500" />
@@ -366,10 +388,77 @@ export const UsMarketMapLab: React.FC = () => {
         </h4>
       </div>
 
-      {/* Region Selector Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+      {/* Mobile: Inline Accordion Region Cards (details open right beneath tapped region) */}
+      <div className="sm:hidden space-y-2.5">
         {US_REGIONS.map((reg) => {
           const isSelected = reg.id === activeRegionId;
+          return (
+            <div
+              key={reg.id}
+              className={`rounded-xl border-2 overflow-hidden transition-all ${
+                isSelected
+                  ? 'shadow-md'
+                  : 'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40'
+              }`}
+              style={
+                isSelected
+                  ? { borderColor: reg.statusColor, backgroundColor: `${reg.statusColor}0E` }
+                  : undefined
+              }
+            >
+              <button
+                type="button"
+                aria-expanded={isSelected}
+                onClick={() => setActiveRegionId(isSelected ? '' : reg.id)}
+                className="w-full p-3.5 text-left flex items-start justify-between gap-2 cursor-pointer"
+              >
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2 mb-1">
+                    <span
+                      className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full text-white"
+                      style={{ backgroundColor: reg.statusColor }}
+                    >
+                      {reg.status}
+                    </span>
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-300">{reg.ltr}</span>
+                  </div>
+                  <div className="text-sm font-bold text-slate-900 dark:text-white">{reg.name}</div>
+                  <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Avg RPM: {reg.avgRpm}</div>
+                </div>
+                <ChevronDown
+                  className={`w-4 h-4 text-slate-400 shrink-0 mt-1 transition-transform duration-200 ${
+                    isSelected ? 'rotate-180 text-slate-700 dark:text-white' : ''
+                  }`}
+                />
+              </button>
+
+              {isSelected && (
+                <div className="px-3.5 pb-3.5 pt-2.5 space-y-2.5 border-t border-slate-200/70 dark:border-slate-700/70 text-xs animate-fade-in">
+                  <div className="bg-white/90 dark:bg-slate-800/90 rounded-lg p-3 border border-slate-200/70 dark:border-slate-700">
+                    <div className="font-bold text-slate-500 dark:text-slate-400 uppercase text-[11px] mb-0.5">Key Freight Hubs</div>
+                    <div className="font-semibold text-slate-900 dark:text-white">{reg.hubs}</div>
+                  </div>
+                  <div className="bg-white/90 dark:bg-slate-800/90 rounded-lg p-3 border border-slate-200/70 dark:border-slate-700">
+                    <div className="font-bold text-slate-500 dark:text-slate-400 uppercase text-[11px] mb-0.5">Primary Commodities</div>
+                    <div className="text-slate-800 dark:text-slate-200">{reg.commodities}</div>
+                  </div>
+                  <div className="bg-white/90 dark:bg-slate-800/90 rounded-lg p-3 border border-slate-200/70 dark:border-slate-700">
+                    <div className="font-bold text-emerald-700 dark:text-emerald-400 uppercase text-[11px] mb-0.5 flex items-center gap-1">
+                      <DollarSign className="w-3.5 h-3.5" /> Pro Dispatcher Playbook
+                    </div>
+                    <div className="text-slate-800 dark:text-slate-200 font-medium">{reg.dispatchTip}</div>
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Desktop/Tablet: Region Selector Grid */}
+      <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+        {US_REGIONS.map((reg) => {
+          const isSelected = reg.id === activeRegion.id;
           return (
             <button
               key={reg.id}
@@ -402,9 +491,9 @@ export const UsMarketMapLab: React.FC = () => {
         })}
       </div>
 
-      {/* Selected Region Detail */}
+      {/* Desktop/Tablet: Selected Region Detail */}
       <div
-        className="rounded-xl p-4 border"
+        className="hidden sm:block rounded-xl p-4 border"
         style={{
           borderColor: `${activeRegion.statusColor}66`,
           backgroundColor: `${activeRegion.statusColor}0E`,

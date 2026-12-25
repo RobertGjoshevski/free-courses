@@ -201,7 +201,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
 
       {/* Active Lesson Card */}
       <div
-        className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden"
+        className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-x-clip"
         style={{ borderTopWidth: '4px', borderTopColor: module.theme.hex }}
       >
         {/* Lesson Header */}

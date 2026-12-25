@@ -8,6 +8,7 @@ import {
   ArrowRight,
   PhoneCall,
   Sparkles,
+  ChevronDown,
 } from 'lucide-react';
 
 interface MockLoad {
@@ -209,8 +210,128 @@ export const MockLoadBoardLab: React.FC = () => {
         </div>
       </div>
 
-      {/* Load Table */}
-      <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+      {/* Mobile: Expandable Load Cards (Inspector opens directly inside the tapped load) */}
+      <div className="md:hidden space-y-2.5">
+        {filtered.map((load) => {
+          const rpm = load.postedRate / (load.miles + load.dh);
+          const isSelected = load.id === selectedId;
+          return (
+            <div
+              key={load.id}
+              className={`rounded-xl border-2 overflow-hidden transition-all ${
+                isSelected
+                  ? 'border-indigo-500 bg-indigo-50/40 dark:bg-indigo-950/30 shadow-md'
+                  : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900'
+              }`}
+            >
+              <button
+                type="button"
+                aria-expanded={isSelected}
+                onClick={() => setSelectedId(isSelected ? '' : load.id)}
+                className="w-full p-3.5 text-left space-y-2 cursor-pointer"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="text-sm font-extrabold text-slate-900 dark:text-white">
+                      {load.origin} → {load.destination}
+                    </div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                      {load.miles} mi + {load.dh} mi DH · {load.age} ago · {load.broker}
+                    </div>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <div className="text-sm font-extrabold text-emerald-700 dark:text-emerald-400">
+                      ${load.postedRate.toLocaleString()}
+                    </div>
+                    <div className="text-[11px] text-slate-500 font-semibold">${rpm.toFixed(2)}/mi</div>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 pt-0.5 text-[11px]">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 font-bold text-slate-800 dark:text-slate-100">
+                      {load.equip === 'V' ? 'Dry Van' : load.equip === 'R' ? 'Reefer' : 'Flatbed'}
+                    </span>
+                    <span
+                      className={`px-2 py-0.5 rounded font-bold ${
+                        load.weight > 45000
+                          ? 'bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300'
+                          : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                      }`}
+                    >
+                      {(load.weight / 1000).toFixed(1)}k lbs
+                    </span>
+                    <span
+                      className={`px-2 py-0.5 rounded-full font-bold ${
+                        load.creditScore >= 90
+                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300'
+                          : 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300'
+                      }`}
+                    >
+                      Credit {load.creditScore} · {load.daysToPay}d
+                    </span>
+                  </div>
+                  <ChevronDown
+                    className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${
+                      isSelected ? 'rotate-180 text-indigo-600 dark:text-indigo-400' : ''
+                    }`}
+                  />
+                </div>
+              </button>
+
+              {isSelected && (
+                <div className="px-3.5 pb-3.5 pt-2.5 border-t border-indigo-200/80 dark:border-indigo-800/70 space-y-3 animate-fade-in">
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                    <div className="bg-white dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700">
+                      <div className="text-[11px] text-slate-500">True RPM (w/ DH)</div>
+                      <div className="text-sm font-extrabold text-slate-900 dark:text-white">${rpm.toFixed(2)}/mi</div>
+                    </div>
+                    <div className="bg-white dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700">
+                      <div className="text-[11px] text-slate-500">DAT RateView Avg</div>
+                      <div className="text-sm font-extrabold text-indigo-600 dark:text-indigo-400">
+                        ${load.rateViewAvg.toLocaleString()}
+                      </div>
+                    </div>
+                  </div>
+
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
+                    <strong>Broker Notes:</strong> {load.notes}
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={() => handleTestPick(load.id)}
+                    className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition cursor-pointer"
+                  >
+                    <PhoneCall className="w-3.5 h-3.5" />
+                    Evaluate This Load Pick
+                  </button>
+
+                  {pickedIds.includes(load.id) && (
+                    <div
+                      className={`p-3 rounded-xl text-xs flex items-start gap-2 border ${
+                        load.grade === 'gold'
+                          ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700 text-emerald-900 dark:text-emerald-200'
+                          : 'bg-rose-50 dark:bg-rose-950/50 border-rose-300 dark:border-rose-700 text-rose-900 dark:text-rose-200'
+                      }`}
+                    >
+                      {load.grade === 'gold' ? (
+                        <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" />
+                      ) : (
+                        <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
+                      )}
+                      <span>{load.feedback}</span>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Desktop: Load Table */}
+      <div className="hidden md:block overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
         <table className="w-full text-xs text-left">
           <thead className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 uppercase text-[11px]">
             <tr>
@@ -226,7 +347,7 @@ export const MockLoadBoardLab: React.FC = () => {
           <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
             {filtered.map((load) => {
               const rpm = load.postedRate / (load.miles + load.dh);
-              const isSelected = load.id === selectedId;
+              const isSelected = load.id === selected.id;
               return (
                 <tr
                   key={load.id}
@@ -273,8 +394,8 @@ export const MockLoadBoardLab: React.FC = () => {
         </table>
       </div>
 
-      {/* Inspector Drawer */}
-      <div className="rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/50 dark:bg-indigo-950/30 p-4 space-y-3">
+      {/* Desktop Inspector Drawer */}
+      <div className="hidden md:block rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/50 dark:bg-indigo-950/30 p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div className="text-xs font-bold text-indigo-600 dark:text-indigo-400">
