@@ -3,7 +3,7 @@
 A lightweight, scalable mini-website for navigating RGsoft's free interactive courses, built for zero-backend static hosting on GitHub Pages.
 
 ## Live Courses
-- **Truck Dispatching Mastery** (`./courses/truck-dispatching/`) — 10 color-coded modules, 32 lessons, 13 interactive simulators, 45-question certification exam, and printable certificate.
+- **Truck Dispatching Mastery** (`./courses/truck-dispatching/`) — 10 structured modules, 32 lessons, 13 interactive simulators, 45-question certification exam, and printable certificate.
 
 ## Project Structure
 - `index.html`, `styles.css`, `app.js` — Main RGsoft Free Courses hub page

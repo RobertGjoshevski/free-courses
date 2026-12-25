@@ -26,7 +26,7 @@ window.RGSOFT_COURSES = [
       examQuestions: 45,
     },
     highlights: [
-      '10 Color-Coded Modules',
+      '10 Structured Modules',
       '13 Interactive Simulators',
       '45-Question Final Exam',
       'Printable Certificate',

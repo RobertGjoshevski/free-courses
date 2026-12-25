@@ -196,15 +196,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </button>
       </div>
 
-      {/* Color-Coded 10-Module Visual Curriculum Grid */}
+      {/* 10-Module Curriculum Grid */}
       <div>
         <div className="flex flex-wrap items-end justify-between gap-2 mb-4">
           <div>
             <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
-              Color-Coded Course Curriculum (10 Modules)
+              Course Curriculum (10 Modules)
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              Each topic has its own signature color theme, custom artwork, hands-on interactive lab, and mastery quiz (80%+ to earn badge).
+              Step-by-step lessons with real-world dispatch workflows, hands-on interactive labs, and a mastery quiz (80%+ to earn each badge).
             </p>
           </div>
         </div>
@@ -236,7 +236,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                       className="px-2.5 py-1 rounded-full text-[11px] font-extrabold text-white shadow"
                       style={{ backgroundColor: mod.theme.hex }}
                     >
-                      Module {mod.number} · {mod.theme.name}
+                      Module {mod.number} · {mod.shortTitle}
                     </span>
                   </div>
                   {quizRec?.passed && (

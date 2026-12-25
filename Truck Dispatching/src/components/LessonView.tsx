@@ -119,7 +119,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
 
   return (
     <div className="space-y-6 animate-fade-in">
-      {/* Color-Coded Module Hero Banner */}
+      {/* Module Hero Banner */}
       <div
         className="relative rounded-3xl overflow-hidden text-white shadow-lg border"
         style={{ borderColor: `${module.theme.hex}66` }}
@@ -149,7 +149,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
                 className="px-3 py-1 rounded-full text-xs font-extrabold text-white shadow-sm"
                 style={{ backgroundColor: module.theme.hex }}
               >
-                Module {module.number} · {module.theme.name} Theme
+                Module {module.number} · {module.shortTitle} · {module.estimatedTime}
               </span>
               {quizPassed && (
                 <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500 text-white flex items-center gap-1">
