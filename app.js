@@ -718,7 +718,13 @@
         showAuthMessage(authMessage, t('authWorking'), true);
         try {
           if (authMode === 'signup') {
-            const { data, error } = await supabaseClient.auth.signUp({ email, password });
+            const { data, error } = await supabaseClient.auth.signUp({
+              email,
+              password,
+              options: {
+                emailRedirectTo: `${window.location.origin}${window.location.pathname}`,
+              },
+            });
             if (error) throw error;
             if (!data.session) {
               showAuthMessage(authMessage, t('authCheckEmail'), true);
