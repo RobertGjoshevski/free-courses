@@ -1,11 +1,12 @@
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
 import { BookOpen, X, ArrowRight } from 'lucide-react';
 import { GLOSSARY_TERMS } from '../data/glossary';
+import { GLOSSARY_TERMS_MK } from '../data/mk/glossary.mk';
 import { GlossaryTerm } from '../types/course';
 import { useLanguage } from '../i18n/LanguageContext';
 
 interface GlossaryPopupContextValue {
-  openTerm: (term: GlossaryTerm) => void;
+  openTermIndex: (index: number) => void;
 }
 
 const GlossaryPopupContext = createContext<GlossaryPopupContextValue | null>(null);
@@ -112,11 +113,11 @@ for (const m of MATCHERS) {
   }
 }
 
-function resolveMatchedTerm(matchedText: string): GlossaryTerm | null {
+function resolveMatchedTermIndex(matchedText: string): number | null {
   const exactIdx = LOOKUP_EXACT.get(matchedText);
-  if (exactIdx !== undefined) return GLOSSARY_TERMS[exactIdx];
+  if (exactIdx !== undefined) return exactIdx;
   const lowerIdx = LOOKUP_LOWER.get(matchedText.toLowerCase());
-  if (lowerIdx !== undefined) return GLOSSARY_TERMS[lowerIdx];
+  if (lowerIdx !== undefined) return lowerIdx;
   return null;
 }
 
@@ -129,21 +130,24 @@ export const GlossaryProvider: React.FC<GlossaryProviderProps> = ({
   children,
   onOpenFullGlossary,
 }) => {
-  const { t } = useLanguage();
-  const [activeTerm, setActiveTerm] = useState<GlossaryTerm | null>(null);
+  const { lang, t } = useLanguage();
+  const [activeTermIndex, setActiveTermIndex] = useState<number | null>(null);
+  const activeList = lang === 'mk' ? GLOSSARY_TERMS_MK : GLOSSARY_TERMS;
+  const activeTerm: GlossaryTerm | null =
+    activeTermIndex !== null ? activeList[activeTermIndex] || GLOSSARY_TERMS[activeTermIndex] || null : null;
 
   useEffect(() => {
-    if (!activeTerm) return;
+    if (activeTermIndex === null) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActiveTerm(null);
+      if (e.key === 'Escape') setActiveTermIndex(null);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeTerm]);
+  }, [activeTermIndex]);
 
   const value = useMemo<GlossaryPopupContextValue>(
     () => ({
-      openTerm: (term) => setActiveTerm(term),
+      openTermIndex: (index) => setActiveTermIndex(index),
     }),
     []
   );
@@ -159,7 +163,7 @@ export const GlossaryProvider: React.FC<GlossaryProviderProps> = ({
           role="dialog"
           aria-modal="true"
           aria-labelledby="glossary-popup-title"
-          onClick={() => setActiveTerm(null)}
+          onClick={() => setActiveTermIndex(null)}
         >
           <div
             className="w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-5 sm:p-6 space-y-4 max-h-[85vh] overflow-y-auto"
@@ -189,7 +193,7 @@ export const GlossaryProvider: React.FC<GlossaryProviderProps> = ({
 
               <button
                 type="button"
-                onClick={() => setActiveTerm(null)}
+                onClick={() => setActiveTermIndex(null)}
                 className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer shrink-0"
                 aria-label="Close definition"
               >
@@ -211,7 +215,7 @@ export const GlossaryProvider: React.FC<GlossaryProviderProps> = ({
                 <button
                   type="button"
                   onClick={() => {
-                    setActiveTerm(null);
+                    setActiveTermIndex(null);
                     onOpenFullGlossary();
                   }}
                   className="text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline flex items-center gap-1 cursor-pointer"
@@ -223,7 +227,7 @@ export const GlossaryProvider: React.FC<GlossaryProviderProps> = ({
               )}
               <button
                 type="button"
-                onClick={() => setActiveTerm(null)}
+                onClick={() => setActiveTermIndex(null)}
                 className="px-4 py-2 rounded-xl bg-slate-900 dark:bg-sky-500 hover:opacity-90 text-white text-xs font-extrabold cursor-pointer transition"
               >
                 {t('popupGotIt')}
@@ -256,8 +260,9 @@ export const GlossaryText: React.FC<GlossaryTextProps> = ({ text }) => {
 
   while ((match = COMBINED_REGEX.exec(text)) !== null) {
     const matchedStr = match[0];
-    const term = resolveMatchedTerm(matchedStr);
-    if (!term) continue;
+    const termIdx = resolveMatchedTermIndex(matchedStr);
+    if (termIdx === null) continue;
+    const term = GLOSSARY_TERMS[termIdx];
 
     if (match.index > lastIndex) {
       nodes.push(text.slice(lastIndex, match.index));
@@ -269,17 +274,17 @@ export const GlossaryText: React.FC<GlossaryTextProps> = ({ text }) => {
         key={key}
         role="button"
         tabIndex={0}
-        title={`Tap for definition: ${term.term}`}
+        title={term.term}
         onClick={(e) => {
           e.stopPropagation();
           e.preventDefault();
-          ctx.openTerm(term);
+          ctx.openTermIndex(termIdx);
         }}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.stopPropagation();
             e.preventDefault();
-            ctx.openTerm(term);
+            ctx.openTermIndex(termIdx);
           }
         }}
         className="inline underline decoration-dotted decoration-sky-500/80 dark:decoration-sky-400/80 decoration-2 underline-offset-[3px] font-semibold text-inherit hover:bg-sky-500/15 dark:hover:bg-sky-400/20 rounded-xs px-0.5 -mx-0.5 transition cursor-pointer"

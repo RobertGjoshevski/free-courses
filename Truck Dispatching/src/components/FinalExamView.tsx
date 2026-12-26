@@ -22,7 +22,7 @@ import {
   CartesianGrid,
   Cell,
 } from 'recharts';
-import { COURSE_MODULES, FINAL_EXAM_QUESTIONS } from '../data/courseData';
+import { getCourseModules, getFinalExamQuestions } from '../data/courseData';
 import { FinalExamResult, QuizQuestion } from '../types/course';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -50,11 +50,21 @@ export const FinalExamView: React.FC<FinalExamViewProps> = ({
   onRecordExam,
   onSelectModule,
 }) => {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const isMk = lang === 'mk';
+  const modules = useMemo(() => getCourseModules(lang), [lang]);
+  const localizedExamQuestions = useMemo(() => getFinalExamQuestions(lang), [lang]);
+
   const [phase, setPhase] = useState<'intro' | 'taking' | 'results'>(
     existingResult ? 'results' : 'intro'
   );
-  const [questions, setQuestions] = useState<QuizQuestion[]>(FINAL_EXAM_QUESTIONS);
+  const [questionOrder, setQuestionOrder] = useState<string[]>(() =>
+    localizedExamQuestions.map((q) => q.id)
+  );
+  const questions = useMemo(() => {
+    const byId = new Map(localizedExamQuestions.map((q) => [q.id, q]));
+    return questionOrder.map((id) => byId.get(id)).filter((q): q is QuizQuestion => Boolean(q));
+  }, [questionOrder, localizedExamQuestions]);
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [flagged, setFlagged] = useState<string[]>([]);
@@ -62,7 +72,7 @@ export const FinalExamView: React.FC<FinalExamViewProps> = ({
   const [showReview, setShowReview] = useState(false);
 
   const startNewExam = () => {
-    setQuestions(shuffleQuestions(FINAL_EXAM_QUESTIONS));
+    setQuestionOrder(shuffleQuestions(localizedExamQuestions).map((q) => q.id));
     setAnswers({});
     setFlagged([]);
     setCurrentIdx(0);
@@ -74,7 +84,7 @@ export const FinalExamView: React.FC<FinalExamViewProps> = ({
     let correct = 0;
     const breakdown: Record<string, { correct: number; total: number }> = {};
 
-    for (const mod of COURSE_MODULES) {
+    for (const mod of modules) {
       breakdown[mod.id] = { correct: 0, total: 0 };
     }
 
@@ -109,7 +119,7 @@ export const FinalExamView: React.FC<FinalExamViewProps> = ({
 
   const chartData = useMemo(() => {
     if (!activeResult) return [];
-    return COURSE_MODULES.map((m) => {
+    return modules.map((m) => {
       const stats = activeResult.moduleBreakdown[m.id] || { correct: 0, total: 1 };
       const pct = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0;
       return {
@@ -120,7 +130,7 @@ export const FinalExamView: React.FC<FinalExamViewProps> = ({
         moduleId: m.id,
       };
     });
-  }, [activeResult]);
+  }, [activeResult, modules]);
 
   // INTRO SCREEN
   if (phase === 'intro') {
@@ -139,12 +149,12 @@ export const FinalExamView: React.FC<FinalExamViewProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
             <div className="bg-slate-950/60 border border-slate-700 rounded-2xl p-4">
-              <div className="text-amber-400 font-extrabold text-xl">{FINAL_EXAM_QUESTIONS.length} {t('questionsUnit')}</div>
+              <div className="text-amber-400 font-extrabold text-xl">{localizedExamQuestions.length} {t('questionsUnit')}</div>
               <div className="text-slate-400 mt-1">{t('examRandomized')}</div>
             </div>
             <div className="bg-slate-950/60 border border-slate-700 rounded-2xl p-4">
               <div className="text-emerald-400 font-extrabold text-xl">{t('toPass')}</div>
-              <div className="text-slate-400 mt-1">{t('minCorrectPrefix')} {Math.ceil(FINAL_EXAM_QUESTIONS.length * 0.8)} {t('minCorrectSuffix')}</div>
+              <div className="text-slate-400 mt-1">{t('minCorrectPrefix')} {Math.ceil(localizedExamQuestions.length * 0.8)} {t('minCorrectSuffix')}</div>
             </div>
             <div className="bg-slate-950/60 border border-slate-700 rounded-2xl p-4">
               <div className="text-sky-400 font-extrabold text-xl">{t('certificateWord')}</div>
@@ -180,7 +190,7 @@ export const FinalExamView: React.FC<FinalExamViewProps> = ({
   // TAKING EXAM SCREEN
   if (phase === 'taking') {
     const q = questions[currentIdx];
-    const mod = COURSE_MODULES.find((m) => m.id === q.moduleId);
+    const mod = modules.find((m) => m.id === q.moduleId);
     const isFlagged = flagged.includes(q.id);
 
     const toggleFlag = () => {
@@ -197,11 +207,11 @@ export const FinalExamView: React.FC<FinalExamViewProps> = ({
                 className="px-3 py-1 rounded-full text-xs font-extrabold text-white"
                 style={{ backgroundColor: mod?.theme.hex || '#334155' }}
               >
-                Question {currentIdx + 1} / {questions.length}
+                {t('questionOf')} {currentIdx + 1} / {questions.length}
               </span>
               {mod && (
                 <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
-                  Topic: M{mod.number} · {mod.shortTitle}
+                  {isMk ? 'Тема:' : 'Topic:'} M{mod.number} · {mod.shortTitle}
                 </span>
               )}
             </div>
@@ -376,7 +386,11 @@ export const FinalExamView: React.FC<FinalExamViewProps> = ({
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
               {activeResult.passed
-                ? 'Congratulations! You mastered all core areas of US Truck Dispatching. Print or save your certificate below!'
+                ? isMk
+                  ? 'Честитки! Ги совладавте сите клучни области на US Truck Dispatching. Испечатете или зачувајте го сертификатот подолу!'
+                  : 'Congratulations! You mastered all core areas of US Truck Dispatching. Print or save your certificate below!'
+                : isMk
+                ? 'Повторете ги послабите модули прикажани во графиконот подолу и обидете се повторно кога ќе бидете подготвени.'
                 : 'Review the weaker modules highlighted in your topic breakdown chart below and retake the exam anytime.'}
             </p>
           </div>
@@ -525,7 +539,9 @@ export const FinalExamView: React.FC<FinalExamViewProps> = ({
       {/* Optional Full Answer Review */}
       {showReview && Object.keys(answers).length > 0 && (
         <div className="no-print space-y-3">
-          <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">Detailed Question Review</h3>
+          <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
+            {isMk ? 'Детален преглед на прашањата' : 'Detailed Question Review'}
+          </h3>
           {questions.map((q, idx) => {
             const userAns = answers[q.id];
             const isCorrect = userAns === q.correctIndex;
@@ -550,11 +566,12 @@ export const FinalExamView: React.FC<FinalExamViewProps> = ({
                 </div>
                 {!isCorrect && (
                   <div className="text-rose-700 dark:text-rose-300 pl-6">
-                    Your Answer: {userAns !== undefined ? q.options[userAns] : 'Unanswered'}
+                    {isMk ? 'Ваш одговор:' : 'Your Answer:'}{' '}
+                    {userAns !== undefined ? q.options[userAns] : isMk ? 'Неодговорено' : 'Unanswered'}
                   </div>
                 )}
                 <div className="text-emerald-700 dark:text-emerald-300 pl-6 font-semibold">
-                  Correct Answer: {q.options[q.correctIndex]}
+                  {isMk ? 'Точен одговор:' : 'Correct Answer:'} {q.options[q.correctIndex]}
                 </div>
                 <div className="text-slate-600 dark:text-slate-300 pl-6">{q.explanation}</div>
               </div>

@@ -15,7 +15,7 @@ import {
   CheckCircle2,
   ArrowLeft,
 } from 'lucide-react';
-import { COURSE_MODULES, TOTAL_LESSONS } from './data/courseData';
+import { getCourseModules, TOTAL_LESSONS } from './data/courseData';
 import { useCourseProgress } from './hooks/useCourseProgress';
 import { DashboardView } from './components/DashboardView';
 import { LessonView } from './components/LessonView';
@@ -29,6 +29,7 @@ type ActiveView = 'dashboard' | 'lesson' | 'quiz' | 'exam' | 'cheatsheets' | 'gl
 
 export function App() {
   const { lang, toggleLang, t } = useLanguage();
+  const modules = getCourseModules(lang);
   const {
     progress,
     setStudentName,
@@ -49,10 +50,10 @@ export function App() {
     (progress.lastVisited.view as ActiveView) || 'dashboard'
   );
   const [activeModuleId, setActiveModuleId] = useState<string>(
-    progress.lastVisited.moduleId || COURSE_MODULES[0].id
+    progress.lastVisited.moduleId || modules[0].id
   );
   const [activeLessonId, setActiveLessonId] = useState<string>(
-    progress.lastVisited.lessonId || COURSE_MODULES[0].lessons[0].id
+    progress.lastVisited.lessonId || modules[0].lessons[0].id
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -90,7 +91,7 @@ export function App() {
 
   const navigateTo = (nextView: ActiveView, modId?: string, lesId?: string) => {
     const resolvedModId = modId || activeModuleId;
-    const targetMod = COURSE_MODULES.find((m) => m.id === resolvedModId) || COURSE_MODULES[0];
+    const targetMod = modules.find((m) => m.id === resolvedModId) || modules[0];
     const resolvedLesId = lesId || targetMod.lessons[0].id;
 
     setView(nextView);
@@ -101,14 +102,14 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const activeModule = COURSE_MODULES.find((m) => m.id === activeModuleId) || COURSE_MODULES[0];
-  const activeModuleIdx = COURSE_MODULES.findIndex((m) => m.id === activeModule.id);
+  const activeModule = modules.find((m) => m.id === activeModuleId) || modules[0];
+  const activeModuleIdx = modules.findIndex((m) => m.id === activeModule.id);
   const overallPercent = Math.round((progress.completedLessons.length / TOTAL_LESSONS) * 100);
 
   // Instant Lesson Search Results
   const searchResults =
     searchQuery.trim().length >= 2
-      ? COURSE_MODULES.flatMap((m) =>
+      ? modules.flatMap((m) =>
           m.lessons
             .filter(
               (l) =>
@@ -287,7 +288,7 @@ export function App() {
               <div className="px-3 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
                 {t('navModulesHeading')}
               </div>
-              {COURSE_MODULES.map((mod) => {
+              {modules.map((mod) => {
                 const isSelected = (view === 'lesson' || view === 'quiz') && activeModuleId === mod.id;
                 const modDoneCount = mod.lessons.filter((l) => progress.completedLessons.includes(l.id)).length;
                 const allLessonsDone = modDoneCount === mod.lessons.length;
@@ -420,11 +421,11 @@ export function App() {
             <ModuleQuizView
               key={activeModule.id}
               module={activeModule}
-              hasNextModule={activeModuleIdx < COURSE_MODULES.length - 1}
+              hasNextModule={activeModuleIdx < modules.length - 1}
               onRecordScore={recordModuleQuiz}
               onBackToLesson={() => navigateTo('lesson', activeModule.id, activeLessonId)}
               onNextModule={() => {
-                const nextMod = COURSE_MODULES[activeModuleIdx + 1];
+                const nextMod = modules[activeModuleIdx + 1];
                 if (nextMod) navigateTo('lesson', nextMod.id, nextMod.lessons[0].id);
               }}
               onOpenFinalExam={() => navigateTo('exam')}

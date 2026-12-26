@@ -28,7 +28,8 @@ export const ModuleQuizView: React.FC<ModuleQuizViewProps> = ({
   onNextModule,
   onOpenFinalExam,
 }) => {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const isMk = lang === 'mk';
   const [currentIdx, setCurrentIdx] = useState(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [answers, setAnswers] = useState<number[]>([]);
@@ -88,7 +89,11 @@ export const ModuleQuizView: React.FC<ModuleQuizViewProps> = ({
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-300">
             {passed
-              ? `Awesome work! You earned the Module ${module.number} (${module.shortTitle}) Mastery Badge (≥ 80% required).`
+              ? isMk
+                ? `Одлична работа! Ја освоивте значката за Модул ${module.number} (${module.shortTitle}) (потребни ≥ 80%).`
+                : `Awesome work! You earned the Module ${module.number} (${module.shortTitle}) Mastery Badge (≥ 80% required).`
+              : isMk
+              ? 'Ви требаат најмалку 80% за да ја освоите значката за овој модул. Прегледајте ги објаснувањата и обидете се повторно!'
               : 'You need at least 80% to earn this module’s Mastery Badge. Review the explanations and give it another shot!'}
           </p>
         </div>
@@ -166,7 +171,7 @@ export const ModuleQuizView: React.FC<ModuleQuizViewProps> = ({
       >
         <div className="space-y-2">
           <div className="text-xs font-bold uppercase tracking-wider" style={{ color: module.theme.hex }}>
-            Module {module.number}: {module.shortTitle} Quiz
+            {t('moduleLabel')} {module.number}: {module.shortTitle} · {t('quizLabel')}
           </div>
           {currentQ.scenario && (
             <div className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">

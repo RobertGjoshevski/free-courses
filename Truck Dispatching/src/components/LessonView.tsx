@@ -107,7 +107,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
   onStartQuiz,
   onBackDashboard,
 }) => {
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
   const [showNotes, setShowNotes] = useState(false);
 
   const lessonIdx = Math.max(
@@ -201,12 +201,6 @@ export const LessonView: React.FC<LessonViewProps> = ({
           </div>
         </div>
       </div>
-
-      {lang === 'mk' && t('mkContentNotice') && (
-        <div className="rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 px-4 py-3 text-xs sm:text-sm text-sky-900 dark:text-sky-200">
-          {t('mkContentNotice')}
-        </div>
-      )}
 
       {/* Active Lesson Card */}
       <div

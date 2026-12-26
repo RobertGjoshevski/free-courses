@@ -11,12 +11,12 @@ import {
   Trash2,
   Settings,
 } from 'lucide-react';
-import { CHEAT_SHEETS } from '../data/cheatSheets';
-import { GLOSSARY_TERMS } from '../data/glossary';
+import { getCheatSheets, getGlossaryTerms } from '../data/courseData';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export const CheatSheetsView: React.FC = () => {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const cheatSheets = getCheatSheets(lang);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const handleCopy = (id: string, text: string) => {
@@ -47,7 +47,7 @@ export const CheatSheetsView: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {CHEAT_SHEETS.map((sheet) => (
+        {cheatSheets.map((sheet) => (
           <div
             key={sheet.id}
             className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-4"
@@ -113,12 +113,13 @@ export const CheatSheetsView: React.FC = () => {
 };
 
 export const GlossaryView: React.FC = () => {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const glossaryTerms = getGlossaryTerms(lang);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<string>('All');
   const categories = ['All', 'Operations', 'Financial', 'Compliance', 'Equipment', 'Software', 'Negotiation'];
 
-  const filtered = GLOSSARY_TERMS.filter((t) => {
+  const filtered = glossaryTerms.filter((t) => {
     const matchesCat = category === 'All' || t.category === category;
     const q = query.trim().toLowerCase();
     const matchesQuery =
@@ -134,7 +135,7 @@ export const GlossaryView: React.FC = () => {
       <div>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
           <BookOpen className="w-7 h-7 text-sky-500" />
-          {t('glossaryTitle')} ({GLOSSARY_TERMS.length} {t('termsUnit')})
+          {t('glossaryTitle')} ({glossaryTerms.length} {t('termsUnit')})
         </h1>
         <p className="text-sm text-slate-500 dark:text-slate-400">
           {t('glossarySub')}

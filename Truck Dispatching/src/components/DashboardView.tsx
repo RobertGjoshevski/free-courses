@@ -11,7 +11,7 @@ import {
   Clock,
   Sliders,
 } from 'lucide-react';
-import { COURSE_MODULES, TOTAL_LESSONS } from '../data/courseData';
+import { getCourseModules, TOTAL_LESSONS } from '../data/courseData';
 import { CourseProgressState } from '../types/course';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -32,18 +32,19 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   onOpenGlossary,
   onSetStudentName,
 }) => {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const modules = getCourseModules(lang);
   const completedCount = progress.completedLessons.length;
   const overallPercent = Math.round((completedCount / TOTAL_LESSONS) * 100);
   const badgesEarned = Object.values(progress.moduleQuizzes).filter((q) => q.passed).length;
 
   // Find the first incomplete lesson for "Continue Learning"
   let nextTarget: { moduleId: string; lessonId: string; title: string } = {
-    moduleId: COURSE_MODULES[0].id,
-    lessonId: COURSE_MODULES[0].lessons[0].id,
-    title: COURSE_MODULES[0].lessons[0].title,
+    moduleId: modules[0].id,
+    lessonId: modules[0].lessons[0].id,
+    title: modules[0].lessons[0].title,
   };
-  outer: for (const mod of COURSE_MODULES) {
+  outer: for (const mod of modules) {
     for (const les of mod.lessons) {
       if (!progress.completedLessons.includes(les.id)) {
         nextTarget = { moduleId: mod.id, lessonId: les.id, title: les.title };
@@ -212,7 +213,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-          {COURSE_MODULES.map((mod) => {
+          {modules.map((mod) => {
             const modCompleted = mod.lessons.filter((l) => progress.completedLessons.includes(l.id)).length;
             const modPct = Math.round((modCompleted / mod.lessons.length) * 100);
             const quizRec = progress.moduleQuizzes[mod.id];
