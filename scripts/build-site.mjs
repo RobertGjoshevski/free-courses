@@ -28,7 +28,7 @@ const COURSE_BUILDS = [
   },
 ];
 
-const HUB_FILES = ['index.html', 'styles.css', 'courses.js', 'app.js'];
+const HUB_FILES = ['index.html', 'styles.css', 'courses.js', 'supabase-config.js', 'app.js'];
 
 function run(cmd, cwd) {
   console.log(`\n> [${path.basename(cwd)}] ${cmd}`);
@@ -52,6 +52,7 @@ for (const file of HUB_FILES) {
       .readFileSync(src, 'utf8')
       .replace('./styles.css', `./styles.css?v=${buildVersion}`)
       .replace('./courses.js', `./courses.js?v=${buildVersion}`)
+      .replace('./supabase-config.js', `./supabase-config.js?v=${buildVersion}`)
       .replace('./app.js', `./app.js?v=${buildVersion}`);
     fs.writeFileSync(dest, html, 'utf8');
   } else {

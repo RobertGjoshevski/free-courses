@@ -1,7 +1,17 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
+import { User } from '@supabase/supabase-js';
 import { CourseProgressState, FinalExamResult } from '../types/course';
+import { supabase } from '../lib/supabase';
+import {
+  SyncStatus,
+  fetchRemoteProgress,
+  hasMeaningfulProgress,
+  mergeCourseProgress,
+  upsertRemoteProgress,
+} from '../lib/progressSync';
 
 const STORAGE_KEY = 'plc_tia_rgsoft_course_progress_v1';
+const COURSE_ID = 'plc-tia-portal';
 
 const DEFAULT_STATE: CourseProgressState = {
   studentName: '',
@@ -35,6 +45,11 @@ function loadInitialState(): CourseProgressState {
 
 export function useCourseProgress() {
   const [progress, setProgress] = useState<CourseProgressState>(loadInitialState);
+  const [user, setUser] = useState<User | null>(null);
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>('idle');
+  const hydratedUserIdRef = useRef<string | null>(null);
+  const progressRef = useRef<CourseProgressState>(progress);
+  progressRef.current = progress;
 
   useEffect(() => {
     try {
@@ -43,6 +58,72 @@ export function useCourseProgress() {
       // Ignore storage quota errors gracefully
     }
   }, [progress]);
+
+  const syncWithCloud = useCallback(async (activeUser: User) => {
+    setSyncStatus('syncing');
+    try {
+      const remote = await fetchRemoteProgress(COURSE_ID, activeUser.id);
+      const local = progressRef.current;
+      if (remote) {
+        const merged = mergeCourseProgress(local, remote);
+        progressRef.current = merged;
+        setProgress(merged);
+        const ok = await upsertRemoteProgress(COURSE_ID, activeUser.id, merged);
+        setSyncStatus(ok ? 'synced' : 'error');
+      } else if (hasMeaningfulProgress(local)) {
+        const ok = await upsertRemoteProgress(COURSE_ID, activeUser.id, local);
+        setSyncStatus(ok ? 'synced' : 'error');
+      } else {
+        setSyncStatus('synced');
+      }
+      hydratedUserIdRef.current = activeUser.id;
+    } catch {
+      setSyncStatus('error');
+    }
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    supabase.auth.getSession().then(({ data }) => {
+      if (!active) return;
+      const nextUser = data.session?.user ?? null;
+      setUser(nextUser);
+      if (nextUser && hydratedUserIdRef.current !== nextUser.id) {
+        syncWithCloud(nextUser);
+      }
+    });
+
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      const nextUser = session?.user ?? null;
+      setUser(nextUser);
+      if (!nextUser) {
+        hydratedUserIdRef.current = null;
+        setSyncStatus('idle');
+      } else if (hydratedUserIdRef.current !== nextUser.id) {
+        syncWithCloud(nextUser);
+      }
+    });
+
+    return () => {
+      active = false;
+      listener.subscription.unsubscribe();
+    };
+  }, [syncWithCloud]);
+
+  useEffect(() => {
+    if (!user || hydratedUserIdRef.current !== user.id) return;
+    const timer = window.setTimeout(async () => {
+      setSyncStatus('syncing');
+      const ok = await upsertRemoteProgress(COURSE_ID, user.id, progress);
+      setSyncStatus(ok ? 'synced' : 'error');
+    }, 600);
+    return () => window.clearTimeout(timer);
+  }, [progress, user]);
+
+  const forceSync = useCallback(async () => {
+    if (!user) return;
+    await syncWithCloud(user);
+  }, [user, syncWithCloud]);
 
   const setStudentName = useCallback((name: string) => {
     setProgress((prev) => ({ ...prev, studentName: name }));
@@ -156,6 +237,9 @@ export function useCourseProgress() {
 
   return {
     progress,
+    user,
+    syncStatus,
+    forceSync,
     setStudentName,
     toggleLessonComplete,
     markLessonComplete,

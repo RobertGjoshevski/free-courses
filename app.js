@@ -31,9 +31,9 @@
       feat1Title: 'Interactive Simulators & Labs',
       feat1Desc:
         'Go beyond slides and videos. Practice with real calculators, live decision scenarios, and interactive tools inside every module.',
-      feat2Title: 'Zero Accounts, Private Progress',
+      feat2Title: 'Optional Cloud Sync & Progress',
       feat2Desc:
-        'Jump right in without creating an account. Your completed lessons, bookmarks, notes, and exam scores save automatically on your device.',
+        'Jump right in without creating an account, or sign in with your email to sync completed lessons, bookmarks, notes, and exam scores across every device.',
       feat3Title: 'Final Exam & Certificate',
       feat3Desc:
         'Test your mastery with module quizzes and a comprehensive final exam, then download or print your personalized Certificate of Completion.',
@@ -64,6 +64,25 @@
       certifiedSuffix: '(Certified)',
       continueCourse: 'Continue Course',
       openAriaPrefix: 'Open',
+      authSignIn: 'Sign In',
+      authBadge: 'Cloud Progress Sync',
+      authTitleSignIn: 'Sign In to Sync Progress',
+      authTitleSignUp: 'Create a Free Account',
+      authSubtitle: 'Optional — keep learning as a guest, or sign in to save and resume across devices.',
+      authTabSignIn: 'Sign In',
+      authTabSignUp: 'Create Account',
+      authEmailLabel: 'Email',
+      authPasswordLabel: 'Password',
+      authSubmitSignIn: 'Sign In',
+      authSubmitSignUp: 'Create Account',
+      authSyncedBadge: 'Connected · Cloud Sync Active',
+      authAccountTitle: 'Your Account',
+      authAccountDesc: 'Your progress across all RGsoft Free Courses syncs automatically when you study.',
+      authSyncNow: 'Refresh Progress from Cloud',
+      authSignOut: 'Sign Out',
+      authCheckEmail: 'Account created! Please check your email to confirm your address, then sign in.',
+      authWorking: 'Please wait...',
+      authSyncedMsg: 'Progress refreshed from cloud.',
     },
     mk: {
       pageTitle: 'RGsoft Бесплатни Курсеви — Практична Платформа за Учење',
@@ -94,9 +113,9 @@
       feat1Title: 'Интерактивни симулатори и вежби',
       feat1Desc:
         'Повеќе од обични слајдови и видеа. Вежбајте со вистински калкулатори, реални сценарија и интерактивни алатки во секој модул.',
-      feat2Title: 'Без профили, приватен напредок',
+      feat2Title: 'Опционална синхронизација во облак',
       feat2Desc:
-        'Започнете веднаш без да креирате сметка. Завршените лекции, обележувачите, белешките и резултатите се зачувуваат на вашиот уред.',
+        'Започнете веднаш без да креирате сметка, или најавете се со е-пошта за да ги синхронизирате лекциите, обележувачите, белешките и резултатите на секој уред.',
       feat3Title: 'Завршен испит и сертификат',
       feat3Desc:
         'Проверете го знаењето со квизови по модули и завршен испит, а потоа преземете или испечатете персонализиран сертификат.',
@@ -127,6 +146,25 @@
       certifiedSuffix: '(Сертифицирано)',
       continueCourse: 'Продолжи со курсот',
       openAriaPrefix: 'Отвори',
+      authSignIn: 'Најави се',
+      authBadge: 'Синхронизација во облак',
+      authTitleSignIn: 'Најавете се за синхронизација',
+      authTitleSignUp: 'Креирајте бесплатна сметка',
+      authSubtitle: 'Опционално — учете како гостин, или најавете се за зачувување на напредокот на сите уреди.',
+      authTabSignIn: 'Најава',
+      authTabSignUp: 'Нова сметка',
+      authEmailLabel: 'Е-пошта',
+      authPasswordLabel: 'Лозинка',
+      authSubmitSignIn: 'Најави се',
+      authSubmitSignUp: 'Креирај сметка',
+      authSyncedBadge: 'Поврзано · Синхронизацијата е активна',
+      authAccountTitle: 'Вашата сметка',
+      authAccountDesc: 'Вашиот напредок во сите RGsoft Бесплатни Курсеви се синхронизира автоматски.',
+      authSyncNow: 'Освежи напредок од облак',
+      authSignOut: 'Одјави се',
+      authCheckEmail: 'Сметката е креирана! Проверете ја е-поштата за потврда, па најавете се.',
+      authWorking: 'Ве молиме почекајте...',
+      authSyncedMsg: 'Напредокот е освежен од облак.',
     },
   };
 
@@ -468,4 +506,274 @@
   updateHubMetrics();
   renderCategoryFilters();
   renderCourses();
+
+  // ---- Optional Supabase Authentication & Cloud Progress Sync ----
+  const sbConfig = window.RGSOFT_SUPABASE;
+  const supabaseClient =
+    window.supabase && sbConfig && sbConfig.url && sbConfig.publishableKey
+      ? window.supabase.createClient(sbConfig.url, sbConfig.publishableKey)
+      : null;
+
+  const authTriggerBtn = document.getElementById('auth-trigger-btn');
+  const authBtnLabel = document.getElementById('auth-btn-label');
+  const authStatusDot = document.getElementById('auth-status-dot');
+  const authModal = document.getElementById('auth-modal');
+  const authModalClose = document.getElementById('auth-modal-close');
+  const authSignedOutView = document.getElementById('auth-signed-out-view');
+  const authSignedInView = document.getElementById('auth-signed-in-view');
+  const authModalTitle = document.getElementById('auth-modal-title');
+  const authTabSignIn = document.getElementById('auth-tab-signin');
+  const authTabSignUp = document.getElementById('auth-tab-signup');
+  const authForm = document.getElementById('auth-form');
+  const authEmailInput = document.getElementById('auth-email');
+  const authPasswordInput = document.getElementById('auth-password');
+  const authSubmitBtn = document.getElementById('auth-submit-btn');
+  const authMessage = document.getElementById('auth-message');
+  const authAccountEmail = document.getElementById('auth-account-email');
+  const authSyncSummary = document.getElementById('auth-sync-summary');
+  const authSyncNowBtn = document.getElementById('auth-sync-now-btn');
+  const authSignOutBtn = document.getElementById('auth-signout-btn');
+
+  let authMode = 'signin';
+  let currentUser = null;
+
+  function showAuthMessage(el, text, isSuccess) {
+    if (!el) return;
+    if (!text) {
+      el.hidden = true;
+      el.textContent = '';
+      return;
+    }
+    el.textContent = text;
+    el.classList.toggle('is-success', Boolean(isSuccess));
+    el.hidden = false;
+  }
+
+  function setAuthMode(mode) {
+    authMode = mode === 'signup' ? 'signup' : 'signin';
+    if (authTabSignIn) {
+      authTabSignIn.classList.toggle('active', authMode === 'signin');
+      authTabSignIn.setAttribute('aria-selected', authMode === 'signin' ? 'true' : 'false');
+    }
+    if (authTabSignUp) {
+      authTabSignUp.classList.toggle('active', authMode === 'signup');
+      authTabSignUp.setAttribute('aria-selected', authMode === 'signup' ? 'true' : 'false');
+    }
+    if (authModalTitle) {
+      authModalTitle.textContent = t(authMode === 'signup' ? 'authTitleSignUp' : 'authTitleSignIn');
+    }
+    if (authSubmitBtn) {
+      const span = authSubmitBtn.querySelector('span');
+      if (span) span.textContent = t(authMode === 'signup' ? 'authSubmitSignUp' : 'authSubmitSignIn');
+    }
+    if (authPasswordInput) {
+      authPasswordInput.setAttribute('autocomplete', authMode === 'signup' ? 'new-password' : 'current-password');
+    }
+    showAuthMessage(authMessage, '');
+  }
+
+  function updateAuthUI() {
+    if (!authTriggerBtn) return;
+    if (currentUser) {
+      authTriggerBtn.classList.add('is-signed-in');
+      if (authStatusDot) authStatusDot.hidden = false;
+      const shortName = (currentUser.email || '').split('@')[0] || t('authAccountTitle');
+      if (authBtnLabel) authBtnLabel.textContent = shortName.slice(0, 18);
+      if (authSignedOutView) authSignedOutView.hidden = true;
+      if (authSignedInView) authSignedInView.hidden = false;
+      if (authAccountEmail) authAccountEmail.textContent = currentUser.email || '';
+    } else {
+      authTriggerBtn.classList.remove('is-signed-in');
+      if (authStatusDot) authStatusDot.hidden = true;
+      if (authBtnLabel) authBtnLabel.textContent = t('authSignIn');
+      if (authSignedOutView) authSignedOutView.hidden = false;
+      if (authSignedInView) authSignedInView.hidden = true;
+    }
+  }
+
+  function openAuthModal() {
+    if (!authModal) return;
+    showAuthMessage(authMessage, '');
+    showAuthMessage(authSyncSummary, '');
+    updateAuthUI();
+    authModal.hidden = false;
+    if (!currentUser && authEmailInput) {
+      setTimeout(() => authEmailInput.focus(), 40);
+    }
+  }
+
+  function closeAuthModal() {
+    if (!authModal) return;
+    authModal.hidden = true;
+  }
+
+  function mergeHubProgress(localObj, remoteObj) {
+    const local = localObj && typeof localObj === 'object' ? localObj : {};
+    const remote = remoteObj && typeof remoteObj === 'object' ? remoteObj : {};
+    const completedSet = new Set([
+      ...(Array.isArray(local.completedLessons) ? local.completedLessons : []),
+      ...(Array.isArray(remote.completedLessons) ? remote.completedLessons : []),
+    ]);
+    const bookmarkSet = new Set([
+      ...(Array.isArray(local.bookmarkedLessons) ? local.bookmarkedLessons : []),
+      ...(Array.isArray(remote.bookmarkedLessons) ? remote.bookmarkedLessons : []),
+    ]);
+    const moduleQuizzes = { ...(remote.moduleQuizzes || {}) };
+    Object.entries(local.moduleQuizzes || {}).forEach(([modId, lq]) => {
+      const rq = moduleQuizzes[modId];
+      if (!rq || (lq.bestPercent || 0) >= (rq.bestPercent || 0)) {
+        moduleQuizzes[modId] = {
+          ...rq,
+          ...lq,
+          bestPercent: Math.max(lq.bestPercent || 0, rq ? rq.bestPercent || 0 : 0),
+          passed: Boolean(lq.passed || (rq && rq.passed)),
+          attempts: Math.max(lq.attempts || 0, rq ? rq.attempts || 0 : 0),
+        };
+      }
+    });
+    let finalExam = remote.finalExam || local.finalExam || null;
+    if (local.finalExam && remote.finalExam) {
+      if (local.finalExam.passed && !remote.finalExam.passed) finalExam = local.finalExam;
+      else if (remote.finalExam.passed && !local.finalExam.passed) finalExam = remote.finalExam;
+      else if ((local.finalExam.percent || 0) > (remote.finalExam.percent || 0)) finalExam = local.finalExam;
+    }
+    return {
+      ...remote,
+      ...local,
+      studentName: local.studentName || remote.studentName || '',
+      completedLessons: Array.from(completedSet),
+      bookmarkedLessons: Array.from(bookmarkSet),
+      moduleQuizzes,
+      notes: { ...(remote.notes || {}), ...(local.notes || {}) },
+      finalExam,
+    };
+  }
+
+  async function syncHubProgressFromCloud() {
+    if (!supabaseClient || !currentUser) return false;
+    const { data, error } = await supabaseClient
+      .from('course_progress')
+      .select('course_id, progress')
+      .eq('user_id', currentUser.id);
+    if (error || !Array.isArray(data)) return false;
+
+    const remoteMap = new Map(data.map((row) => [row.course_id, row.progress]));
+
+    for (const course of courses) {
+      if (course.status !== 'live' || !course.storageKey) continue;
+      const remoteProg = remoteMap.get(course.id);
+      let localProg = null;
+      try {
+        const raw = window.localStorage.getItem(course.storageKey);
+        if (raw) localProg = JSON.parse(raw);
+      } catch {
+        localProg = null;
+      }
+
+      if (remoteProg) {
+        const merged = mergeHubProgress(localProg, remoteProg);
+        try {
+          window.localStorage.setItem(course.storageKey, JSON.stringify(merged));
+        } catch {
+          // Ignore storage quota errors
+        }
+      } else if (localProg && ((Array.isArray(localProg.completedLessons) && localProg.completedLessons.length > 0) || localProg.finalExam)) {
+        await supabaseClient.from('course_progress').upsert({
+          user_id: currentUser.id,
+          course_id: course.id,
+          progress: localProg,
+        });
+      }
+    }
+
+    updateHubMetrics();
+    renderCourses();
+    return true;
+  }
+
+  if (supabaseClient) {
+    if (authTriggerBtn) authTriggerBtn.addEventListener('click', openAuthModal);
+    if (authModalClose) authModalClose.addEventListener('click', closeAuthModal);
+    if (authModal) {
+      authModal.addEventListener('click', (e) => {
+        if (e.target === authModal) closeAuthModal();
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && authModal && !authModal.hidden) closeAuthModal();
+    });
+    if (authTabSignIn) authTabSignIn.addEventListener('click', () => setAuthMode('signin'));
+    if (authTabSignUp) authTabSignUp.addEventListener('click', () => setAuthMode('signup'));
+
+    if (authForm) {
+      authForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = (authEmailInput && authEmailInput.value.trim()) || '';
+        const password = (authPasswordInput && authPasswordInput.value) || '';
+        if (!email || password.length < 6) {
+          showAuthMessage(authMessage, 'Please enter a valid email and a password of at least 6 characters.', false);
+          return;
+        }
+        if (authSubmitBtn) authSubmitBtn.disabled = true;
+        showAuthMessage(authMessage, t('authWorking'), true);
+        try {
+          if (authMode === 'signup') {
+            const { data, error } = await supabaseClient.auth.signUp({ email, password });
+            if (error) throw error;
+            if (!data.session) {
+              showAuthMessage(authMessage, t('authCheckEmail'), true);
+            } else {
+              currentUser = data.session.user;
+              updateAuthUI();
+              await syncHubProgressFromCloud();
+              closeAuthModal();
+            }
+          } else {
+            const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+            if (error) throw error;
+            currentUser = data.user;
+            updateAuthUI();
+            await syncHubProgressFromCloud();
+            closeAuthModal();
+          }
+        } catch (err) {
+          showAuthMessage(authMessage, err && err.message ? err.message : 'Authentication failed.', false);
+        } finally {
+          if (authSubmitBtn) authSubmitBtn.disabled = false;
+        }
+      });
+    }
+
+    if (authSyncNowBtn) {
+      authSyncNowBtn.addEventListener('click', async () => {
+        authSyncNowBtn.disabled = true;
+        const ok = await syncHubProgressFromCloud();
+        authSyncNowBtn.disabled = false;
+        showAuthMessage(authSyncSummary, ok ? t('authSyncedMsg') : 'Could not refresh progress.', ok);
+      });
+    }
+
+    if (authSignOutBtn) {
+      authSignOutBtn.addEventListener('click', async () => {
+        await supabaseClient.auth.signOut();
+        currentUser = null;
+        updateAuthUI();
+        closeAuthModal();
+      });
+    }
+
+    supabaseClient.auth.getSession().then(({ data }) => {
+      currentUser = data && data.session ? data.session.user : null;
+      updateAuthUI();
+      if (currentUser) syncHubProgressFromCloud();
+    });
+
+    supabaseClient.auth.onAuthStateChange((_event, session) => {
+      currentUser = session ? session.user : null;
+      updateAuthUI();
+      if (currentUser) syncHubProgressFromCloud();
+    });
+  } else if (authTriggerBtn) {
+    authTriggerBtn.hidden = true;
+  }
 })();

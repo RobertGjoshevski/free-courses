@@ -67,6 +67,19 @@
             <span class="lang-opt" data-lang="en">EN</span>
             <span class="lang-opt" data-lang="mk">МК</span>
           </button>
+          <button
+            type="button"
+            class="auth-btn"
+            id="auth-trigger-btn"
+            aria-haspopup="dialog"
+            aria-controls="auth-modal"
+          >
+            <span class="auth-status-dot" id="auth-status-dot" hidden></span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+            </svg>
+            <span id="auth-btn-label" data-i18n="authSignIn">Sign In</span>
+          </button>
         </nav>
       </div>
     </header>
@@ -197,10 +210,10 @@
                   <path d="m9 12 2 2 4-4" />
                 </svg>
               </div>
-              <h3 data-i18n="feat2Title">Zero Accounts, Private Progress</h3>
+              <h3 data-i18n="feat2Title">Optional Cloud Sync &amp; Progress</h3>
               <p data-i18n="feat2Desc">
-                Jump right in without creating an account. Your completed lessons, bookmarks, notes,
-                and exam scores save automatically on your device.
+                Jump right in without creating an account, or sign in with your email to sync
+                completed lessons, bookmarks, notes, and exam scores across every device.
               </p>
             </article>
 
@@ -268,7 +281,73 @@
       </div>
     </footer>
 
+    <!-- Auth Modal -->
+    <div class="auth-modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
+      <div class="auth-modal-card">
+        <button type="button" class="auth-modal-close" id="auth-modal-close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+
+        <div id="auth-signed-out-view">
+          <div class="auth-modal-head">
+            <span class="auth-cloud-badge" data-i18n="authBadge">Cloud Progress Sync</span>
+            <h3 id="auth-modal-title" data-i18n="authTitleSignIn">Sign In to Sync Progress</h3>
+            <p class="auth-modal-sub" data-i18n="authSubtitle">
+              Optional — keep learning as a guest, or sign in to save and resume across devices.
+            </p>
+          </div>
+
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab active" id="auth-tab-signin" role="tab" aria-selected="true" data-i18n="authTabSignIn">Sign In</button>
+            <button type="button" class="auth-tab" id="auth-tab-signup" role="tab" aria-selected="false" data-i18n="authTabSignUp">Create Account</button>
+          </div>
+
+          <form id="auth-form" class="auth-form" novalidate>
+            <label class="auth-field">
+              <span data-i18n="authEmailLabel">Email</span>
+              <input type="email" id="auth-email" required autocomplete="email" placeholder="you@example.com" />
+            </label>
+            <label class="auth-field">
+              <span data-i18n="authPasswordLabel">Password</span>
+              <input type="password" id="auth-password" required minlength="6" autocomplete="current-password" placeholder="••••••" />
+            </label>
+
+            <div class="auth-message" id="auth-message" hidden></div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="auth-submit-btn">
+              <span data-i18n="authSubmitSignIn">Sign In</span>
+            </button>
+          </form>
+        </div>
+
+        <div id="auth-signed-in-view" hidden>
+          <div class="auth-modal-head">
+            <span class="auth-cloud-badge is-synced" data-i18n="authSyncedBadge">Connected · Cloud Sync Active</span>
+            <h3 data-i18n="authAccountTitle">Your Account</h3>
+            <p class="auth-account-email" id="auth-account-email"></p>
+            <p class="auth-modal-sub" data-i18n="authAccountDesc">
+              Your progress across all RGsoft Free Courses syncs automatically when you study.
+            </p>
+          </div>
+          <div class="auth-message is-success" id="auth-sync-summary" hidden></div>
+          <div class="auth-account-actions">
+            <button type="button" class="btn btn-secondary btn-block" id="auth-sync-now-btn" data-i18n="authSyncNow">
+              Refresh Progress from Cloud
+            </button>
+            <button type="button" class="btn btn-danger btn-block" id="auth-signout-btn" data-i18n="authSignOut">
+              Sign Out
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="./courses.js"></script>
+    <script src="./supabase-config.js"></script>
     <script src="./app.js"></script>
   </body>
 </html>

@@ -14,6 +14,7 @@ import {
   Award,
   CheckCircle2,
   ArrowLeft,
+  Cloud,
 } from 'lucide-react';
 import { getCourseModules, TOTAL_LESSONS } from './data/courseData';
 import { useCourseProgress } from './hooks/useCourseProgress';
@@ -23,6 +24,7 @@ import { ModuleQuizView } from './components/ModuleQuizView';
 import { FinalExamView } from './components/FinalExamView';
 import { CheatSheetsView, GlossaryView, SettingsView } from './components/ResourcesView';
 import { GlossaryProvider } from './components/GlossaryPopup';
+import { AuthModal } from './components/AuthModal';
 import { useLanguage } from './i18n/LanguageContext';
 
 type ActiveView = 'dashboard' | 'lesson' | 'quiz' | 'exam' | 'cheatsheets' | 'glossary' | 'settings';
@@ -32,6 +34,9 @@ export function App() {
   const modules = getCourseModules(lang);
   const {
     progress,
+    user,
+    syncStatus,
+    forceSync,
     setStudentName,
     toggleLessonComplete,
     markLessonComplete,
@@ -56,6 +61,7 @@ export function App() {
     progress.lastVisited.lessonId || modules[0].lessons[0].id
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
@@ -225,6 +231,32 @@ export function App() {
                 }`}
               >
                 МК
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setAuthModalOpen(true)}
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border text-xs font-bold transition cursor-pointer shrink-0 ${
+                user
+                  ? 'border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300'
+                  : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+              }`}
+              title={user ? user.email || 'Account' : lang === 'mk' ? 'Најави се за синхронизација' : 'Sign in to sync progress'}
+            >
+              {user && (
+                <span
+                  className={`w-2 h-2 rounded-full ${
+                    syncStatus === 'syncing'
+                      ? 'bg-amber-400 animate-pulse'
+                      : syncStatus === 'error'
+                      ? 'bg-rose-500'
+                      : 'bg-emerald-500'
+                  }`}
+                />
+              )}
+              <Cloud className="w-3.5 h-3.5" />
+              <span className="hidden md:inline max-w-[110px] truncate">
+                {user ? (user.email || '').split('@')[0] : lang === 'mk' ? 'Најава' : 'Sign In'}
               </span>
             </button>
             <button
@@ -462,6 +494,14 @@ export function App() {
           </main>
         </div>
       </div>
+      <AuthModal
+        open={authModalOpen}
+        onClose={() => setAuthModalOpen(false)}
+        user={user}
+        syncStatus={syncStatus}
+        onForceSync={forceSync}
+        lang={lang}
+      />
     </GlossaryProvider>
   );
 }
