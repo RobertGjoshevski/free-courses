@@ -9,6 +9,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { CourseModule } from '../types/course';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface ModuleQuizViewProps {
   module: CourseModule;
@@ -27,6 +28,7 @@ export const ModuleQuizView: React.FC<ModuleQuizViewProps> = ({
   onNextModule,
   onOpenFinalExam,
 }) => {
+  const { t } = useLanguage();
   const [currentIdx, setCurrentIdx] = useState(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [answers, setAnswers] = useState<number[]>([]);
@@ -79,10 +81,10 @@ export const ModuleQuizView: React.FC<ModuleQuizViewProps> = ({
 
         <div className="space-y-2">
           <div className="text-xs font-extrabold uppercase tracking-wider" style={{ color: module.theme.hex }}>
-            Module {module.number} Knowledge Check Complete
+            {t('moduleLabel')} {module.number} · {t('quizCompleteTag')}
           </div>
           <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white">
-            {score} / {questions.length} Correct ({percent}%)
+            {score} / {questions.length} {t('correctWord')} ({percent}%)
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-300">
             {passed
@@ -97,14 +99,14 @@ export const ModuleQuizView: React.FC<ModuleQuizViewProps> = ({
             onClick={handleRetry}
             className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm font-bold flex items-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
           >
-            <RotateCcw className="w-4 h-4" /> Retake Quiz
+            <RotateCcw className="w-4 h-4" /> {t('retakeQuiz')}
           </button>
           <button
             type="button"
             onClick={onBackToLesson}
             className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm font-bold flex items-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
           >
-            <ArrowLeft className="w-4 h-4" /> Review Lessons
+            <ArrowLeft className="w-4 h-4" /> {t('reviewLessons')}
           </button>
           {hasNextModule ? (
             <button
@@ -113,7 +115,7 @@ export const ModuleQuizView: React.FC<ModuleQuizViewProps> = ({
               className="px-5 py-2.5 rounded-xl text-white text-sm font-extrabold flex items-center gap-2 shadow-md cursor-pointer"
               style={{ backgroundColor: module.theme.hex }}
             >
-              Next Module <ArrowRight className="w-4 h-4" />
+              {t('nextModule')} <ArrowRight className="w-4 h-4" />
             </button>
           ) : (
             <button
@@ -121,7 +123,7 @@ export const ModuleQuizView: React.FC<ModuleQuizViewProps> = ({
               onClick={onOpenFinalExam}
               className="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-extrabold flex items-center gap-2 shadow-md cursor-pointer"
             >
-              <Sparkles className="w-4 h-4" /> Proceed to Final Certification Exam
+              <Sparkles className="w-4 h-4" /> {t('proceedFinalExam')}
             </button>
           )}
         </div>
@@ -137,13 +139,13 @@ export const ModuleQuizView: React.FC<ModuleQuizViewProps> = ({
           onClick={onBackToLesson}
           className="text-xs font-bold text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center gap-1 cursor-pointer"
         >
-          <ArrowLeft className="w-3.5 h-3.5" /> Back to Module {module.number} Lessons
+          <ArrowLeft className="w-3.5 h-3.5" /> {t('backToModule')} {module.number}
         </button>
         <span
           className="text-xs font-extrabold px-3 py-1 rounded-full text-white"
           style={{ backgroundColor: module.theme.hex }}
         >
-          Question {currentIdx + 1} of {questions.length} · Pass ≥ 80%
+          {t('questionOf')} {currentIdx + 1} {t('ofWord')} {questions.length} · {t('passThreshold')}
         </span>
       </div>
 
@@ -219,7 +221,7 @@ export const ModuleQuizView: React.FC<ModuleQuizViewProps> = ({
           <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
             <div className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
               <strong className={selectedOption === currentQ.correctIndex ? 'text-emerald-600' : 'text-rose-600'}>
-                {selectedOption === currentQ.correctIndex ? 'Correct! ' : 'Not quite! '}
+                {selectedOption === currentQ.correctIndex ? t('correctExcl') : t('notQuiteExcl')}
               </strong>
               {currentQ.explanation}
             </div>
@@ -230,7 +232,7 @@ export const ModuleQuizView: React.FC<ModuleQuizViewProps> = ({
                 className="px-5 py-2.5 rounded-xl text-white text-sm font-extrabold flex items-center gap-1.5 shadow cursor-pointer"
                 style={{ backgroundColor: module.theme.hex }}
               >
-                {currentIdx + 1 < questions.length ? 'Next Question' : 'See Quiz Results'}{' '}
+                {currentIdx + 1 < questions.length ? t('nextQuestion') : t('seeQuizResults')}{' '}
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>

@@ -24,6 +24,7 @@ import {
 } from 'recharts';
 import { COURSE_MODULES, FINAL_EXAM_QUESTIONS } from '../data/courseData';
 import { FinalExamResult, QuizQuestion } from '../types/course';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface FinalExamViewProps {
   studentName: string;
@@ -49,6 +50,7 @@ export const FinalExamView: React.FC<FinalExamViewProps> = ({
   onRecordExam,
   onSelectModule,
 }) => {
+  const { t } = useLanguage();
   const [phase, setPhase] = useState<'intro' | 'taking' | 'results'>(
     existingResult ? 'results' : 'intro'
   );
@@ -126,39 +128,39 @@ export const FinalExamView: React.FC<FinalExamViewProps> = ({
       <div className="max-w-3xl mx-auto space-y-6 animate-fade-in">
         <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-7 sm:p-10 border border-amber-500/30 shadow-xl space-y-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold">
-            <GraduationCap className="w-4 h-4" /> Final Certification Exam
+            <GraduationCap className="w-4 h-4" /> {t('examTag')}
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold">
-            US Truck Dispatching Mastery Assessment
+            {t('examIntroTitle')}
           </h1>
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Prove you are ready to dispatch US freight legally and profitably. This comprehensive exam tests all 10 modules—including HOS & Split Sleeper rules, axle weights, DAT/TMS workflows, Rate Con traps, True-RPM math, negotiation, factoring/fraud defense, and business setup.
+            {t('examIntroDesc')}
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
             <div className="bg-slate-950/60 border border-slate-700 rounded-2xl p-4">
-              <div className="text-amber-400 font-extrabold text-xl">{FINAL_EXAM_QUESTIONS.length} Questions</div>
-              <div className="text-slate-400 mt-1">Randomized across all 10 modules</div>
+              <div className="text-amber-400 font-extrabold text-xl">{FINAL_EXAM_QUESTIONS.length} {t('questionsUnit')}</div>
+              <div className="text-slate-400 mt-1">{t('examRandomized')}</div>
             </div>
             <div className="bg-slate-950/60 border border-slate-700 rounded-2xl p-4">
-              <div className="text-emerald-400 font-extrabold text-xl">80% to Pass</div>
-              <div className="text-slate-400 mt-1">At least {Math.ceil(FINAL_EXAM_QUESTIONS.length * 0.8)} correct answers required</div>
+              <div className="text-emerald-400 font-extrabold text-xl">{t('toPass')}</div>
+              <div className="text-slate-400 mt-1">{t('minCorrectPrefix')} {Math.ceil(FINAL_EXAM_QUESTIONS.length * 0.8)} {t('minCorrectSuffix')}</div>
             </div>
             <div className="bg-slate-950/60 border border-slate-700 rounded-2xl p-4">
-              <div className="text-sky-400 font-extrabold text-xl">Certificate</div>
-              <div className="text-slate-400 mt-1">Printable PDF certificate upon passing</div>
+              <div className="text-sky-400 font-extrabold text-xl">{t('certificateWord')}</div>
+              <div className="text-slate-400 mt-1">{t('printableCertNote')}</div>
             </div>
           </div>
 
           <div className="bg-slate-950/50 border border-slate-700 rounded-2xl p-4 space-y-2">
             <label className="block text-xs font-bold text-slate-300">
-              Full Name to Print on Your Certificate:
+              {t('certNameLabel')}
             </label>
             <input
               type="text"
               value={studentName}
               onChange={(e) => onSetStudentName(e.target.value)}
-              placeholder="e.g. Alex Morgan"
+              placeholder={t('studentNamePlaceholder')}
               className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
             />
           </div>
@@ -168,7 +170,7 @@ export const FinalExamView: React.FC<FinalExamViewProps> = ({
             onClick={startNewExam}
             className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition cursor-pointer"
           >
-            Start 45-Question Certification Exam <ArrowRight className="w-4 h-4" />
+            {t('startExamBtn')} <ArrowRight className="w-4 h-4" />
           </button>
         </div>
       </div>
@@ -212,7 +214,7 @@ export const FinalExamView: React.FC<FinalExamViewProps> = ({
                   : 'border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300'
               }`}
             >
-              <Flag className="w-3.5 h-3.5" /> {isFlagged ? 'Flagged for Review' : 'Flag Question'}
+              <Flag className="w-3.5 h-3.5" /> {isFlagged ? t('flagForReview') : t('flagQuestion')}
             </button>
           </div>
 
@@ -265,7 +267,7 @@ export const FinalExamView: React.FC<FinalExamViewProps> = ({
                 onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
                 className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-bold disabled:opacity-40 flex items-center gap-1 cursor-pointer"
               >
-                <ArrowLeft className="w-4 h-4" /> Prev
+                <ArrowLeft className="w-4 h-4" /> {t('prevBtn')}
               </button>
 
               {currentIdx < questions.length - 1 ? (
@@ -274,7 +276,7 @@ export const FinalExamView: React.FC<FinalExamViewProps> = ({
                   onClick={() => setCurrentIdx((i) => Math.min(questions.length - 1, i + 1))}
                   className="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-xs sm:text-sm font-extrabold flex items-center gap-1.5 cursor-pointer"
                 >
-                  Next Question <ArrowRight className="w-4 h-4" />
+                  {t('nextQuestion')} <ArrowRight className="w-4 h-4" />
                 </button>
               ) : (
                 <button
@@ -282,7 +284,7 @@ export const FinalExamView: React.FC<FinalExamViewProps> = ({
                   onClick={handleSubmitExam}
                   className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-xs sm:text-sm font-extrabold shadow-md cursor-pointer"
                 >
-                  Submit Final Exam ({answeredCount}/{questions.length})
+                  {t('submitExam')} ({answeredCount}/{questions.length})
                 </button>
               )}
             </div>
@@ -293,9 +295,9 @@ export const FinalExamView: React.FC<FinalExamViewProps> = ({
         <div className="lg:col-span-4 space-y-4">
           <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4 sticky top-20">
             <div className="flex items-center justify-between text-xs font-bold">
-              <span className="text-slate-600 dark:text-slate-300">Question Navigator</span>
+              <span className="text-slate-600 dark:text-slate-300">{t('questionNav')}</span>
               <span className="text-sky-600 dark:text-sky-400">
-                {answeredCount} / {questions.length} Answered
+                {answeredCount} / {questions.length} {t('answeredWord')}
               </span>
             </div>
             <div className="grid grid-cols-5 sm:grid-cols-9 lg:grid-cols-5 gap-1.5">
@@ -330,10 +332,10 @@ export const FinalExamView: React.FC<FinalExamViewProps> = ({
               onClick={handleSubmitExam}
               className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow transition cursor-pointer"
             >
-              Finish & Grade Exam ({answeredCount}/{questions.length})
+              {t('finishGradeBtn')} ({answeredCount}/{questions.length})
             </button>
             <p className="text-[11px] text-slate-500 text-center flex items-center justify-center gap-1">
-              <Clock className="w-3.5 h-3.5" /> Take your time — passing threshold is 80%
+              <Clock className="w-3.5 h-3.5" /> {t('takeYourTime')}
             </p>
           </div>
         </div>
@@ -366,11 +368,11 @@ export const FinalExamView: React.FC<FinalExamViewProps> = ({
           </div>
           <div>
             <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Final Exam Score · Pass Threshold: 80%
+              {t('examScoreTag')}
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
               {activeResult.score} / {activeResult.total} ({activeResult.percent}%) —{' '}
-              {activeResult.passed ? 'CERTIFIED PASS!' : 'NOT PASSED YET'}
+              {activeResult.passed ? t('certifiedPass') : t('notPassedYet')}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
               {activeResult.passed
@@ -386,7 +388,7 @@ export const FinalExamView: React.FC<FinalExamViewProps> = ({
             onClick={startNewExam}
             className="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer"
           >
-            <RotateCcw className="w-4 h-4" /> Retake Exam
+            <RotateCcw className="w-4 h-4" /> {t('retakeExam')}
           </button>
           {activeResult.passed && (
             <button
@@ -394,7 +396,7 @@ export const FinalExamView: React.FC<FinalExamViewProps> = ({
               onClick={() => window.print()}
               className="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-amber-400 text-white dark:text-slate-950 text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow cursor-pointer"
             >
-              <Printer className="w-4 h-4" /> Print / Save PDF Certificate
+              <Printer className="w-4 h-4" /> {t('printCertificate')}
             </button>
           )}
         </div>
@@ -404,7 +406,7 @@ export const FinalExamView: React.FC<FinalExamViewProps> = ({
       {activeResult.passed && (
         <div className="print-only-container space-y-3">
           <div className="no-print flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-bold text-slate-500">Update name on certificate:</span>
+            <span className="text-xs font-bold text-slate-500">{t('updateCertName')}</span>
             <input
               type="text"
               value={studentName}
@@ -464,10 +466,10 @@ export const FinalExamView: React.FC<FinalExamViewProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
-              Module-by-Module Performance Analytics
+              {t('moduleAnalytics')}
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              See exactly which dispatching domains you dominated and any below 80% to review.
+              {t('moduleAnalyticsSub')}
             </p>
           </div>
           {Object.keys(answers).length > 0 && (
@@ -476,7 +478,7 @@ export const FinalExamView: React.FC<FinalExamViewProps> = ({
               onClick={() => setShowReview((v) => !v)}
               className="text-xs font-bold px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
             >
-              {showReview ? 'Hide Answer Review' : 'Review All Exam Answers'}
+              {showReview ? t('hideReview') : t('reviewAnswers')}
             </button>
           )}
         </div>

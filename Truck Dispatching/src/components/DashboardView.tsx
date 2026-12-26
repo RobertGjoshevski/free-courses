@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { COURSE_MODULES, TOTAL_LESSONS } from '../data/courseData';
 import { CourseProgressState } from '../types/course';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface DashboardViewProps {
   progress: CourseProgressState;
@@ -31,6 +32,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   onOpenGlossary,
   onSetStudentName,
 }) => {
+  const { t } = useLanguage();
   const completedCount = progress.completedLessons.length;
   const overallPercent = Math.round((completedCount / TOTAL_LESSONS) * 100);
   const badgesEarned = Object.values(progress.moduleQuizzes).filter((q) => q.passed).length;
@@ -65,13 +67,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div className="lg:col-span-8 space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-xs font-bold">
               <Sparkles className="w-3.5 h-3.5" />
-              US Freight Market · Zero-to-Pro Interactive Course · rgsoft.org
+              {t('heroBadge')}
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-              Truck Dispatching <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-amber-300 to-emerald-400">Mastery</span>
+              {t('heroTitleMain')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-amber-300 to-emerald-400">{t('heroTitleAccent')}</span>
             </h1>
             <p className="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
-              Master every part of US truck dispatching—from FMCSA compliance, HOS/Split Sleeper, DAT & Truckstop software labs, and high-profit negotiation to landing your first dispatch job or launching an independent agency.
+              {t('heroDesc')}
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -81,7 +83,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 className="px-5 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-sky-500/25 transition cursor-pointer"
               >
                 <PlayCircle className="w-4 h-4" />
-                {completedCount === 0 ? 'Start Module 1 Now' : `Continue: ${nextTarget.title}`}
+                {completedCount === 0 ? t('startModule1') : `${t('continuePrefix')} ${nextTarget.title}`}
               </button>
               <button
                 type="button"
@@ -89,7 +91,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur border border-white/20 text-white font-bold text-sm flex items-center gap-2 transition cursor-pointer"
               >
                 <GraduationCap className="w-4 h-4 text-amber-300" />
-                {progress.finalExam?.passed ? 'View Certificate' : 'Final Certification Exam'}
+                {progress.finalExam?.passed ? t('viewCertificate') : t('finalCertExam')}
               </button>
             </div>
           </div>
@@ -97,7 +99,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           {/* Live Progress Widget */}
           <div className="lg:col-span-4 bg-slate-950/75 backdrop-blur-md border border-slate-700/80 rounded-2xl p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Your Local Progress</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">{t('yourLocalProgress')}</span>
               <span className="text-lg font-extrabold text-sky-400">{overallPercent}%</span>
             </div>
             <div className="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
@@ -112,29 +114,29 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <div className="text-lg font-extrabold text-white">
                   {completedCount}/{TOTAL_LESSONS}
                 </div>
-                <div className="text-[11px] text-slate-400">Lessons</div>
+                <div className="text-[11px] text-slate-400">{t('statLessons')}</div>
               </div>
               <div className="bg-slate-900/90 rounded-xl p-2.5 border border-slate-800">
                 <div className="text-lg font-extrabold text-amber-400">{badgesEarned}/10</div>
-                <div className="text-[11px] text-slate-400">Badges</div>
+                <div className="text-[11px] text-slate-400">{t('statBadges')}</div>
               </div>
               <div className="bg-slate-900/90 rounded-xl p-2.5 border border-slate-800">
                 <div className="text-lg font-extrabold text-emerald-400">
                   {progress.finalExam ? `${progress.finalExam.percent}%` : '—'}
                 </div>
-                <div className="text-[11px] text-slate-400">Final Exam</div>
+                <div className="text-[11px] text-slate-400">{t('statFinalExam')}</div>
               </div>
             </div>
 
             <div className="pt-1">
               <label className="block text-[11px] font-semibold text-slate-400 mb-1">
-                Student Name (saved locally for your Certificate)
+                {t('studentNameLabel')}
               </label>
               <input
                 type="text"
                 value={progress.studentName}
                 onChange={(e) => onSetStudentName(e.target.value)}
-                placeholder="Enter your full name..."
+                placeholder={t('studentNamePlaceholder')}
                 className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400"
               />
             </div>
@@ -155,9 +157,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
             <ArrowRight className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition" />
           </div>
-          <div className="font-bold text-slate-900 dark:text-white text-sm">Cheat Sheets & Scripts Vault</div>
+          <div className="font-bold text-slate-900 dark:text-white text-sm">{t('quickCheatTitle')}</div>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            6 printable guides: Rate Con 15-Point Audit, Broker Scripts, HOS Card, Cold Emails & Accessorial Rates.
+            {t('quickCheatDesc')}
           </p>
         </button>
 
@@ -172,9 +174,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
             <ArrowRight className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition" />
           </div>
-          <div className="font-bold text-slate-900 dark:text-white text-sm">Interactive Freight Glossary</div>
+          <div className="font-bold text-slate-900 dark:text-white text-sm">{t('quickGlossaryTitle')}</div>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Instant searchable dictionary of 50 US trucking terms, acronyms, and real-world dispatch examples.
+            {t('quickGlossaryDesc')}
           </p>
         </button>
 
@@ -189,9 +191,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
             <ArrowRight className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition" />
           </div>
-          <div className="font-bold text-slate-900 dark:text-white text-sm">13 Live Simulators & Calculators</div>
+          <div className="font-bold text-slate-900 dark:text-white text-sm">{t('quickLabsTitle')}</div>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Practice on Simulated DAT Load Board, TMS Kanban, HOS Split-Sleeper Lab, Negotiation Game & Profit Math!
+            {t('quickLabsDesc')}
           </p>
         </button>
       </div>
@@ -201,10 +203,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <div className="flex flex-wrap items-end justify-between gap-2 mb-4">
           <div>
             <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
-              Course Curriculum (10 Modules)
+              {t('curriculumHeading')}
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              Step-by-step lessons with real-world dispatch workflows, hands-on interactive labs, and a mastery quiz (80%+ to earn each badge).
+              {t('curriculumSub')}
             </p>
           </div>
         </div>
@@ -236,7 +238,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                       className="px-2.5 py-1 rounded-full text-[11px] font-extrabold text-white shadow"
                       style={{ backgroundColor: mod.theme.hex }}
                     >
-                      Module {mod.number} · {mod.shortTitle}
+                      {t('moduleLabel')} {mod.number} · {mod.shortTitle}
                     </span>
                   </div>
                   {quizRec?.passed && (
@@ -246,7 +248,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   )}
                   <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] text-slate-200 font-semibold">
                     <span className="flex items-center gap-1">
-                      <BookOpen className="w-3.5 h-3.5" /> {mod.lessons.length} Lessons + Quiz
+                      <BookOpen className="w-3.5 h-3.5" /> {mod.lessons.length} {t('lessonsPlusQuiz')}
                     </span>
                     <span className="flex items-center gap-1">
                       <Clock className="w-3.5 h-3.5" /> {mod.estimatedTime}
@@ -268,7 +270,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-semibold text-slate-600 dark:text-slate-300">
-                        {modCompleted}/{mod.lessons.length} lessons done
+                        {modCompleted}/{mod.lessons.length} {t('lessonsDone')}
                       </span>
                       <span className="font-extrabold" style={{ color: mod.theme.hex }}>
                         {modPct}%
@@ -292,11 +294,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white border border-amber-500/30 shadow-lg flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-2 text-center md:text-left">
           <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-400">
-            <Award className="w-4 h-4" /> Final Certification Assessment · Pass Threshold: 80%
+            <Award className="w-4 h-4" /> {t('certBannerTag')}
           </div>
-          <h3 className="text-2xl font-extrabold">Ready to Prove Your Dispatch Mastery?</h3>
+          <h3 className="text-2xl font-extrabold">{t('certBannerTitle')}</h3>
           <p className="text-sm text-slate-300 max-w-2xl">
-            Complete the 45-question comprehensive US Truck Dispatching exam covering HOS math, Rate Con traps, DAT/TMS workflows, negotiation, fraud defense, and business scaling—and unlock your personalized printable Certificate of Completion!
+            {t('certBannerDesc')}
           </p>
         </div>
         <button
@@ -306,8 +308,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         >
           <CheckCircle2 className="w-4 h-4" />
           {progress.finalExam?.passed
-            ? `Passed (${progress.finalExam.percent}%) · View Certificate`
-            : 'Take Final Certification Exam'}
+            ? `${t('passedViewCert')} (${progress.finalExam.percent}%) · ${t('viewCertificate')}`
+            : t('takeFinalExam')}
         </button>
       </div>
     </div>

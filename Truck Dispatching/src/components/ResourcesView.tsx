@@ -13,8 +13,10 @@ import {
 } from 'lucide-react';
 import { CHEAT_SHEETS } from '../data/cheatSheets';
 import { GLOSSARY_TERMS } from '../data/glossary';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export const CheatSheetsView: React.FC = () => {
+  const { t } = useLanguage();
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const handleCopy = (id: string, text: string) => {
@@ -29,10 +31,10 @@ export const CheatSheetsView: React.FC = () => {
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
             <FileText className="w-7 h-7 text-amber-500" />
-            Cheat Sheets, Scripts & Templates Vault
+            {t('cheatTitle')}
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Copy-paste broker scripts, audit checklists, and HOS quick cards ready for your real dispatch desk.
+            {t('cheatSub')}
           </p>
         </div>
         <button
@@ -40,7 +42,7 @@ export const CheatSheetsView: React.FC = () => {
           onClick={() => window.print()}
           className="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-amber-400 text-white dark:text-slate-950 text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow cursor-pointer"
         >
-          <Printer className="w-4 h-4" /> Print / Save PDF
+          <Printer className="w-4 h-4" /> {t('printPdf')}
         </button>
       </div>
 
@@ -89,11 +91,11 @@ export const CheatSheetsView: React.FC = () => {
                       >
                         {copiedId === `${sheet.id}-${sIdx}` ? (
                           <>
-                            <Check className="w-3.5 h-3.5 text-emerald-400" /> Copied
+                            <Check className="w-3.5 h-3.5 text-emerald-400" /> {t('copied')}
                           </>
                         ) : (
                           <>
-                            <Copy className="w-3.5 h-3.5" /> Copy
+                            <Copy className="w-3.5 h-3.5" /> {t('copy')}
                           </>
                         )}
                       </button>
@@ -111,6 +113,7 @@ export const CheatSheetsView: React.FC = () => {
 };
 
 export const GlossaryView: React.FC = () => {
+  const { t } = useLanguage();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<string>('All');
   const categories = ['All', 'Operations', 'Financial', 'Compliance', 'Equipment', 'Software', 'Negotiation'];
@@ -131,10 +134,10 @@ export const GlossaryView: React.FC = () => {
       <div>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
           <BookOpen className="w-7 h-7 text-sky-500" />
-          Interactive US Freight Glossary ({GLOSSARY_TERMS.length} Terms)
+          {t('glossaryTitle')} ({GLOSSARY_TERMS.length} {t('termsUnit')})
         </h1>
         <p className="text-sm text-slate-500 dark:text-slate-400">
-          Search any acronym or industry term and see a real-world dispatch example instantly.
+          {t('glossarySub')}
         </p>
       </div>
 
@@ -145,7 +148,7 @@ export const GlossaryView: React.FC = () => {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search terms (e.g. TONU, HOS, Tri-Haul, NOA, Split Sleeper)..."
+            placeholder={t('glossarySearchPlaceholder')}
             className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-sky-500"
           />
         </div>
@@ -161,7 +164,7 @@ export const GlossaryView: React.FC = () => {
                   : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
               }`}
             >
-              {cat}
+              {cat === 'All' ? t('allFilter') : cat}
             </button>
           ))}
         </div>
@@ -176,7 +179,7 @@ export const GlossaryView: React.FC = () => {
             <div className="flex items-start justify-between gap-2">
               <div>
                 <h3 className="font-extrabold text-slate-900 dark:text-white text-base">{item.term}</h3>
-                {item.aka && <div className="text-[11px] text-slate-400">Also known as: {item.aka}</div>}
+                {item.aka && <div className="text-[11px] text-slate-400">{t('akaLabel')} {item.aka}</div>}
               </div>
               <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 shrink-0">
                 {item.category}
@@ -184,7 +187,7 @@ export const GlossaryView: React.FC = () => {
             </div>
             <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">{item.definition}</p>
             <div className="text-xs bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-xl text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700">
-              <strong className="text-emerald-600 dark:text-emerald-400">Example:</strong> {item.example}
+              <strong className="text-emerald-600 dark:text-emerald-400">{t('exampleLabel')}</strong> {item.example}
             </div>
           </div>
         ))}
@@ -208,6 +211,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   onImportJSON,
   onResetProgress,
 }) => {
+  const { t } = useLanguage();
   const [importText, setImportText] = useState('');
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
@@ -234,44 +238,44 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       <div>
         <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
           <Settings className="w-6 h-6 text-slate-500" />
-          Local Storage Progress & Backup
+          {t('settingsTitle')}
         </h1>
         <p className="text-sm text-slate-500 dark:text-slate-400">
-          Your completed lessons, quiz scores, personal notes, bookmarks, and certificate are automatically saved in your browser’s Local Storage—no login required!
+          {t('settingsSub')}
         </p>
       </div>
 
       <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
         <div>
           <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">
-            Student Name (for Certificate)
+            {t('settingsNameLabel')}
           </label>
           <input
             type="text"
             value={studentName}
             onChange={(e) => onSetStudentName(e.target.value)}
-            placeholder="Your full name"
+            placeholder={t('settingsNamePlaceholder')}
             className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
           />
         </div>
 
         <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
-          <div className="text-sm font-bold text-slate-900 dark:text-white">Transfer Progress Between Devices</div>
+          <div className="text-sm font-bold text-slate-900 dark:text-white">{t('transferTitle')}</div>
           <p className="text-xs text-slate-500">
-            Export your progress as a JSON file to keep a backup or restore it on another browser/computer.
+            {t('transferDesc')}
           </p>
           <button
             type="button"
             onClick={handleDownload}
             className="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer"
           >
-            <Download className="w-4 h-4" /> Download Progress Backup (.json)
+            <Download className="w-4 h-4" /> {t('downloadBackup')}
           </button>
         </div>
 
         <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
           <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
-            Restore Backup (Paste exported JSON here)
+            {t('restoreLabel')}
           </label>
           <textarea
             rows={3}
@@ -286,7 +290,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             disabled={!importText.trim()}
             className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer"
           >
-            <Upload className="w-4 h-4" /> Restore Progress
+            <Upload className="w-4 h-4" /> {t('restoreBtn')}
           </button>
         </div>
 
@@ -303,12 +307,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               onClick={() => setConfirmReset(true)}
               className="text-xs font-bold text-rose-600 hover:text-rose-700 inline-flex items-center gap-1.5 cursor-pointer"
             >
-              <Trash2 className="w-4 h-4" /> Reset All Course Progress
+              <Trash2 className="w-4 h-4" /> {t('resetBtn')}
             </button>
           ) : (
             <div className="flex items-center gap-3 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-800">
               <span className="text-xs font-bold text-rose-800 dark:text-rose-200">
-                Are you sure? This clears all local lessons, quizzes, notes, and certificates.
+                {t('resetConfirmText')}
               </span>
               <button
                 type="button"
@@ -319,14 +323,14 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 }}
                 className="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer"
               >
-                Yes, Reset
+                {t('yesReset')}
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmReset(false)}
                 className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 text-xs font-bold cursor-pointer"
               >
-                Cancel
+                {t('cancel')}
               </button>
             </div>
           )}

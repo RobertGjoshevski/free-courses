@@ -43,13 +43,13 @@
           </span>
           <span class="brand-copy">
             <span class="brand-name">RGsoft</span>
-            <span class="brand-sub">Free Courses</span>
+            <span class="brand-sub" data-i18n="brandSub">Free Courses</span>
           </span>
         </a>
 
         <nav class="header-nav" aria-label="Primary Navigation">
-          <a href="#courses" class="nav-link">Courses</a>
-          <a href="#how-it-works" class="nav-link">How It Works</a>
+          <a href="#courses" class="nav-link" data-i18n="navCourses">Courses</a>
+          <a href="#how-it-works" class="nav-link" data-i18n="navHowItWorks">How It Works</a>
           <a href="https://rgsoft.org" target="_blank" rel="noopener noreferrer" class="nav-link nav-external">
             rgsoft.org
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -57,6 +57,16 @@
               <path d="M7 7h10v10" />
             </svg>
           </a>
+          <button
+            type="button"
+            class="lang-toggle"
+            id="lang-toggle"
+            aria-label="Switch language between English and Macedonian"
+            title="Switch language (EN / MK)"
+          >
+            <span class="lang-opt" data-lang="en">EN</span>
+            <span class="lang-opt" data-lang="mk">МК</span>
+          </button>
         </nav>
       </div>
     </header>
@@ -67,15 +77,15 @@
         <div class="container hero-inner">
           <div class="hero-badge">
             <span class="pulse-dot" aria-hidden="true"></span>
-            <span>100% Free &middot; Interactive &middot; No Sign-Up Required</span>
+            <span data-i18n="heroBadge">100% Free &middot; Interactive &middot; No Sign-Up Required</span>
           </div>
 
           <h1 class="hero-title">
-            Learn Real-World Skills with
-            <span class="gradient-text">RGsoft Free Courses</span>
+            <span data-i18n="heroTitleStart">Learn Real-World Skills with</span>
+            <span class="gradient-text" data-i18n="heroTitleBrand">RGsoft Free Courses</span>
           </h1>
 
-          <p class="hero-subtitle">
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
             Hands-on, self-paced courses packed with real simulators, practical tools, quizzes,
             and printable certificates. Your progress saves automatically right in your browser.
           </p>
@@ -88,28 +98,28 @@
                 <path d="m12 5 7 7-7 7" />
               </svg>
             </a>
-            <a href="#courses" class="btn btn-secondary">Browse All Courses</a>
+            <a href="#courses" class="btn btn-secondary" data-i18n="heroBrowse">Browse All Courses</a>
           </div>
 
           <div class="hero-metrics" id="hub-metrics" aria-label="Platform highlights">
             <div class="metric-item">
               <strong id="metric-live-courses">1</strong>
-              <span>Live Course</span>
+              <span data-i18n="metricLiveCourse">Live Course</span>
             </div>
             <div class="metric-divider" aria-hidden="true"></div>
             <div class="metric-item">
               <strong id="metric-total-lessons">32</strong>
-              <span>Interactive Lessons</span>
+              <span data-i18n="metricLessons">Interactive Lessons</span>
             </div>
             <div class="metric-divider" aria-hidden="true"></div>
             <div class="metric-item">
               <strong id="metric-total-labs">13</strong>
-              <span>Hands-On Simulators</span>
+              <span data-i18n="metricLabs">Hands-On Simulators</span>
             </div>
             <div class="metric-divider" aria-hidden="true"></div>
             <div class="metric-item">
               <strong>$0</strong>
-              <span>Forever Free</span>
+              <span data-i18n="metricFree">Forever Free</span>
             </div>
           </div>
         </div>
@@ -120,8 +130,8 @@
         <div class="container">
           <div class="section-head">
             <div>
-              <p class="eyebrow">Course Catalog</p>
-              <h2 class="section-title">Choose a Course to Start Learning</h2>
+              <p class="eyebrow" data-i18n="catalogEyebrow">Course Catalog</p>
+              <h2 class="section-title" data-i18n="catalogTitle">Choose a Course to Start Learning</h2>
             </div>
 
             <div class="catalog-controls" id="catalog-controls">
@@ -134,6 +144,7 @@
                   type="search"
                   id="course-search"
                   placeholder="Search courses..."
+                  data-i18n-placeholder="searchPlaceholder"
                   autocomplete="off"
                 />
               </label>
@@ -146,8 +157,8 @@
 
           <!-- Empty State -->
           <div class="empty-state" id="empty-state" hidden>
-            <p>No courses match your search yet.</p>
-            <button type="button" class="btn btn-secondary" id="clear-filters-btn">Show All Courses</button>
+            <p data-i18n="emptyText">No courses match your search yet.</p>
+            <button type="button" class="btn btn-secondary" id="clear-filters-btn" data-i18n="emptyBtn">Show All Courses</button>
           </div>
         </div>
       </section>
@@ -157,8 +168,8 @@
         <div class="container">
           <div class="section-head compact">
             <div>
-              <p class="eyebrow">Built for Learners</p>
-              <h2 class="section-title">Designed to Help You Actually Practice</h2>
+              <p class="eyebrow" data-i18n="featuresEyebrow">Built for Learners</p>
+              <h2 class="section-title" data-i18n="featuresTitle">Designed to Help You Actually Practice</h2>
             </div>
           </div>
 
@@ -172,8 +183,8 @@
                   <path d="M7 17h8" />
                 </svg>
               </div>
-              <h3>Interactive Simulators &amp; Labs</h3>
-              <p>
+              <h3 data-i18n="feat1Title">Interactive Simulators &amp; Labs</h3>
+              <p data-i18n="feat1Desc">
                 Go beyond slides and videos. Practice with real calculators, live decision scenarios,
                 and interactive tools inside every module.
               </p>
@@ -186,8 +197,8 @@
                   <path d="m9 12 2 2 4-4" />
                 </svg>
               </div>
-              <h3>Zero Accounts, Private Progress</h3>
-              <p>
+              <h3 data-i18n="feat2Title">Zero Accounts, Private Progress</h3>
+              <p data-i18n="feat2Desc">
                 Jump right in without creating an account. Your completed lessons, bookmarks, notes,
                 and exam scores save automatically on your device.
               </p>
@@ -200,8 +211,8 @@
                   <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
                 </svg>
               </div>
-              <h3>Final Exam &amp; Certificate</h3>
-              <p>
+              <h3 data-i18n="feat3Title">Final Exam &amp; Certificate</h3>
+              <p data-i18n="feat3Desc">
                 Test your mastery with module quizzes and a comprehensive final exam, then download
                 or print your personalized Certificate of Completion.
               </p>
@@ -215,18 +226,18 @@
         <div class="container">
           <div class="suggest-banner">
             <div class="suggest-copy">
-              <span class="suggest-tag">Growing Library</span>
-              <h2>More Free Courses Are Coming Soon</h2>
-              <p>
+              <span class="suggest-tag" data-i18n="suggestTag">Growing Library</span>
+              <h2 data-i18n="suggestTitle">More Free Courses Are Coming Soon</h2>
+              <p data-i18n="suggestDesc">
                 We are actively expanding the RGsoft Free Courses library across logistics, software,
                 and practical business skills. Want to suggest the next course topic?
               </p>
             </div>
             <div class="suggest-actions">
-              <a href="mailto:info@rgsoft.org?subject=Course%20Suggestion%20for%20FreeCourses.rgsoft.org" class="btn btn-primary">
+              <a href="mailto:info@rgsoft.org?subject=Course%20Suggestion%20for%20FreeCourses.rgsoft.org" class="btn btn-primary" data-i18n="suggestCta">
                 Suggest a Course
               </a>
-              <a href="https://rgsoft.org" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <a href="https://rgsoft.org" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="suggestVisit">
                 Visit RGsoft.org
               </a>
             </div>
@@ -243,14 +254,14 @@
             <img src="./assets/rgsoft-logo.png" alt="RGsoft" class="brand-logo" />
           </span>
           <div>
-            <div class="footer-title">RGsoft Free Courses</div>
-            <div class="footer-note">Built by <a href="https://rgsoft.org" target="_blank" rel="noopener noreferrer">RGsoft</a> &middot; Practical learning made accessible</div>
+            <div class="footer-title" data-i18n="footerTitle">RGsoft Free Courses</div>
+            <div class="footer-note"><span data-i18n="footerBuiltBy">Built by</span> <a href="https://rgsoft.org" target="_blank" rel="noopener noreferrer">RGsoft</a> &middot; <span data-i18n="footerTagline">Practical learning made accessible</span></div>
           </div>
         </div>
 
         <div class="footer-links">
-          <a href="./courses/truck-dispatching/">Truck Dispatching</a>
-          <a href="https://rgsoft.org" target="_blank" rel="noopener noreferrer">Main Website</a>
+          <a href="./courses/truck-dispatching/" data-i18n="footerCourseLink">Truck Dispatching</a>
+          <a href="https://rgsoft.org" target="_blank" rel="noopener noreferrer" data-i18n="footerMainSite">Main Website</a>
           <a href="mailto:info@rgsoft.org">info@rgsoft.org</a>
         </div>
       </div>

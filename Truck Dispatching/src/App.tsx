@@ -23,10 +23,12 @@ import { ModuleQuizView } from './components/ModuleQuizView';
 import { FinalExamView } from './components/FinalExamView';
 import { CheatSheetsView, GlossaryView, SettingsView } from './components/ResourcesView';
 import { GlossaryProvider } from './components/GlossaryPopup';
+import { useLanguage } from './i18n/LanguageContext';
 
 type ActiveView = 'dashboard' | 'lesson' | 'quiz' | 'exam' | 'cheatsheets' | 'glossary' | 'settings';
 
 export function App() {
+  const { lang, toggleLang, t } = useLanguage();
   const {
     progress,
     setStudentName,
@@ -63,6 +65,28 @@ export function App() {
       root.classList.remove('dark');
     }
   }, [progress.darkMode]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const handleBreakpoint = (e: MediaQueryListEvent) => {
+      if (e.matches) setMobileMenuOpen(false);
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+
+    mq.addEventListener('change', handleBreakpoint);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      mq.removeEventListener('change', handleBreakpoint);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [mobileMenuOpen]);
 
   const navigateTo = (nextView: ActiveView, modId?: string, lesId?: string) => {
     const resolvedModId = modId || activeModuleId;
@@ -105,7 +129,7 @@ export function App() {
             type="button"
             onClick={() => setMobileMenuOpen((o) => !o)}
             className="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer"
-            aria-label="Toggle Menu"
+            aria-label={t('toggleMenu')}
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -120,10 +144,10 @@ export function App() {
             </div>
             <div>
               <div className="font-extrabold text-sm sm:text-base leading-none tracking-tight">
-                Truck Dispatching Mastery
+                {t('courseName')}
               </div>
               <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
-                rgsoft.org · Interactive Course
+                {t('courseSub')}
               </div>
             </div>
           </button>
@@ -136,7 +160,7 @@ export function App() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search lessons (HOS, DAT, Factoring, Scripts)..."
+            placeholder={t('searchPlaceholder')}
             className="w-full pl-9 pr-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-sky-400 focus:bg-white dark:focus:bg-slate-900 text-xs sm:text-sm focus:outline-none transition"
           />
           {searchResults.length > 0 && (
@@ -162,24 +186,50 @@ export function App() {
         </div>
 
         {/* Right Controls */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <a
             href="../../"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-            title="Back to RGsoft Free Courses"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            title={t('allCoursesTitle')}
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">All Courses</span>
+            <span className="hidden sm:inline">{t('allCourses')}</span>
           </a>
           <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
-            <span className="text-slate-500 dark:text-slate-400">Progress:</span>
+            <span className="text-slate-500 dark:text-slate-400">{t('progressLabel')}</span>
             <span className="text-sky-600 dark:text-sky-400">{overallPercent}%</span>
           </div>
           <button
             type="button"
+            onClick={toggleLang}
+            className="inline-flex items-center p-0.5 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-[11px] font-extrabold cursor-pointer shrink-0"
+            aria-label="Switch language between English and Macedonian"
+            title="Switch language (EN / MK)"
+          >
+            <span
+              className={`px-2 py-1 rounded-full transition leading-none ${
+                lang === 'en'
+                  ? 'bg-sky-600 text-white shadow-sm'
+                  : 'text-slate-500 dark:text-slate-400'
+              }`}
+            >
+              EN
+            </span>
+            <span
+              className={`px-2 py-1 rounded-full transition leading-none ${
+                lang === 'mk'
+                  ? 'bg-sky-600 text-white shadow-sm'
+                  : 'text-slate-500 dark:text-slate-400'
+              }`}
+            >
+              МК
+            </span>
+          </button>
+          <button
+            type="button"
             onClick={toggleDarkMode}
-            className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-            title="Toggle Dark / Light Theme"
+            className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer shrink-0"
+            title={t('toggleTheme')}
           >
             {progress.darkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
           </button>
@@ -189,102 +239,105 @@ export function App() {
       <div className="max-w-[1600px] mx-auto flex relative">
         {/* Left Sidebar */}
         <aside
-          className={`no-print fixed lg:sticky top-16 left-0 z-30 h-[calc(100vh-4rem)] w-72 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 overflow-y-auto p-4 space-y-5 transition-transform duration-200 ${
+          className={`no-print fixed top-16 bottom-0 left-0 z-30 lg:sticky lg:top-16 lg:bottom-auto lg:h-[calc(100dvh-4rem)] w-72 max-w-[85vw] shrink-0 flex flex-col overflow-hidden bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transition-transform duration-200 ${
             mobileMenuOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full lg:translate-x-0'
           }`}
         >
-          {/* Main Nav */}
-          <div className="space-y-1">
-            <button
-              type="button"
-              onClick={() => navigateTo('dashboard')}
-              className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
-                view === 'dashboard'
-                  ? 'bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300'
-                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-              }`}
-            >
-              <LayoutDashboard className="w-4 h-4" /> Course Dashboard
-            </button>
-            <button
-              type="button"
-              onClick={() => navigateTo('cheatsheets')}
-              className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
-                view === 'cheatsheets'
-                  ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300'
-                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-              }`}
-            >
-              <FileText className="w-4 h-4" /> Cheat Sheets & Scripts
-            </button>
-            <button
-              type="button"
-              onClick={() => navigateTo('glossary')}
-              className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
-                view === 'glossary'
-                  ? 'bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300'
-                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-              }`}
-            >
-              <BookOpen className="w-4 h-4" /> Freight Glossary
-            </button>
-          </div>
-
-          {/* Course Modules */}
-          <div className="space-y-1.5">
-            <div className="px-3 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-              Course Modules (10)
+          {/* Scrollable Navigation & Modules */}
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 space-y-5">
+            {/* Main Nav */}
+            <div className="space-y-1">
+              <button
+                type="button"
+                onClick={() => navigateTo('dashboard')}
+                className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+                  view === 'dashboard'
+                    ? 'bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300'
+                    : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}
+              >
+                <LayoutDashboard className="w-4 h-4" /> {t('navDashboard')}
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateTo('cheatsheets')}
+                className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+                  view === 'cheatsheets'
+                    ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300'
+                    : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}
+              >
+                <FileText className="w-4 h-4" /> {t('navCheatSheets')}
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateTo('glossary')}
+                className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+                  view === 'glossary'
+                    ? 'bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300'
+                    : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}
+              >
+                <BookOpen className="w-4 h-4" /> {t('navGlossary')}
+              </button>
             </div>
-            {COURSE_MODULES.map((mod) => {
-              const isSelected = (view === 'lesson' || view === 'quiz') && activeModuleId === mod.id;
-              const modDoneCount = mod.lessons.filter((l) => progress.completedLessons.includes(l.id)).length;
-              const allLessonsDone = modDoneCount === mod.lessons.length;
-              const quizPassed = progress.moduleQuizzes[mod.id]?.passed;
 
-              return (
-                <button
-                  key={mod.id}
-                  type="button"
-                  onClick={() => navigateTo('lesson', mod.id)}
-                  className={`w-full text-left px-3 py-2.5 rounded-xl transition flex items-center gap-2.5 border cursor-pointer ${
-                    isSelected
-                      ? 'shadow-sm font-extrabold'
-                      : 'border-transparent hover:bg-slate-100 dark:hover:bg-slate-800/70 font-semibold text-slate-700 dark:text-slate-300'
-                  }`}
-                  style={
-                    isSelected
-                      ? {
-                          borderColor: `${mod.theme.hex}66`,
-                          backgroundColor: `${mod.theme.hex}14`,
-                          color: progress.darkMode ? mod.theme.textDark : mod.theme.text,
-                        }
-                      : undefined
-                  }
-                >
-                  <span
-                    className="w-6 h-6 rounded-lg text-[11px] font-extrabold text-white flex items-center justify-center shrink-0"
-                    style={{ backgroundColor: mod.theme.hex }}
+            {/* Course Modules */}
+            <div className="space-y-1.5">
+              <div className="px-3 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                {t('navModulesHeading')}
+              </div>
+              {COURSE_MODULES.map((mod) => {
+                const isSelected = (view === 'lesson' || view === 'quiz') && activeModuleId === mod.id;
+                const modDoneCount = mod.lessons.filter((l) => progress.completedLessons.includes(l.id)).length;
+                const allLessonsDone = modDoneCount === mod.lessons.length;
+                const quizPassed = progress.moduleQuizzes[mod.id]?.passed;
+
+                return (
+                  <button
+                    key={mod.id}
+                    type="button"
+                    onClick={() => navigateTo('lesson', mod.id)}
+                    className={`w-full text-left px-3 py-2.5 rounded-xl transition flex items-center gap-2.5 border cursor-pointer ${
+                      isSelected
+                        ? 'shadow-sm font-extrabold'
+                        : 'border-transparent hover:bg-slate-100 dark:hover:bg-slate-800/70 font-semibold text-slate-700 dark:text-slate-300'
+                    }`}
+                    style={
+                      isSelected
+                        ? {
+                            borderColor: `${mod.theme.hex}66`,
+                            backgroundColor: `${mod.theme.hex}14`,
+                            color: progress.darkMode ? mod.theme.textDark : mod.theme.text,
+                          }
+                        : undefined
+                    }
                   >
-                    {mod.number}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="text-xs truncate">{mod.shortTitle}</div>
-                    <div className="text-[10px] text-slate-400">
-                      {modDoneCount}/{mod.lessons.length} lessons
+                    <span
+                      className="w-6 h-6 rounded-lg text-[11px] font-extrabold text-white flex items-center justify-center shrink-0"
+                      style={{ backgroundColor: mod.theme.hex }}
+                    >
+                      {mod.number}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs truncate">{mod.shortTitle}</div>
+                      <div className="text-[10px] text-slate-400">
+                        {modDoneCount}/{mod.lessons.length} {t('lessonsWord')}
+                      </div>
                     </div>
-                  </div>
-                  {quizPassed ? (
-                    <Award className="w-4 h-4 text-emerald-500 shrink-0" />
-                  ) : allLessonsDone ? (
-                    <CheckCircle2 className="w-4 h-4 text-sky-500 shrink-0" />
-                  ) : null}
-                </button>
-              );
-            })}
+                    {quizPassed ? (
+                      <Award className="w-4 h-4 text-emerald-500 shrink-0" />
+                    ) : allLessonsDone ? (
+                      <CheckCircle2 className="w-4 h-4 text-sky-500 shrink-0" />
+                    ) : null}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Exam & Settings */}
-          <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-1.5">
+          {/* Pinned Exam & Settings Footer */}
+          <div className="shrink-0 p-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-1.5">
             <button
               type="button"
               onClick={() => navigateTo('exam')}
@@ -295,7 +348,7 @@ export function App() {
               }`}
             >
               <span className="flex items-center gap-2">
-                <GraduationCap className="w-4 h-4" /> Final Exam & Cert
+                <GraduationCap className="w-4 h-4" /> {t('navFinalExam')}
               </span>
               {progress.finalExam?.passed && (
                 <span className="px-1.5 py-0.5 rounded bg-emerald-500 text-white text-[10px]">
@@ -313,7 +366,7 @@ export function App() {
                   : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'
               }`}
             >
-              <Settings className="w-4 h-4" /> Backup & Local Storage
+              <Settings className="w-4 h-4" /> {t('navBackup')}
             </button>
           </div>
         </aside>
@@ -321,7 +374,7 @@ export function App() {
         {/* Mobile Backdrop */}
         {mobileMenuOpen && (
           <div
-            className="fixed inset-0 bg-slate-950/50 z-20 lg:hidden"
+            className="fixed inset-0 bg-slate-950/50 z-20 lg:hidden touch-none"
             onClick={() => setMobileMenuOpen(false)}
           />
         )}
@@ -402,7 +455,7 @@ export function App() {
           )}
 
           <footer className="no-print mt-12 pt-6 border-t border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400">
-            Truck Dispatching Mastery · Interactive Open Course · Hosted for <strong className="text-slate-600 dark:text-slate-300">rgsoft.org</strong> · Progress automatically saved in Local Storage
+            {t('footerText')} <strong className="text-slate-600 dark:text-slate-300">rgsoft.org</strong> · {t('footerSaved')}
           </footer>
         </main>
       </div>

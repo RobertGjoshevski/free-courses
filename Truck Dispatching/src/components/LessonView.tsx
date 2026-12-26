@@ -18,6 +18,7 @@ import {
 import { CourseModule, CalloutData } from '../types/course';
 import { LabRenderer } from './labs/LabRenderer';
 import { GlossaryText } from './GlossaryPopup';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface LessonViewProps {
   module: CourseModule;
@@ -106,6 +107,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
   onStartQuiz,
   onBackDashboard,
 }) => {
+  const { lang, t } = useLanguage();
   const [showNotes, setShowNotes] = useState(false);
 
   const lessonIdx = Math.max(
@@ -143,18 +145,18 @@ export const LessonView: React.FC<LessonViewProps> = ({
               onClick={onBackDashboard}
               className="text-xs font-bold text-white/80 hover:text-white flex items-center gap-1 cursor-pointer"
             >
-              <ArrowLeft className="w-3.5 h-3.5" /> All Modules
+              <ArrowLeft className="w-3.5 h-3.5" /> {t('allModules')}
             </button>
             <div className="flex items-center gap-2">
               <span
                 className="px-3 py-1 rounded-full text-xs font-extrabold text-white shadow-sm"
                 style={{ backgroundColor: module.theme.hex }}
               >
-                Module {module.number} · {module.shortTitle} · {module.estimatedTime}
+                {t('moduleLabel')} {module.number} · {module.shortTitle} · {module.estimatedTime}
               </span>
               {quizPassed && (
                 <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500 text-white flex items-center gap-1">
-                  <Award className="w-3.5 h-3.5" /> Quiz Passed ({quizBestPercent}%)
+                  <Award className="w-3.5 h-3.5" /> {t('quizPassed')} ({quizBestPercent}%)
                 </span>
               )}
             </div>
@@ -184,7 +186,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
                   ) : (
                     <Circle className="w-3.5 h-3.5 opacity-60 shrink-0" />
                   )}
-                  <span>Lesson {module.number}.{idx + 1}</span>
+                  <span>{t('lessonLabel')} {module.number}.{idx + 1}</span>
                 </button>
               );
             })}
@@ -194,11 +196,17 @@ export const LessonView: React.FC<LessonViewProps> = ({
               className="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 flex items-center gap-1.5 shadow transition cursor-pointer"
             >
               <Award className="w-3.5 h-3.5" />
-              Module {module.number} Quiz ({module.quiz.length} Qs)
+              {t('moduleLabel')} {module.number} {t('quizLabel')} ({module.quiz.length} {t('qsUnit')})
             </button>
           </div>
         </div>
       </div>
+
+      {lang === 'mk' && t('mkContentNotice') && (
+        <div className="rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 px-4 py-3 text-xs sm:text-sm text-sky-900 dark:text-sky-200">
+          {t('mkContentNotice')}
+        </div>
+      )}
 
       {/* Active Lesson Card */}
       <div
@@ -209,14 +217,14 @@ export const LessonView: React.FC<LessonViewProps> = ({
         <div className="p-5 sm:p-7 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5 max-w-3xl">
             <div className="flex items-center gap-2 text-xs font-bold" style={{ color: module.theme.hex }}>
-              <Clock className="w-3.5 h-3.5" /> {lesson.duration} read + interactive practice
+              <Clock className="w-3.5 h-3.5" /> {lesson.duration} {t('readPlusPractice')}
             </div>
             <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">{lesson.title}</h2>
             <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               <GlossaryText text={lesson.summary} />
             </p>
             <p className="text-[11px] font-medium text-sky-700 dark:text-sky-400">
-              Tip: Tap any <span className="underline decoration-dotted decoration-2 underline-offset-2 font-bold">underlined freight term</span> (like POA, Rate Con, or DAT) for an instant definition.
+              {t('glossaryTipStart')} <span className="underline decoration-dotted decoration-2 underline-offset-2 font-bold">{t('glossaryTipTerm')}</span> {t('glossaryTipEnd')}
             </p>
           </div>
 
@@ -231,7 +239,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
               }`}
             >
               {isBookmarked ? <BookmarkCheck className="w-4 h-4" /> : <Bookmark className="w-4 h-4" />}
-              {isBookmarked ? 'Saved' : 'Bookmark'}
+              {isBookmarked ? t('saved') : t('bookmark')}
             </button>
 
             <button
@@ -244,7 +252,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
               }`}
             >
               <StickyNote className="w-4 h-4" />
-              My Notes
+              {t('myNotes')}
             </button>
 
             <button
@@ -257,7 +265,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
               }`}
             >
               <CheckCircle2 className="w-4 h-4" />
-              {isCompleted ? 'Completed' : 'Mark Done'}
+              {isCompleted ? t('completed') : t('markDone')}
             </button>
           </div>
         </div>
@@ -266,13 +274,13 @@ export const LessonView: React.FC<LessonViewProps> = ({
         {showNotes && (
           <div className="px-5 sm:px-7 py-4 bg-sky-50/70 dark:bg-sky-950/25 border-b border-sky-200 dark:border-sky-900">
             <label className="block text-xs font-bold text-sky-800 dark:text-sky-300 mb-1.5">
-              Personal Study Notes for {lesson.title} (auto-saved to your browser)
+              {t('notesLabelPrefix')} {lesson.title} {t('notesLabelSuffix')}
             </label>
             <textarea
               rows={3}
               value={lessonNotes[lesson.id] || ''}
               onChange={(e) => onSaveNote(lesson.id, e.target.value)}
-              placeholder="Write down key takeaways, favorite scripts, or questions to remember..."
+              placeholder={t('notesPlaceholder')}
               className="w-full rounded-xl border border-sky-200 dark:border-sky-800 bg-white dark:bg-slate-900 p-3 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:border-sky-500"
             />
           </div>
@@ -284,7 +292,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
           style={{ backgroundColor: `${module.theme.hex}0D` }}
         >
           <div className="text-xs font-extrabold uppercase tracking-wider mb-2" style={{ color: module.theme.hex }}>
-            Key Takeaways — What You Will Master Here
+            {t('keyTakeaways')}
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
             {lesson.keyTakeaways.map((kt, idx) => (
@@ -429,7 +437,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
                         </p>
                         {st.proTip && (
                           <div className="text-xs font-semibold text-amber-700 dark:text-amber-400 pt-1">
-                            💡 Pro Tip: <GlossaryText text={st.proTip} />
+                            💡 {t('proTip')} <GlossaryText text={st.proTip} />
                           </div>
                         )}
                       </div>
@@ -453,7 +461,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
               onClick={() => onSelectLesson(prevLesson.id)}
               className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 hover:bg-white dark:hover:bg-slate-800 cursor-pointer"
             >
-              <ArrowLeft className="w-4 h-4" /> Previous Lesson
+              <ArrowLeft className="w-4 h-4" /> {t('previousLesson')}
             </button>
           ) : (
             <div />
@@ -466,7 +474,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
               className="px-5 py-2.5 rounded-xl text-white text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-md transition hover:opacity-95 cursor-pointer"
               style={{ backgroundColor: module.theme.hex }}
             >
-              Complete & Continue to {nextLesson.title.split(' ')[0]} <ArrowRight className="w-4 h-4" />
+              {t('completeAndContinue')} {nextLesson.title.split(' ')[0]} <ArrowRight className="w-4 h-4" />
             </button>
           ) : (
             <button
@@ -477,7 +485,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
               }}
               className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-md transition hover:brightness-105 cursor-pointer"
             >
-              <Award className="w-4 h-4" /> Complete Lesson & Take Module {module.number} Quiz
+              <Award className="w-4 h-4" /> {t('completeAndTakeQuiz')}
             </button>
           )}
         </div>
