@@ -3,13 +3,16 @@
 A lightweight, scalable mini-website for navigating RGsoft's free interactive courses, built for zero-backend static hosting on GitHub Pages.
 
 ## Live Courses
-- **Truck Dispatching Mastery** (`./courses/truck-dispatching/`) — 10 structured modules, 32 lessons, 13 interactive simulators, 45-question certification exam, and printable certificate.
+- **Truck Dispatching Mastery** (`./courses/truck-dispatching/`) — 10 structured modules, 32 lessons, 13 interactive simulators, 45-question certification exam, and printable certificate (EN & MK).
+- **Siemens TIA Portal PLC Mastery** (`./courses/plc-tia-portal/`) — 12 structured modules, 40 lessons, 14 interactive TIA Portal simulators, 60-term glossary, 8 printable factory cheat sheets, 50-question certification exam, and printable certificate (EN & MK).
 
 ## Project Structure
+- `COURSE_DESIGN_SYSTEM.md` — Global reusable style, color palette, i18n, simulator UX, and publishing standard for all courses
 - `index.html`, `styles.css`, `app.js` — Main RGsoft Free Courses hub page
 - `courses.js` — Central catalog list (add future courses here)
 - `assets/` — RGsoft company logo, favicons, and course cover thumbnails
 - `Truck Dispatching/` — Interactive React + Vite Truck Dispatching course
+- `PLC Programing TIA/` — Interactive React + Vite Siemens TIA Portal PLC Programming course
 - `scripts/build-site.mjs` — Builds all registered courses and assembles `_site/`
 - `.github/workflows/deploy.yml` — Automated GitHub Pages deployment on every push to `main`
 

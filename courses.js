@@ -52,6 +52,50 @@ window.RGSOFT_COURSES = [
     },
   },
   {
+    id: 'plc-tia-portal',
+    title: 'Siemens TIA Portal PLC Mastery',
+    subtitle: 'Factory Automation & S7-1200 / S7-1500 Course',
+    category: 'Industrial Automation',
+    level: 'Beginner to Engineer',
+    status: 'live',
+    url: './courses/plc-tia-portal/',
+    coverImage: './assets/plc-tia-cover.jpg',
+    accent: '#06B6D4',
+    description:
+      'Become a factory PLC engineer with Siemens TIA Portal. Master scan cycles, LAD & SCL programming (with C/Python/Arduino bridges), DB/FB/UDT architecture, analog PID, PROFINET, analyzing existing factory projects, safe online downloads, WinCC HMI, SINAMICS drives, and Safety F-PLC.',
+    stats: {
+      modules: 12,
+      lessons: 40,
+      labs: 14,
+      examQuestions: 50,
+    },
+    highlights: [
+      '12 Structured Modules',
+      '14 Live TIA Simulators',
+      '50-Question Final Exam',
+      'Printable Certificate',
+    ],
+    storageKey: 'plc_tia_rgsoft_course_progress_v1',
+    ctaLabel: 'Open Course',
+    i18n: {
+      mk: {
+        title: 'Siemens TIA Portal PLC Мајсторство',
+        subtitle: 'Курс за фабричка автоматизација и S7-1200 / S7-1500',
+        category: 'Индустриска автоматизација',
+        level: 'Од почетник до инженер',
+        description:
+          'Станете фабрички PLC инженер со Siemens TIA Portal. Совладајте Scan Cycle, LAD и SCL програмирање (со споредби за C/Python/Arduino), DB/FB/UDT архитектура, аналогни сигнали и PID, PROFINET, анализа на постоечки проекти, безбеден Online Download, WinCC HMI, SINAMICS и Safety F-PLC.',
+        highlights: [
+          '12 структурирани модули',
+          '14 TIA Portal симулатори',
+          'Завршен испит со 50 прашања',
+          'Сертификат за печатење',
+        ],
+        ctaLabel: 'Отвори го курсот',
+      },
+    },
+  },
+  {
     id: 'more-courses-upcoming',
     title: 'Next Free Course in Development',
     subtitle: 'New practical skills track coming soon',

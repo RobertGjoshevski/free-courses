@@ -20,6 +20,12 @@ const COURSE_BUILDS = [
     buildCmd: 'npm run build',
     distDir: 'dist',
   },
+  {
+    slug: 'plc-tia-portal',
+    dir: 'PLC Programing TIA',
+    buildCmd: 'npm run build',
+    distDir: 'dist',
+  },
 ];
 
 const HUB_FILES = ['index.html', 'styles.css', 'courses.js', 'app.js'];
