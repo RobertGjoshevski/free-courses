@@ -40,12 +40,23 @@ fs.rmSync(SITE_DIR, { recursive: true, force: true });
 fs.mkdirSync(path.join(SITE_DIR, 'courses'), { recursive: true });
 
 // 2. Copy hub mini-website files & assets
+const buildVersion = Date.now().toString(36);
 for (const file of HUB_FILES) {
   const src = path.join(ROOT_DIR, file);
   if (!fs.existsSync(src)) {
     throw new Error(`Missing hub file: ${src}`);
   }
-  fs.copyFileSync(src, path.join(SITE_DIR, file));
+  const dest = path.join(SITE_DIR, file);
+  if (file === 'index.html') {
+    const html = fs
+      .readFileSync(src, 'utf8')
+      .replace('./styles.css', `./styles.css?v=${buildVersion}`)
+      .replace('./courses.js', `./courses.js?v=${buildVersion}`)
+      .replace('./app.js', `./app.js?v=${buildVersion}`);
+    fs.writeFileSync(dest, html, 'utf8');
+  } else {
+    fs.copyFileSync(src, dest);
+  }
 }
 
 fs.cpSync(path.join(ROOT_DIR, 'assets'), path.join(SITE_DIR, 'assets'), {
