@@ -26,6 +26,12 @@ const COURSE_BUILDS = [
     buildCmd: 'npm run build',
     distDir: 'dist',
   },
+  {
+    slug: 'macedonian-indonesian',
+    dir: 'Macedonian from Indonesian',
+    buildCmd: 'npm run build',
+    distDir: 'dist',
+  },
 ];
 
 const HUB_FILES = ['index.html', 'styles.css', 'courses.js', 'supabase-config.js', 'app.js'];

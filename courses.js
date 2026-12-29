@@ -96,6 +96,50 @@ window.RGSOFT_COURSES = [
     },
   },
   {
+    id: 'macedonian-indonesian',
+    title: 'Macedonian for Indonesian & Bali Learners',
+    subtitle: 'Bahasa Makedonia dari Nol (Aksara Sirilik, Kamus & Tes Acak)',
+    category: 'Languages',
+    level: 'Absolute Beginner (A0–A1)',
+    status: 'live',
+    url: './courses/macedonian-indonesian/',
+    coverImage: './assets/macedonian-indonesian-cover.jpg',
+    accent: '#10B981',
+    description:
+      'Kursus interaktif lengkap belajar Bahasa Makedonia untuk penutur Indonesia & Bali: baca aksara Sirilik dari nol, tata bahasa mudah (gender, artikel -от/-та/-то, verba), 750+ kosakata berwarna dengan pencarian, catatan Basa Bali, 12 lab latihan, dan tes acak otomatis.',
+    stats: {
+      modules: 12,
+      lessons: 36,
+      labs: 12,
+      examQuestions: 50,
+    },
+    highlights: [
+      '12 Structured Modules',
+      '750+ Color-Coded Vocab',
+      'Random Vocab & Grammar Tests',
+      'Printable Certificate',
+    ],
+    storageKey: 'mk_id_rgsoft_course_progress_v1',
+    ctaLabel: 'Open Course',
+    i18n: {
+      mk: {
+        title: 'Македонски за говорници од Индонезија и Бали',
+        subtitle: 'Интерактивен курс на индонезиски јазик со белешки на балиски',
+        category: 'Јазици',
+        level: 'Апсолутен почетник (A0–A1)',
+        description:
+          'Комплетен интерактивен курс за учење македонски јазик за почетници од Индонезија и Бали: кирилица од нула, лесна граматика (род, членови -от/-та/-то, глаголи), 750+ обоен речник со пребарување, белешки на балиски јазик, 12 интерактивни вежби и случајни тестови.',
+        highlights: [
+          '12 структурирани модули',
+          '750+ обоен речник',
+          'Случајни тестови (вокабулар и граматика)',
+          'Сертификат за печатење',
+        ],
+        ctaLabel: 'Отвори го курсот',
+      },
+    },
+  },
+  {
     id: 'more-courses-upcoming',
     title: 'Next Free Course in Development',
     subtitle: 'New practical skills track coming soon',

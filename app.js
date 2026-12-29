@@ -48,6 +48,7 @@
       footerTagline: 'Practical learning made accessible',
       footerCourseLink: 'Truck Dispatching',
       footerPlcLink: 'PLC TIA Portal',
+      footerMkIdLink: 'Macedonian (ID/Bali)',
       footerMainSite: 'Main Website',
       statusAvailable: 'Available Now',
       statusSoon: 'Coming Soon',
@@ -130,6 +131,7 @@
       footerTagline: 'Практично учење достапно за сите',
       footerCourseLink: 'Диспечирање камиони',
       footerPlcLink: 'PLC TIA Portal',
+      footerMkIdLink: 'Македонски (ID/Bali)',
       footerMainSite: 'Главна веб-страница',
       statusAvailable: 'Достапно сега',
       statusSoon: 'Наскоро',
@@ -637,6 +639,40 @@
       else if (remote.finalExam.passed && !local.finalExam.passed) finalExam = remote.finalExam;
       else if ((local.finalExam.percent || 0) > (remote.finalExam.percent || 0)) finalExam = local.finalExam;
     }
+    const hasVocabLocal =
+      (Array.isArray(local.starredVocab) && local.starredVocab.length > 0) ||
+      (Array.isArray(local.masteredVocab) && local.masteredVocab.length > 0) ||
+      Boolean(local.vocabStats && typeof local.vocabStats === 'object' && Object.keys(local.vocabStats).length > 0);
+    const hasVocabRemote =
+      (Array.isArray(remote.starredVocab) && remote.starredVocab.length > 0) ||
+      (Array.isArray(remote.masteredVocab) && remote.masteredVocab.length > 0) ||
+      Boolean(remote.vocabStats && typeof remote.vocabStats === 'object' && Object.keys(remote.vocabStats).length > 0);
+
+    const extraVocabFields = {};
+    if (hasVocabLocal || hasVocabRemote) {
+      extraVocabFields.starredVocab = Array.from(
+        new Set([
+          ...(Array.isArray(remote.starredVocab) ? remote.starredVocab : []),
+          ...(Array.isArray(local.starredVocab) ? local.starredVocab : []),
+        ])
+      );
+      extraVocabFields.masteredVocab = Array.from(
+        new Set([
+          ...(Array.isArray(remote.masteredVocab) ? remote.masteredVocab : []),
+          ...(Array.isArray(local.masteredVocab) ? local.masteredVocab : []),
+        ])
+      );
+      const mergedStats = { ...(remote.vocabStats && typeof remote.vocabStats === 'object' ? remote.vocabStats : {}) };
+      const localStats = local.vocabStats && typeof local.vocabStats === 'object' ? local.vocabStats : {};
+      Object.entries(localStats).forEach(([vocabId, ls]) => {
+        const rs = mergedStats[vocabId];
+        if (!rs || String(ls && ls.lastSeen || '') >= String(rs && rs.lastSeen || '')) {
+          mergedStats[vocabId] = ls;
+        }
+      });
+      extraVocabFields.vocabStats = mergedStats;
+    }
+
     return {
       ...remote,
       ...local,
@@ -646,6 +682,7 @@
       moduleQuizzes,
       notes: { ...(remote.notes || {}), ...(local.notes || {}) },
       finalExam,
+      ...extraVocabFields,
     };
   }
 
@@ -677,7 +714,17 @@
         } catch {
           // Ignore storage quota errors
         }
-      } else if (localProg && ((Array.isArray(localProg.completedLessons) && localProg.completedLessons.length > 0) || localProg.finalExam)) {
+      } else if (
+        localProg &&
+        ((Array.isArray(localProg.completedLessons) && localProg.completedLessons.length > 0) ||
+          (Array.isArray(localProg.bookmarkedLessons) && localProg.bookmarkedLessons.length > 0) ||
+          (localProg.moduleQuizzes && Object.keys(localProg.moduleQuizzes).length > 0) ||
+          (localProg.notes && Object.values(localProg.notes).some((n) => String(n || '').trim().length > 0)) ||
+          (Array.isArray(localProg.starredVocab) && localProg.starredVocab.length > 0) ||
+          (Array.isArray(localProg.masteredVocab) && localProg.masteredVocab.length > 0) ||
+          (localProg.vocabStats && Object.keys(localProg.vocabStats).length > 0) ||
+          localProg.finalExam)
+      ) {
         await supabaseClient.from('course_progress').upsert({
           user_id: currentUser.id,
           course_id: course.id,
