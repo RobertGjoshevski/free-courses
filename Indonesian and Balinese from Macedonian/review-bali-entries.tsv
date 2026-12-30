@@ -1,0 +1,803 @@
+﻿id	category	register	isAdult	dialectDiff	mk	idText	baliDenpasar	baliBuleleng	baliAlus	noteMk
+greet-hello	greetings	universal	false	false	Здраво / Чао	Halo	Halo / Om Swastyastu		Om Swastyastu	За секојдневно „здраво“ Halo е универзално. Кај балиски хиндуси и пред нејзините родители, секогаш почни со Om Swastyastu!
+greet-om-swastyastu	greetings	alus	false	false	Традиционален балиски поздрав (мир и благосостојба)	Om Swastyastu	Om Swastyastu		Om Swastyastu	Златен клуч за срцето на нејзините родители! Спој ги дланките пред градите (Anjali Mudra) и благо наклони ја главата.
+greet-om-shanti	greetings	alus	false	false	Завршен балиски поздрав (нека има мир)	Om Shanti Shanti Om	Om Shanti, Shanti, Shanti Om		Om Santih, Santih, Santih Om	Се користи на крај од посета, говор или свечен момент — и во Булеленг и во Денпасар.
+greet-morning	greetings	alus	false	false	Добро утро	Selamat pagi	Rahajeng semeng		Rahajeng semeng	Selamat pagi се користи од изгрејсонце до околу 10–11 часот. Rahajeng semeng е многу учтиво и остава одличен впечаток!
+greet-midday	greetings	alus	false	false	Добар ден (на пладне)	Selamat siang	Rahajeng tengai	Rahajeng tengai	Rahajeng rahina	Се користи од околу 11 до 15 часот. На балиски „tengai“ е пладне, а „rahina“ е поформално „ден“.
+greet-afternoon	greetings	alus	false	false	Добро попладне	Selamat sore	Rahajeng sore / sanja		Rahajeng sore	Се користи од 15 до 18 часот (пред зајдисонце). Балијците многу сакаат кога ќе кажеш кратко „Sore!“ со насмевка.
+greet-evening	greetings	alus	false	false	Добра вечер / Добра ноќ	Selamat malam	Rahajeng wengi / peteng		Rahajeng wengi	Malam почнува штом ќе се стемни (околу 18:30). Wengi е учтив/поетски балиски, а peteng е секојдневно „ноќ“.
+greet-goodnight-sleep	greetings	kepara	false	false	Лека ноќ (пред спиење)	Selamat tidur	Rahajeng sirep / mesare		Rahajeng sirep	Selamat malam е за поздрав навечер, а Selamat tidur е буквално „убаво спиење“ кога си легнуваш.
+greet-how-are-you-casual	greetings	kepara	false	false	Како си? (секојдневно)	Apa kabar?	Kenken kabare?	Kenken kabare?	Punapi gatra?	Kenken kabare? е најпопуларното балиско прашање! Пред родители и постари замени го со Punapi gatra?.
+greet-how-are-you-alus	greetings	alus	false	false	Како сте? (учтиво — за родители и постари)	Bagaimana kabarnya?	Punapi gatra?		Punapi gatra?	Буквално значи „какви се вестите?“. Златен израз за прв разговор со нејзините родители!
+greet-im-fine	greetings	universal	false	true	Добро сум / Супер сум	Baik-baik saja	Becik-becik / luung	Luung sajan / becik	Becik-becik	Пред постари одговори со „Becik-becik, suksma!“ (учтиво). Во Булеленг меѓу другари: „Luung sajan!“.
+greet-thanks	greetings	universal	false	false	Благодарам / Фала	Terima kasih	Suksma	Suksma	Matur suksma	Користи „Matur suksma“ кај нејзините родители, повозрасни и во храм — секогаш носи огромна почит.
+greet-thanks-very-much	greetings	kepara	false	true	Благодарам многу / Фала ти ептен	Terima kasih banyak	Suksma banget / Suksma pesan	Suksma sajan / Suksma banget	Matur suksma banget	Клучна разлика: Денпасар = „pesan“, Булеленг = „sajan“! Во Булеленг „Suksma sajan!“ звучи 100% домаќински.
+greet-youre-welcome	greetings	universal	false	false	Нема на што / Повели	Sama-sama	Sama-sama / Mewali		Sami-sami / Mewali	Sama-sama работи секаде во Бали. Mewali (буквално „исто така назад“) е убав балиски одговор.
+greet-sorry	greetings	universal	false	false	Извини / Прости	Maaf / Minta maaf	Ngidih pelih / Ampura	Ngidih pelih	Ampura / Sinampura	Ngidih pelih буквално значи „барам грешка (прошка)“ — секојдневно. Пред родители кажи „Ampura“ или „Sinampura“!
+greet-excuse-me	greetings	alus	false	false	Извинете (да поминам / да прашам)	Permisi	Permisi / Ampura	Permisi / Sugra	Sugra / Tabik pakulun	Користи го кога поминуваш пред луѓе што седат (спушти ја малку главата и испружи ја десната рака надолу — класичен балиски гест!).
+greet-no-problem	greetings	kepara	false	true	Нема проблем / Не е ништо страшно	Tidak apa-apa	Sing kenapi / Sing kenken	Sing kenken / De sanget	Ten kenapi	Во индонезиски чат се крати на „gapapa / gpp“. Во Булеленг „Sing kenken!“ е одговор на речиси сè!
+greet-please-help	greetings	universal	false	false	Ве молам / Те молам (за услуга)	Tolong	Tulungin / Minta tolong		Tulungin tiang	Tolong се користи и за „те молам помогни“ и за „услуга“ (на пр. Tolong kopi satu). Во итност значи „Помош!“.
+greet-please-go-ahead	greetings	alus	false	false	Повелете / Слободно (нудење)	Silakan	Durus / Rarisang		Durusang / Rarisang	Не ги мешај: Tolong = „молам, направи ми услуга“, а Silakan = „повели, слободно направи го ти“.
+greet-yes-polite	greetings	alus	false	false	Да (учтиво — пред родители и постари)	Ya / Iya	Nggih / Inggih	Nggih	Inggih	Едно „Nggih Pak / Nggih Bu“ кај родителите во Булеленг вреди повеќе од 100 комплименти!
+greet-yes-casual	greetings	kepara	false	false	Да / Ајде важи (секојдневно)	Iya / Oke	Ae / Nah	Ae / Nah	Inggih	„Ae“ е „да“ меѓу другари, а „Nah!“ значи „ајде/добро/важи“ — но НИКОГАШ „Ae“ на татко ѝ!
+greet-no-polite	greetings	alus	false	false	Не (учтиво)	Tidak / Tidak usah	Nenten / Ten		Nenten / Tan	Во Бали ретко се кажува грубо „не“ — додај „suksma“ и насмевка за да звучиш љубезно.
+greet-nice-to-meet	greetings	alus	false	false	Мило ми е што се запознавме	Senang bertemu dengan Anda	Liang kacunduk sareng ragane		Garjita manah tiang kacunduk sareng ragane	Во секојдневен индонезиски можеш пократко: „Salam kenal!“ (мило ми е да те запознаам).
+greet-whats-your-name	greetings	kepara	false	false	Како се викаш?	Siapa namanya?	Nyen adane?	Nyen adane?	Sira pesengan ragane?	Додавањето „-nya“ на крај во индонезиски („namanya“) го прави прашањето помеко и поучтиво.
+greet-my-name-is	greetings	universal	false	false	Јас се викам...	Nama saya...	Adan tiange...	Adan tiange...	Wastan tiange...	Можеш да кажеш и пократко „Tiang Marko“ — многу природно и љубезно!
+greet-where-from	greetings	kepara	false	true	Од каде си?	Dari mana asalnya?	Uli dija?	Uli dija?	Saking napi / Saking dija?	Класично прашање на прва средба! Слушај го крајното -a: во Денпасар „ДИ-џъ“, во Булеленг чисто „ДИ-џа“.
+greet-im-from-mk	greetings	universal	false	false	Јас сум од Македонија	Saya dari Makedonia	Tiang uli Makedonia	Tiang uli Makedonia	Tiang saking Makedonia	Често ќе додадат „Oh, Eropa ya! Jauh banget!“ (Ох, Европа! Многу далеку!).
+greet-where-going	greetings	kepara	false	true	Каде одиш? (типичен балиски поздрав!)	Mau ke mana?	Lakar kija?	Lakar kija?	Jagi lunga kija?	Ова НЕ е мешање во приватност! Тоа е исто како кај нас „Кај си бе?“. Доволно е да кажеш „Jalan-jalan“ (на прошетка).
+greet-have-you-eaten	greetings	kepara	false	true	Дали веќе јадеше? (поздрав од љубов)	Sudah makan?	Suba ngajeng?	Suba ngajeng / suba madaar?	Sampun ngajeng?	Во Бали ова е главниот начин да покажеш грижа! Пред родителите секогаш користи „ngajeng“ (учтиво), а не „madaar“.
+greet-goodbye	greetings	universal	false	false	Довидување / Чао (до следен пат)	Sampai jumpa / Dadah	Pamit / Kacunduk buin	Pamit / Ketemu buin	Tiang pamit dumun	„Tiang pamit dumun“ е магичната учтива фраза кога си тргнуваш од куќата на нејзините родители!
+greet-take-care	greetings	universal	false	false	Чувај се / Пази по пат	Hati-hati di jalan	Alon-alon di jalan	Alon-alon / ati-ati di jalan	Alon-alon ring margi	Балијците СЕКОГАШ го кажуваат ова кога излегуваш од куќа или седнуваш на скутер.
+greet-see-you-tomorrow	greetings	kepara	false	false	Се гледаме утре	Sampai ketemu besok	Kacunduk mani	Kacunduk mani	Malih benjang kacunduk	„Besok“ е утре на индонезиски, а „mani“ на балиски (не го мешај со англиското „money“!).
+greet-congrats	greetings	universal	false	false	Честитки!	Selamat!	Rahajeng!		Rahajeng!	Rahajeng + празник = честитка! На пр. Rahajeng Galungan, Rahajeng Nyepi.
+greet-welcome	greetings	alus	false	false	Добредојде / Добредојдовте	Selamat datang	Rahajeng rauh		Rahajeng rauh	Често ќе го видиш напишано на влезовите на балиските села, хотели и семејни дворови.
+greet-long-time-no-see	greetings	kepara	false	false	Одамна не сме се виделе!	Lama tidak ketemu!	Makelo sing kacunduk!	Makelo sing ketemu!		Во разговор „tidak“ речиси секогаш се заменува со „nggak / ga“.
+greet-phone-hello	greetings	universal	false	true	Ало? (на телефон)	Halo, dengan siapa ini?	Halo, nyen niki?	Halo, nyen ne?	Om Swastyastu, sira niki?	Кога ѕвониш на балиско семејство или возач, започни со учтиво „Halo Pak/Bu, saya...“.
+greet-wait-a-moment	greetings	kepara	false	true	Почекај малку / Момент	Tunggu sebentar	Antos akejep	Tantos / antos jebos	Jantos dumun akejep	Краткото „Bentar ya!“ (од sebentar) е број 1 израз на телефон и WhatsApp.
+greet-understand-check	greetings	universal	false	false	Разбирам / Не разбирам	Saya mengerti / Tidak mengerti	Tiang ngerti / Sing ngerti	Cang ngerti / Sing ngerti	Tiang uning / Ten uning	Реченицата „masih belajar“ (уште учам) секогаш ги топи сите срца и ги тера да зборуваат побавно!
+greet-speak-slowly	greetings	kepara	false	true	Може ли побавно да зборувате?	Bisa bicara pelan-pelan?	Dados ngomong adeng-adeng?	Bisa ngorta adeng-adeng?	Dados mabaos alon-alon?	Спас кога роднините во Булеленг ќе се расприкажат на турбо-брзина!
+greet-i-only-know-little	greetings	universal	false	true	Зборувам само малку балиски	Saya bisa sedikit bahasa Bali	Tiang bisa bedik basa Bali	Tiang nyidang bedik basa Bali	Tiang wau melajah basa Bali	Оваа реченица ти носи 100% симпатии на секое место во Бали!
+pro-i-polite	pronouns-grammar	alus	false	false	Јас (учтиво / неутрално)	Saya	Tiang	Tiang	Titiang	Најбезбедното „јас“ во цело Бали! Користи Tiang секогаш со родители, постари, продавачи и непознати.
+pro-i-casual	pronouns-grammar	kepara	false	true	Јас (секојдневно — со девојка и другари)	Aku	Icang / Cang	Cang / Wake	Tiang	Во Денпасар „cang“ е стандард; во Булеленг ќе го слушнеш прочуеното „wake / awake“ меѓу другари!
+pro-i-buleleng-wake	pronouns-grammar	kepara	false	true	Јас (булеленшки заштитен знак!)	Aku / Gue (casual)	Icang / Cang	Wake / Awake	Tiang	„Wake“ (од awake = телото/јас) е 100% Булеленг и Северно Бали! НЕ го кажувај пред нејзиниот татко — само со нејзини другари/браќа на иста возраст.
+pro-you-casual	pronouns-grammar	kepara	false	true	Ти (со врсници, девојка, пријатели)	Kamu	Cai (м.) / Nyai (ж.)	Ci (унив./м.) / Nyai (ж.)	Ragane	ОГРОМНА РАЗЛИКА: во Денпасар „cai“ (ЧА-и), во Булеленг скратено „ci“ (ЧИ)! Со девојката на балиски користи име, „adi/sayang“ или „nyai“ (само многу опуштено).
+pro-you-female-nyai	pronouns-grammar	kepara	false	true	Ти (женски род — неформално / другарски)	Kamu (perempuan)	Nyai	Nyai / Ci	Ragane / Gek	Со девојки во Бали многу почесто е да им се обратиш со името, „Gek“, „Mbok“ или „Sayang“ отколку директно со „Nyai“.
+pro-you-polite	pronouns-grammar	alus	false	false	Вие (учтиво — за родители и постари)	Anda	Ragane	Ragane	Ragane / I Ratu	Во живо во Индонезија „Anda“ звучи малку телевизиски/формално — подобро е „Pak / Bu / Bli / Mbok“! На балиски „Ragane“ е златен стандард за почит.
+pro-you-plural	pronouns-grammar	universal	false	true	Вие (множина — сите вие)	Kalian	Ragane sareng sami / Ajak makejang	Ci ajak makejang	Ragane sareng sami	„Ajak makejang“ значи „сите заедно“ — преслатко и многу често во балиските семејства.
+pro-we-inclusive	pronouns-grammar	universal	false	true	Ние (вклучувајќи те и тебе)	Kita	Iraga	Iraga	Iraga sareng sami	„Kita“ / „Iraga“ значи „ние сите заедно (јас + ти)“. Внимавај на крајното -a: Денпасар „и-РА-гъ“, Булеленг чисто „и-РА-га“!
+pro-we-exclusive	pronouns-grammar	universal	false	false	Ние (БЕЗ тебе — само нашата група)	Kami	Tiang sareng timpal		Titiang sareng sami	Супер разлика: кога велиш „Kami sayang kamu“ значи „ние (моето семејство) те сакаме тебе“. Со „Kita“ би испаднало „ние + ти“.
+pro-he-she	pronouns-grammar	universal	false	true	Тој / Таа	Dia	Ia	Ia	Dane / Ida	Нема машки и женски род! Dia и Ia се и за тој и за таа. За родители/постари користи „Dane“ (или „Ida“ за висока каста)!
+pro-they	pronouns-grammar	universal	false	true	Тие	Mereka	Ia ajak makejang / Dane	Ia ajak makejang	Dane sareng sami	Кога зборуваш за нејзините родители, „Dane sareng sami“ е далеку поучтиво од „ia“.
+gram-neg-not	pronouns-grammar	universal	false	false	Не (за глаголи и придавки)	Tidak (разг. nggak / ga)	Sing	Sing	Nenten / Tan	„Sing“ е најкорисниот збор во цел балиски! Пред родители смени го во „Nenten“ или „Ten“.
+gram-neg-not-yet	pronouns-grammar	universal	false	false	Уште не / Сè уште не	Belum	Konden	Konden	Durung	Во Бали „Belum / Konden“ е учтив начин да кажеш „не“ со надеж (на пр. „Уште не сум оженет!“ = Belum nikah!).
+gram-neg-not-noun	pronouns-grammar	universal	false	false	Не е (за именки и заменки)	Bukan	Boya / Sing ja	Boya / Sing ja	Boya	Правило: „tidak/sing“ пред глагол или придавка; „bukan/boya“ пред именка (не е куќа, не е тој).
+gram-neg-dont	pronouns-grammar	kepara	false	true	Немој! (забрана / молба)	Jangan	Eda	De	Sampunang	ТОП Булеленг знак: „De!“ (еден слог!) наместо јужното „Eda!“. Пред родители задолжително „Sampunang“.
+gram-q-what	pronouns-grammar	universal	false	true	Што?	Apa?	Apa?	Apa?	Napi?	Чист пример за дијалектната разлика: Денпасар „А-пъ“, Булеленг „А-па“! Учтиво Alus е „Napi?“.
+gram-q-who	pronouns-grammar	universal	false	false	Кој?	Siapa?	Nyen?	Nyen?	Sira?	Запомни: „nyen“ е секојдневно, а „sira“ е учтиво (на пр. „Sira niki?“ кога прашуваш за повозрасен).
+gram-q-where	pronouns-grammar	universal	false	true	Каде? (место / локација)	Di mana?	Dija?	Dija?	Ring dija?	Слушај го крајот: Денпасар „ДИ-џъ“, Булеленг кристално „ДИ-џа“!
+gram-q-where-to	pronouns-grammar	universal	false	true	Накај каде? (движење)	Ke mana?	Kija?	Kija?	Lunga kija?	Супер трио: dija (каде), kija (накај каде), uli dija (од каде)! Исто како di/ke/dari mana во индонезиски.
+gram-q-where-from	pronouns-grammar	universal	false	true	Од каде?	Dari mana?	Uli dija?	Uli dija?	Saking dija?	Во Alus се заменува со „saking“ (од). На пр.: „Saking Makedonia“ (од Македонија).
+gram-q-when	pronouns-grammar	universal	false	false	Кога?	Kapan?	Pidan?	Pidan?	Pidan / Bincan?	Едно од омилените прашања на балиските тетки: „Kapan nikah?“ = „Кога ќе се жените?“.
+gram-q-how-much	pronouns-grammar	universal	false	true	Колку? (број / цена)	Berapa?	Kuda?	Kuda?	Kuda / Akuda?	Во Денпасар „КУ-дъ“, во Булеленг „КУ-да“! За пазар додај „harga / aji“ (цена).
+gram-q-why	pronouns-grammar	kepara	false	true	Зошто? / Што правиш?	Kenapa? / Mengapa?	Ngudiang?	Ngudiang / Adi?	Napi mawinan?	Супер-балиски збор: „Ngudiang?“ значи и „Зошто?“ и „Што правиш?“. „Adi?“ често се слуша во Булеленг за „Зошто/Како бе?“.
+gram-q-how	pronouns-grammar	universal	false	false	Како?	Bagaimana? (разг. Gimana?)	Kenken?	Kenken?	Sapinapi / Punapi?	Во жив индонезиски говор и WhatsApp речиси никој не пишува „bagaimana“ — сите велат „gimana“!
+gram-dem-this	pronouns-grammar	universal	false	false	Ова / Овој / Овие	Ini	Ene / Ne	Ne / Ene	Niki / Puniki	Во двата јазика „ова/тоа“ доаѓа ПО именката: книга-ова (buku ini / buku ne)! Со родители користи „niki“.
+gram-dem-that	pronouns-grammar	universal	false	false	Тоа / Оној / Тие	Itu	Ento / To	To / Ento	Nika / Punika	Кога покажуваш нешто пред родителите, „nika“ звучи елегантно и учтиво.
+gram-prep-in-at	pronouns-grammar	universal	false	false	Во / На (локација)	Di	Di	Di	Ring	Ист збор во индонезиски и балиски секојдневен! Само во Alus станува „ring“ (на пр. „ring Bali“).
+gram-prep-to	pronouns-grammar	universal	false	true	До / Накај (движење)	Ke	Ka	Ka	Ka / Ring	Супер лесно: „di“ = каде си, „ke / ka“ = каде одиш!
+gram-prep-from	pronouns-grammar	universal	false	false	Од	Dari	Uli	Uli	Saking	Во Alus „saking“ се користи многу често (на пр. „Suksma saking manah“ = фала од срце).
+gram-conn-and	pronouns-grammar	universal	false	true	И (сврзник)	Dan	Lan / Teken	Lan / Jak	Lan / Miwah	За листање предмети „lan“ (кафе и чај), а за луѓе „teken / ngajak / jak“!
+gram-conn-or	pronouns-grammar	universal	false	false	Или	Atau	Utawi / Wiadin	Utawi / Ape	Utawi	Во опуштен балиски многу често се вметнува индонезиското „atau“ дури и среде балиска реченица.
+gram-conn-but	pronouns-grammar	universal	false	true	Но / Ама / Меѓутоа	Tapi / Tetapi	Kewala / Nanging	Tapi / Kewala	Nanging	„Tapi“ е универзален крал на разговорот; „Nanging“ звучи многу елегантно пред постари.
+gram-conn-because	pronouns-grammar	universal	false	true	Затоа што / Бидејќи	Karena	Krana	Krana / Uli krana	Santukan	Слушај го крајното -a: Денпасар „КРА-нъ“, Булеленг „КРА-на“!
+gram-conn-if	pronouns-grammar	universal	false	false	Ако / Кога (услов)	Kalau (разг. kalo)	Yen	Yen / Prade	Yening	На индонезиски чат речиси сите пишуваат „kalo“ или „kl“. Во балиски „yen“ е ултра-кратко и практично!
+gram-prep-with	pronouns-grammar	kepara	false	true	Со (некого / заедно)	Dengan / Sama	Ngajak / Ajak	Jak / Ngajak	Sareng	Во Булеленг „ngajak“ речиси секогаш се крати на едносложното „jak“ (џак)! Пред родители: „sareng“.
+gram-prep-for	pronouns-grammar	universal	false	false	За (намена / користење)	Untuk / Buat	Anggo / Gaen	Anggo	Antuk / Anggen	Во разговорен индонезиски „buat“ е многу почесто од „untuk“. На балиски „anggo“ значи и „за“ и „користи“.
+gram-tense-already	pronouns-grammar	universal	false	true	Веќе (минато време без конјугација!)	Sudah (разг. udah)	Suba (sube)	Suba	Sampun	Нема минати времиња! Само стави sudah / suba / sampun пред глаголот и готово! Денпасар „СУ-бъ“, Булеленг „СУ-ба“.
+gram-tense-will	pronouns-grammar	universal	false	true	Ќе (идно време)	Akan / Mau	Lakar	Lakar / Kal	Jagi / Pacang	Во брз булеленшки говор „lakar“ често се крати на „kal“! Во Alus учтиво е „jagi“ или „pacang“.
+gram-modal-want-desire	pronouns-grammar	kepara	false	false	Сака / Ми се (желба)	Mau / Ingin	Dot / Meled	Dot / Meled	Meled / Arsa	Балиски трик: „dot“ значи желба/копнеж („ми се јаде/пие“), а „nyak“ значи „се согласувам / сакам да направам“.
+gram-modal-willing	pronouns-grammar	kepara	false	false	Сака / Прифаќа (расположен е)	Mau (bersedia)	Nyak	Nyak	Kayun	Ако сакаш да ја прашаш дали прифаќа нешто — „Nyak?“. Ако сакаш да кажеш „секако да!“ — „Nyak sajan!“ (Бул.).
+gram-modal-can	pronouns-grammar	universal	false	true	Може / Умее	Bisa	Nyidang / Bisa	Nyidang	Mresidayang / Dados	Разлика: „bisa/nyidang“ = способност (умеам); „boleh/dados“ = дозвола (смеам ли?).
+gram-modal-may	pronouns-grammar	universal	false	false	Смее / Дозволено е	Boleh	Dados / Dadi	Dadi / Dados	Dados	Кај нејзините дома прашај со „Dados...?“ за сè — покажува култура и почит.
+gram-modal-have-to	pronouns-grammar	universal	false	false	Мора / Треба	Harus	Harus / Patut	Harus / Mesti	Patut	Балијците често го користат индонезиското „harus“ или „mesti“ во секојдневието.
+gram-adv-still	pronouns-grammar	universal	false	false	Сè уште / Уште	Masih	Nu / Kari	Nu	Kari	Во Alus се користи „kari“ (на пр. „Kari alit“ = уште е мал). „Nu“ е кратко и секаде се слуша!
+gram-adv-very	pronouns-grammar	kepara	false	true	Многу / Ептен (придавка + многу)	Banget / Sekali	Pesan	Sajan	Pisan	НАЈПОЗНАТИОТ ДИЈАЛЕКТЕН ТЕСТ ВО БАЛИ: Денпасар = „pesan“, Булеленг = „sajan“! Во Alus учтиво = „pisan“.
+fam-mother	family-people	universal	false	false	Мајка / Мама	Ibu / Mama	Meme	Meme	Biang / Ibu	Кај нејзината мајка обраќај се со „Ibu / Bu“ (секогаш топло и учтиво!). „Biang“ се користи во висока/кшатрија каста.
+fam-father	family-people	universal	false	true	Татко / Тато	Bapak / Ayah / Papa	Bapa	Bapa / Nanang	Ajung / Aji / Bapak	Пред него кажи „Pak / Bapak“! „Ajung“ е за браманска, „Aji“ за кшатрија, а во Булеленг понекогаш се слуша и старото „Nanang“ за тато!
+fam-parents	family-people	alus	false	true	Родители	Orang tua	Rerama	Rerama / Meme bapa	Rerama	Во индонезиски буквално значи „стари луѓе“. Во балиски „rerama“ е учтив и топол збор за обата родители.
+fam-older-brother	family-people	kepara	false	false	Постар брат	Kakak laki-laki / Abang	Beli / Bli	Bli / Beli	Raka lanang	НЕ го мешај: Bli (бли) = постар брат; beli (бъ-ЛИ) = купи! Се користи и за секој постар маж на улица.
+fam-older-sister	family-people	kepara	false	false	Постара сестра	Kakak perempuan / Mbak	Mbok	Mbok / Embok	Raka istri	Во Бали НЕ викај „Mbak“ (тоа е јавански) на продавачка или постара сестра — кажи „Mbok!“ (м-бок) и веднаш ќе добиеш насмевка.
+fam-younger-sibling	family-people	kepara	false	false	Помал брат / Помала сестра	Adik (разг. Dek)	Adi / Adik	Adi	Rai / Rayi	„Adi“ е нежен збор за помал брат/сестра, но паровите често го користат и како „мала/миличка“.
+fam-child	family-people	universal	false	false	Дете / Син / Ќерка	Anak	Pianak / Panak	Panak / Pianak	Oka / Putra	ВНИМАНИЕ! На балиски „anak“ значи „човек“ (не дете!), а за сопствено дете е „pianak / panak“ или „cerik“ за мало дете!
+fam-husband	family-people	universal	false	false	Сопруг / Маж	Suami	Kurenan muani / Somah	Kurenan muani	Rabi / Suami	Балискиот „kurenan“ важи и за маж и за жена (брачен другар) — од „kuren“ (огниште/домаќинство)!
+fam-wife	family-people	universal	false	false	Сопруга / Жена	Istri	Kurenan luh / Somah	Kurenan luh	Rabi / Istri	„Luh“ = женско, „muani“ = машко! Многу корисен пар зборови во цел Бали.
+fam-family	family-people	universal	false	true	Семејство / Фамилија	Keluarga	Keluarga / Nyama	Keluarga / Nyama	Kulawarga / Semeton	„Nyama braya“ е преубав балиски поим за „роднини и соседи како едно големо семејство“.
+fam-home-compound	family-people	universal	false	false	Семејна куќа / Балиски двор	Rumah keluarga	Umah / Jumah (дома)	Umah / Jumah	Griya / Puri / Jero	Балиските дворови (compound) имаат повеќе куќи за различни генерации + семеен храм во североисточниот агол!
+fam-baby	family-people	kepara	false	true	Бебе	Bayi	Rare / Cerik	Rare / Cenik	Rare	Забележи: во југот често се вика „cerik“, а во северот/општо „cenik“ (мал)!
+fam-grandfather	family-people	kepara	false	false	Дедо	Kakek	Pekak / Kak	Pekak / Kaki	Kaki / Pekak	Секое дете во Бали со љубов го вика дедо си „Pekak“. Во обраќање можеш и „Kak“ или „Pekak“.
+fam-grandmother	family-people	kepara	false	false	Баба	Nenek	Dadong	Dadong / Nini	Niang / Nini	„Dadong“ е срцето на секое балиско домаќинство! Ако ја пофалиш храната на Dadong, ти си веќе зет!
+fam-grandparents	family-people	kepara	false	false	Баба и дедо	Kakek nenek	Pekak dadong	Pekak dadong	Kaki niang	Често живеат во истиот семеен двор заедно со родителите и браќата.
+fam-uncle	family-people	universal	false	true	Чичко / Вујко / Тетин	Paman / Om	Gung / Bapa cening / Pakde / Paklik	Wa / Uwa (постар) / Paman	Paman / Uwa	Во разговор „Om“ (од холандски oom!) или „Pak“ секогаш функционира беспрекорно.
+fam-aunt	family-people	universal	false	false	Тетка / Стрина / Вујна	Tante / Bibi	Meme cenik / Tante / Ibu	Bibi / Tante	Bibi	„Tante“ (исто од холандски!) е секојдневно и љубезно обраќање за тетка и семејна пријателка.
+fam-cousin	family-people	kepara	false	false	Братучед / Братучетка	Sepupu	Mindon / Misan	Misan / Mindon	Misan	Во балиски: „misan“ = прв братучед (од исти баба/дедо), „mindon“ = втор братучед!
+fam-nephew-niece	family-people	universal	false	false	Внук / Внука (од брат или сестра)	Keponakan	Ponakan / Kaponakan	Ponakan	Kaponakan	За внуче од сопствено дете (баба/дедо) се вели „cucu“ (ID) / „cucu“ (Bali).
+fam-in-laws	family-people	universal	false	true	Тест / Тешта / Свекор / Свекрва	Mertua	Matua	Matua	Rerama mantu / Matua	„Calon mertua“ = идни свекор/тест/тешта — локален хит израз кога ќе ја доведеш девојката или ќе одиш кај нејзините!
+fam-son-daughter-in-law	family-people	universal	false	false	Зет / Снаа	Menantu	Mantu	Mantu	Mantu	Балиски хумор: ако знаеш Om Swastyastu и јадеш Lawar без да плачеш од луто, веќе те викаат „mantu idaman“ (зет од соништата)!
+fam-sibling-in-law	family-people	universal	false	false	Шура / Балдъза / Девер / Јатърва	Ipar	Ipar	Ipar	Ipar	Еден единствен збор — „ipar“ — ги покрива сите сватовски браќа и сестри! Нема компликации.
+fam-relative-clan	family-people	universal	false	true	Роднина / Далечно семејство	Saudara / Kerabat	Nyama / Semeton	Nyama / Semeton	Semeton	„Semeton“ е прекрасен учтив збор што се користи и за „драги сограѓани / браќа и сестри“.
+fam-temple-compound	family-people	alus	false	false	Семеен храм во дворот	Pura keluarga	Sanggah / Merajan	Sanggah / Merajan	Merajan / Kemulan	Кај нејзините дома, НЕ влегувај во sanggah/merajan со кратки шорцеви и без прашање (саронг + појас senteng!).
+fam-boyfriend-girlfriend	family-people	universal	false	false	Девојка / Дечко	Pacar	Pacar / Demenan	Pacar / Demenan	Demenan / Pacar	„Pacar“ = ПА-чар (никогаш „пацар“!) и важи и за дечко и за девојка. „Demenan“ е старо балиско (буквално „милата/саканата“).
+fam-fiance	family-people	universal	false	false	Свереник / Свереница	Tunangan	Tunangan	Tunangan	Bakal kurenan	Во традиционални балиски семејства веридбата (mapadik) е важен чин пред свадбата.
+fam-crush	family-people	slang	false	false	Симпатија (личност што ти се допаѓа)	Gebetan	Gebetan / Inceman	Gebetan		Супер популарен збор меѓу младите! Плус „cie“ е задевање како „ооо, ајде бе, црвенееш!“.
+fam-single	family-people	slang	false	false	Слободен / Без партнер	Jomblo / Lajang	Jomblo / Sing ngelah pacar	Jomblo	Durung marabi	„Jomblo“ е омилен шегаџиски збор во Индонезија за некој што е сингл (малку драматично/хумористично).
+fam-married	family-people	universal	false	false	Оженет / Мажена / Свадба	Menikah / Kawin	Nganten / Pawiwahan	Nganten	Pawiwahan / Marabi	Вежбај го одговорот со насмевка: „Belum, doain ya Bu!“ (Уште не, посакајте ни среќа!).
+fam-name-1st	family-people	universal	false	true	Прво дете (балиско име по редослед)	Wayan / Putu / Gede	Wayan / Putu / Gede	Putu / Gede (ептен чести!)	Putu / Wayan	Во Јужно Бали доминира „Wayan“, а во Булеленг (Север) многу почесто ќе сретнеш „Putu“ и „Gede“!
+fam-name-iluh	family-people	kepara	false	true	Прва ќерка (специфично за Булеленг!)	Iluh / Luh (Buleleng)	Ni Luh / Wayan	Iluh / Luh		Златен културен детал! „Iluh“ (скратено од Ni Luh = женско првородено) е супер препознатливо за Сингараџа/Булеленг.
+fam-name-2nd	family-people	universal	false	true	Второ дете (балиско име по редослед)	Made / Kadek / Nengah	Made / Kadek / Nengah	Kadek / Made		„Made“ (ма-ДЕ) и „Nengah“ значат „во средина“; „Kadek“ е многу често и топло во Булеленг и кај младите!
+fam-name-3rd	family-people	universal	false	true	Трето дете (балиско име по редослед)	Nyoman / Komang	Nyoman / Komang	Komang (многу често!)		И во Денпасар и во Булеленг ги има и двете, но „Komang“ звучи особено младешки и е омилено на север!
+fam-name-4th	family-people	universal	false	false	Четврто дете (балиско име по редослед)	Ketut	Ketut	Ketut		Името Ketut доаѓа од „kitut“ (најмалото зрно / остаток). На петтото дете циклусот почнува од почеток (често со „Balik“)!
+fam-title-bli	family-people	kepara	false	false	Обраќање до маж / постар брат (Бали)	Mas / Bang (ID) ↔ Bli (Bali)	Bli / Beli	Bli		Во Бали речиси на секој маж од 20 до 45 години му се обраќаш со „Bli!“ (возач, келнер, нејзин постар брат).
+fam-title-mbok	family-people	kepara	false	false	Обраќање до жена / постара сестра (Бали)	Mbak (ID) ↔ Mbok (Bali)	Mbok	Mbok		Златно правило: во Бали секогаш „Mbok“ (со „о“), не „Mbak“ — локалците веднаш ќе те ценат!
+fam-title-gek	family-people	kepara	false	false	Нежно обраќање за млада Балијка	Dik / Neng (casual)	Gek	Gek	Jero / Luh	„Gek“ (од „jegeg“ = убава!) е супер слатко обраќање за млада девојка или помала сестра.
+fam-title-gus	family-people	alus	false	false	Учтиво обраќање за млад маж (од висока каста / топло)	Mas / Gus	Gus / Tu Gus	Gus	Ida Bagus / Gus	Се користи за мажи од браманска каста (Ida Bagus) — учтиво и многу почитувано во Бали!
+fam-title-pak	family-people	alus	false	false	Господин / Татко (за секој постар маж)	Pak / Bapak	Pak / Jero	Pak / Bapa	Pak / Bapak	Најважната титула кога ѝ доаѓаш на гости: „Pak“ за татко ѝ (и за полицаец, возач, постар сосед!).
+fam-title-bu	family-people	alus	false	false	Госпоѓа / Мајка (за секоја постара жена)	Bu / Ibu	Bu / Ibu	Bu / Ibu	Bu / Ibu	Не ги викај нејзините родители по име! Секогаш „Pak“ и „Bu“ — знак на максимална почит.
+fam-title-dek	family-people	kepara	false	false	Помал/а (топло обраќање до помлада личност)	Dek / Dik	Dek / Adi	Dek		Постариот партнер често ја вика помладата девојка „Dek“ — слатко и природно.
+fam-person	family-people	universal	false	false	Човек / Луѓе	Orang	Anak / Nak	Nak / Anak	Janma / Wang	ОПАСНА ЗАМКА: „anak“ во ID = дете; „anak / nak“ во Бали = ЧОВЕК (nak Bali = Балиец, nak Jawa = Јаванец)!
+fam-man	family-people	universal	false	false	Маж / Момче	Laki-laki / Cowok	Muani / Anak muani	Muani	Lanang	На врати од тоалети ќе видиш „Pria / Laki-laki“ (ID) или „Lanang“ (балиски учтиво).
+fam-woman	family-people	universal	false	false	Жена / Девојка	Perempuan / Cewek	Luh / Anak luh	Luh	Istri / Wanita	Повторувањето на придавката („jegeg-jegeg“, „cantik-cantik“) значи множина — „сите се убави“!
+fam-kids	family-people	kepara	false	true	Деца / Мали деца	Anak-anak	Cerik-cerik	Cenik-cenik / Cerik-cerik	Alit-alit	Удвојувањето на зборот во обата јазика прави множина (anak → anak-anak, cerik → cerik-cerik)!
+fam-friend	family-people	universal	false	false	Другар / Пријател	Teman	Timpal	Timpal / Kantin	Sawitra	„Timpal“ е супер топол балиски збор — често ќе слушнеш и „timpal luung“ (добар другар).
+fam-best-friend	family-people	universal	false	false	Најдобар другар / Пријателка	Sahabat	Timpal raket / Timpal deket	Timpal deket / Sahabat		„Sahabat“ звучи подлабоко од „teman“ — баш за луѓе од доверба.
+fam-neighbor	family-people	universal	false	true	Сосед / Комшија	Tetangga	Pisaga	Pisaga	Pisaga	Населбите во Бали се блиски — комшиите веднаш ќе знаат дека „дечкото од Европа дошол на гости“! Насмевни се и поздрави со „Om Swastyastu“.
+fam-banjar	family-people	universal	false	false	Селска заедница / Маало (балиска институција)	Banjar / Komunitas desa	Banjar	Banjar	Krama banjar	Banjar е душата на Бали — селска заедница што организира свадби, церемонии, музика и помош за сите соседи.
+fam-visit-boyfriend	family-people	alus	false	false	Јас сум дечко ѝ од Македонија	Saya pacarnya dari Makedonia	Tiang pacarne uli Makedonia	Tiang pacarne uli Makedonia	Tiang puniki sawitra/pacarne saking Makedonia	Најважната реченица за првото запознавање во дворот во Булеленг — чиста, искрена и учтива!
+fam-visit-thanks-welcome	family-people	alus	false	false	Ви благодарам што ме примивте толку топло	Terima kasih sudah menerima saya dengan baik	Matur suksma sampun nerima tiang becik	Matur suksma sampun nerima tiang becik	Matur suksma sampun nyanggra titiang antuk becik	Реченица за 10/10 почит! Соедини ги дланките пред градите кога ја кажуваш.
+fam-visit-food-delicious	family-people	alus	false	true	Храната е превкусна, госпоѓо! (комплимент за мајка ѝ)	Masakannya enak sekali, Bu!	Ajengane jaen pisan, Bu!	Ajengane jaen sajan, Bu!	Ajengane jaen pisan, Bu!	Ова е гаранција дека следниот пат ќе ти направат цела гозба!
+fam-visit-may-sit	family-people	alus	false	true	Смеам ли да седнам тука?	Boleh saya duduk di sini?	Dados tiang malinggih dini?	Dados tiang negak dini?	Dados titiang negak iriki?	Мала балиска тајна: „malinggih“ (седи) се користи за ГОСТИ/РОДИТЕЛИ, а за себе си кажи поскромно „negak“ (да се понудиш скромно)!
+fam-visit-excuse-leave	family-people	alus	false	true	Извинете, јас си тргнувам дома (учтиво збогување)	Permisi, saya pamit pulang dulu	Tiang pamit budal dumun nggih	Tiang pamit mulih dumun nggih	Titiang pamit budal dumun, nggih	Никогаш не си оди од балиска куќа без „pamit“! Со таа една реченица покажуваш дека си воспитан човек.
+fam-visit-regards	family-people	alus	false	false	Пренеси им поздрави на татко ти и мајка ти	Salam buat Bapak dan Ibu ya	Salam teken Bapak lan Ibu nggih	Salam buat Bapak lan Ibu nggih	Mogi rahayu, salam buat Bapak lan Ibu	Одлично за на WhatsApp или на крај од видео-повик со девојка ти!
+rom-sayang	romance-chat	universal	false	false	Душо / Мило / Љубов (најчестиот прекар)	Sayang (разг. Yang / Ayang)	Sayang / Tresna	Sayang / Gek		„Sayang“ е апсолутен крал на балиската романтика — во чат се крати на „yang“ или „ayang“!
+rom-cinta-tresna	romance-chat	universal	false	true	Љубов (романтична)	Cinta	Tresna	Tresna	Tresna / Asih	„Tresna“ е најубавиот балиски збор! Често се слуша во песни и имиња. Во Денпасар „ТРЪС-нъ“, во Булеленг чисто „ТРЪС-на“.
+rom-jegeg	romance-chat	kepara	false	true	Убава / Прекрасна (за девојка)	Cantik	Jegeg	Jegeg sajan!	Ayune / Listuayu	Златен комплимент! Кажи „Jegeg sajan!“ во Булеленг или „Jegeg pesan!“ во Денпасар — насмевката е загарантирана.
+rom-bagus	romance-chat	kepara	false	false	Згоден / Убав (за маж)	Ganteng	Bagus	Bagus sajan!	Bagus / Tampan	„Bagus“ во индонезиски значи „добар“, но во балиски значи „ЗГОДЕН маж“! (Затоа „Bli Bagus“ е омилен комплимент.)
+rom-cute-imut	romance-chat	universal	false	false	Слатка / Слатко / Премило	Imut / Gemes	Imut / Lucu	Imut sajan / Lucu		„Gemes!“ е оној сладок момент кога некој ти е толку мил што ти иде да му ги штипнеш образите!
+rom-sweet-manis	romance-chat	universal	false	false	Слатка / Слаткоречив/а / Мил/а	Manis	Manis	Manis sajan		Во Бали „manis“ (слатко) е и за храна и за насмевка/личност — „Jegeg manis“ = убава и слатка!
+rom-kind-heart	romance-chat	universal	false	false	Добар/добра по душа / Со добро срце	Baik hati	Melah kenehne	Melah kenehne / Baik sajan	Becik manahnyane	Пред родителите „baik hati / becik manahnyane“ звучи многу подлабоко од само „cantik“.
+rom-funny-lucu	romance-chat	universal	false	false	Смешен/а / Духовит/а	Lucu / Kocak	Banyol / Lucu	Banyol sajan / Lucu		„Lucu“ значи и „смешно“ и „слатко“, а балискиот збор „banyol“ е чисто „комичен/шегаџија“!
+rom-smart	romance-chat	universal	false	false	Паметен/а / Бистар/а	Pintar (разг. Pinter)	Dueg	Dueg sajan	Wikan / Dueg	Балиски бонус: „Dueg!“ можеш да го кажеш и кога некој готви супер или знае да поправи нешто.
+rom-soulmate	romance-chat	universal	false	false	Сродна душа / Судена љубов	Jodoh	Jodoh / Pituduh	Jodoh		Огромен романтичен збор во цела Индонезија и Бали — „jodoh“ значи дека судбината ве споила.
+rom-miss-you	romance-chat	universal	false	false	Ми недостигаш / Те мислам	Kangen / Rindu	Kangen / Dot ketemu	Kangen sajan!		„Kangen“ е секојдневно и слатко; „Rindu“ е попоетско (како во балади и љубовни писма).
+rom-jealous	romance-chat	kepara	false	false	Љубоморен/а	Cemburu (разг. Cembok)	Jengah / Cemburu	Cemburu / Jengah		Балискиот „jengah“ значи и „љубоморен/завидлив“, но и „позитивен инает/желба да успееш“!
+rom-angry	romance-chat	kepara	false	false	Лут/а / Нервозен/а	Marah	Gedeg	Gedeg sajan	Duka / Bendu	„Gedeg“ е вистински, силен бес. За слатко муртење на девојката се користи „ngambek“!
+rom-sulking-ngambek	romance-chat	slang	false	false	Се мурти / Лути се слатко (класика во врска!)	Ngambek	Ngambek / Cingir	Ngambek		НАЈВАЖНИОТ збор за опстанок во врска во Индонезија! Кога ќе стигне кратко „Gpp“ + точка на крај = 99% е ngambek!
+rom-happy	romance-chat	universal	false	false	Среќен/а / Весел/а	Bahagia / Senang	Liang / Demen	Liang sajan	Garjita / Bagia	„Liang“ е чиста, заразна балиска радост (почесто од „bahagia“ во говор)!
+rom-tired	romance-chat	universal	false	false	Уморен/а / Преморен/а	Capek (разг. Cape)	Kenyel	Kenyel sajan	Lesu / Kenyeh	Внимавај на изговорот: „capek“ = ЧА-пек (не „цапек“!), а „kenyel“ = къ-ЊЕЛ!
+rom-sleepy	romance-chat	universal	false	false	Поспан/а / Ми се спие	Ngantuk	Kiap	Kiap sajan		„Kiap“ е еден од најслатките и најчести балиски зборови доцна навечер на чат!
+rom-worried	romance-chat	universal	false	false	Загрижен/а	Khawatir	Sebet / Jejeh	Jejeh / Khawatir		„Jejeh“ значи и „се плаши/страв“ и „загрижен е“.
+rom-shy	romance-chat	universal	false	false	Срамежлив/а / Ми е срам	Malu	Kimud / Lek	Kimud / Lek	Kemad / Kimud	„Lek“ е исто така многу често балиско („Де лек!“ = не се срами!).
+rom-sad	romance-chat	universal	false	false	Тажен/а	Sedih	Sebet	Sebet	Sungsut / Sebet	Убав пар спротивности: liang (среќен) ↔ sebet (тажен)!
+rom-i-love-you	romance-chat	kepara	false	true	Те сакам!	Aku sayang kamu / Aku cinta kamu	Tiang tresna teken ragane	Cang sayang jak ci / Tiang tresna jak ci	Tiang tresna ring ragane	Во живо „Aku sayang kamu“ е потопло и поприродно за секој ден од драматичното „Aku cinta kamu“ (кое е повеќе како за филмови и свадба)!
+rom-i-like-you	romance-chat	kepara	false	true	Ми се допаѓаш	Aku suka kamu	Cang demen jak ci	Wake demen jak ci		„Demen“ е супер универзален балиски збор — „сака/ми се допаѓа“ (и за храна, и за место, и за личност)!
+rom-dont-be-angry	romance-chat	kepara	false	true	Немој да ми се лутиш / Извини душо	Jangan marah ya / Jangan ngambek	Eda gedeg ya, sayang	De ngambek nah, sayang		Булеленг комбинација „De ngambek nah!“ звучи толку локално и слатко што не може долго да се лути!
+rom-hug	romance-chat	kepara	false	false	Прегратка / Да те гушнам	Peluk / Pelukan	Gelut / Magelut	Gelut / Magelut		На WhatsApp често се пишува и слаткото „peluk jauh“ (прегратка од далеку)!
+rom-kiss	romance-chat	kepara	false	false	Бакнеж / Да те бакнам	Cium / Ciuman	Diman / Madiman	Diman / Cium		Внимавај на култура: во Бали нежноста е за приватно и за чат — пред родители и вo храм без јавно бакнување!
+rom-date	romance-chat	universal	false	false	Состанок / Излегување (дејт)	Kencan / Jalan bareng	Malali bareng / Kencan	Malali bareng		„Jalan-jalan / malali bareng“ звучи поопуштено и природно отколку формалното „kencan“.
+rom-hold-hands	romance-chat	kepara	false	true	Да се држиме за рака	Pegang tangan	Ngisi lima / Magegem lima	Ngisi lima		Мала граматичка забелешка: „tangan“ = рака (ID), а „lima“ = И „рака“ И бројот „пет“ во балиски!
+rom-eat-first	romance-chat	kepara	false	true	Јади прво, важи? (секојдневна љубовна порака!)	Makan dulu ya	Ngajeng malu ya	Madaar malu nah		Класична порака од секоја индонезиска и балиска девојка! Не сметај ја за досадна — тоа е нејзиниот начин да каже „те сакам“.
+rom-sleep-well	romance-chat	kepara	false	false	Убаво спиј, убави соништа	Tidur nyenyak, mimpi indah	Pules melah, mimpi luung	Pules melah nah, mimpi luung		Пократка верзија на чат: „Met bobo ya sayang!“ (bobo = слатко бебешко „нанкај/спиј“!).
+rom-text-when-home	romance-chat	kepara	false	true	Пиши ми штом ќе стигнеш дома	Kabarin ya kalau sudah sampai	Kabarin yen suba teked jumah	Kabarin nah yen suba teked jumah		„Kabarin!“ доаѓа од „kabar“ (вест) и значи „јави ми / пиши ми“!
+rom-good-morning-love	romance-chat	universal	false	false	Добро утро љубов моја	Selamat pagi sayang	Rahajeng semeng sayang	Rahajeng semeng sayang		Прати ѝ „Rahajeng semeng jegeg!“ едно утро — ќе се стопи од среќа!
+rom-miss-your-smile	romance-chat	kepara	false	false	Ми недостига твојата насмевка	Kangen sama senyum kamu	Kangen jak kenyem ci	Kangen sajan jak kenyem ci		„Kenyem“ (балиски за насмевка) е еден од најпоетските зборови на островот!
+rom-wait-for-me	romance-chat	kepara	false	true	Почекај ме	Tunggu aku ya	Antosin cang ya	Antosin wake nah		Идеално кога доцниш со скутер (малку jam karet)!
+rom-stay-with-me	romance-chat	kepara	false	true	Остани со мене	Tetap sama aku ya	Ngoyong bareng cang ya	Ngoyong bareng wake nah		„Ngoyong“ = остани / престојувај / живеј (супер корисен балиски глагол!).
+chat-yg	romance-chat	slang	false	false	WhatsApp кратенка: „што / којшто“ (од yang)	yg (= yang)	yg / ane / ne	ne / ane		Буквално секоја втора WhatsApp порака содржи „yg“. Читај го како „јанг“!
+chat-gk-ga	romance-chat	slang	false	false	WhatsApp кратенка: „не“ (од nggak / tidak)	gk / ga / g (= nggak)	sing / g	sing		На чат речиси никој не пишува „tidak“ — само gk, ga, gak или g!
+chat-bgt	romance-chat	slang	false	true	WhatsApp кратенка: „многу / ептен“ (од banget)	bgt (= banget)	pesan / bgt	sajan / bgt		Стави „bgt“ после секоја придавка и звучиш како 100% индонезиски чат-мајстор!
+chat-otw	romance-chat	slang	false	false	WhatsApp: „Тргнат сум / На пат сум!“ (On The Way)	otw (= on the way)	otw / di jalan	otw / di jalan		БАЛИСКИ ХУМОР: „OTW“ често значи „штотуку се разбудив и барам клучеви од скутер“! Пресметај +15–20 минути.
+chat-wkwk	romance-chat	slang	false	false	WhatsApp смеа: „хахаха!“ (индонезиски LOL)	wkwk / wkwkwk	wkwk / hahaha	wkwk / hahaha		Нема да ти поверува колку се користи „wkwk“ — попопуларно е од „haha“ и „lol“ заедно!
+chat-baper	romance-chat	slang	false	false	Сленг: емотивно се погоди / „го фатија чувства“	Baper (bawa perasaan)	Baper	Baper sajan		Од „bawa perasaan“ (носи чувства). Се користи и за „се налути за ситница“ и за „се истопи од комплимент“!
+chat-kepo	romance-chat	slang	false	false	Сленг: љубопитен/а / сака сè да знае	Kepo	Kepo	Kepo sajan		Незаменлив збор во Индонезија! Кога комшиите или другарките ѝ ја разгледуваат твојата приказна на Instagram = 100% kepo.
+chat-mager	romance-chat	slang	false	false	Сленг: „ептен ме мрзи да се мрднам“	Mager (malas gerak)	Mager / Males	Mager sajan		Совршен израз за жешко попладне во Бали или дождлива сезона!
+chat-kpn	romance-chat	slang	false	false	WhatsApp кратенка: „кога?“ (од kapan)	kpn (= kapan)	pidan	pidan		Во индонезиските кратенки едноставно ги бришат самогласките: kapan → kpn, dengan → dgn, sudah → udh!
+chat-dmn	romance-chat	slang	false	true	WhatsApp кратенка: „каде си?“ (од di mana)	dmn (= di mana)	dija	dija		Често во пар: „km dmn?“ = kamu di mana? (ти каде си?).
+chat-gpp	romance-chat	slang	false	false	WhatsApp кратенка: „нема проблем / океј е“ (од gapapa)	gpp (= gak apa-apa)	sing kenken / gpp	sing kenken		ВНИМАНИЕ ЗА ВРСКИ: „Gpp ya“ со насмевка = океј е. „Gpp.“ (само со точка!) = НЕ Е ОКЕЈ, провери зошто е ngambek!
+chat-udh	romance-chat	slang	false	true	WhatsApp кратенка: „веќе“ (од sudah / udah)	udh (= sudah)	sube / suba	suba		Најпознатата 3-зборна порака во цела Индонезија: „Udh mkn blm?“ (Веќе јадеше или уште не?).
+chat-blm	romance-chat	slang	false	false	WhatsApp кратенка: „уште не“ (од belum)	blm (= belum)	konden	konden		За краток одговор доволно е само „blm“ или „konden“.
+chat-jgn	romance-chat	slang	false	true	WhatsApp кратенка: „немој!“ (од jangan)	jgn (= jangan)	eda	de		Слатко и практично — секојдневна порака со „jgn lupa“ (не заборавај)!
+chat-mksh	romance-chat	slang	false	false	WhatsApp кратенка: „фала ти!“ (од makasih / terima kasih)	mksh / makasih	suksma ya	suksma sajan nah		КОГА И ПИШУВАШ НА ДЕВОЈКАТА: „mksh / makasih“. КОГА МУ ПИШУВАШ НА ТАТКО Ѝ: целосно „Terima kasih Pak“ или „Matur suksma Pak“!
+chat-nggih-pak	romance-chat	alus	false	false	Учтив WhatsApp одговор до родители: „Да, господине / госпоѓо!“	Siap Pak / Baik Bu	Nggih Pak / Nggih Bu	Nggih Pak / Nggih Bu	Inggih Pak, matur suksma	ЗЛАТНО ПРАВИЛО ЗА ЧАТ: НИКОГАШ не праќај „ok / y / gpp / wkwk“ на нејзините родители! Секогаш „Nggih Pak“ или „Nggih Bu, suksma“ + 🙏!
+num-0	numbers-money	universal	false	false	нула (0)	nol	nul / kosong			За телефонски броеви и цени, Индонезијците често велат и „kosong“ (празно) наместо „nol“.
+num-1	numbers-money	kepara	false	false	еден / една (1)	satu	besik		siki	Пред родителите на девојката или во учтив говор користи ја формата Alus: „siki“ (СИ-ки).
+num-2	numbers-money	kepara	false	true	два / две (2)	dua	dua	dua	kalih	Денпасар крајното -а го омекнува во „ə“ (ДУ-ə), а Булеленг го изговара чисто отворено „ДУ-а“.
+num-3	numbers-money	kepara	false	false	три (3)	tiga	telu		tiga	Во учтив балиски (Alus) „три“ е исто како на индонезиски — „tiga“.
+num-4	numbers-money	kepara	false	false	четири (4)	empat	papat		pat	Кога стои пред именка, во балиски „papat“ често станува „petang“ (на пр. petang dina = 4 дена).
+num-5	numbers-money	kepara	false	true	пет (5)	lima	lima	lima		На југ (Денпасар) звучи како „ЛИ-мə“, а на север (Булеленг) чисто „ЛИ-ма“.
+num-6	numbers-money	kepara	false	false	шест (6)	enam	nem			Индонезијците во брз говор често го испуштаат „e-“ и велат само „nam“.
+num-7	numbers-money	kepara	false	false	седум (7)	tujuh	pitu			Буквата „j“ се чита како македонско „џ“: TU-џу. Крајното „h“ е едвај чујно.
+num-8	numbers-money	kepara	false	false	осум (8)	delapan	kutus			На Бали бројот 8 секогаш има традиционален корен „kutus“ (нема врска со delapan).
+num-9	numbers-money	kepara	false	true	девет (9)	sembilan	sia	sia		Уште еден класичен пример: Денпасар „СИ-ə“, Булеленг чисто „СИ-а“.
+num-10	numbers-money	kepara	false	true	десет (10)	sepuluh	dasa	dasa		Запомни го „dasa“! Ќе го слушаш во сите десетки (20, 30, 40...). Во Булеленг крајот е чисто „-а“.
+num-11	numbers-money	kepara	false	false	единаесет (11)	sebelas	solas			На балиски броевите од 11 до 19 завршуваат на „-las“, слично како индонезискиот „-belas“.
+num-12	numbers-money	kepara	false	false	дванаесет (12)	dua belas	roras			Уникатен балиски збор „roras“ (ро-РАС) — од „ro“ (два) + „las“.
+num-13	numbers-money	kepara	false	false	тринаесет (13)	tiga belas	telulas			Логично и лесно: telu (3) + las = telulas.
+num-14	numbers-money	kepara	false	false	четиринаесет (14)	empat belas	patbelas			Често се изговара скратено „па-БЕ-лас“ во брз разговор.
+num-15	numbers-money	kepara	false	false	петнаесет (15)	lima belas	limolas			На Бали за 15 се вели „limolas“ (со „о“ во средина), а многу често се слуша и индонезиското „lima belas“.
+num-16	numbers-money	kepara	false	false	шеснаесет (16)	enam belas	nembelas			Спој од „nem“ (6) и „belas“ — многу лесно за памтење.
+num-17	numbers-money	kepara	false	false	седумнаесет (17)	tujuh belas	pitulas			На 17 август цела Индонезија слави со игри и знамиња по улиците.
+num-18	numbers-money	kepara	false	false	осумнаесет (18)	delapan belas	pelekutus			Интересно балиско правило! 18 не е „kutulas“, туку посебен збор „pelekutus“ (пе-ле-КУ-тус).
+num-19	numbers-money	kepara	false	false	деветнаесет (19)	sembilan belas	siangolas			Спој од sia (9) + ng + olas. Не се плаши — ако заглавиш, „sembilan belas“ секогаш функционира.
+num-20	numbers-money	kepara	false	true	дваесет (20)	dua puluh	duang dasa	duang dasa		Балиски 21–29 користат „likur“ (selikur = 21, duang likur = 22), а 20 е „duang dasa“!
+num-25	numbers-money	kepara	false	false	дваесет и пет (25)	dua puluh lima	selaé			Супер балиски трик! На пазар речи „selaé tali“ (25.000) наместо долгото „duang dasa lima tali“ — локалците ќе се одушеват!
+num-30	numbers-money	kepara	false	true	триесет (30)	tiga puluh	telung dasa	telung dasa		Обрати внимание на „telung dasa“ — во Булеленг крајот звучи јасно „ДА-са“.
+num-40	numbers-money	kepara	false	true	четириесет (40)	empat puluh	petang dasa	petang dasa		Често се користи и за 40.000 рупии: „petang dasa tali“.
+num-50	numbers-money	kepara	false	false	педесет (50)	lima puluh	seket			Еден од најважните броеви на Бали! „seket“ = 50 (банкнота 50.000 = „seket tali“).
+num-60	numbers-money	kepara	false	true	шеесет (60)	enam puluh	nem dasa	nem dasa		Нема специјален збор за 60 — едноставно nem (6) + dasa (10).
+num-70	numbers-money	kepara	false	true	седумдесет (70)	tujuh puluh	pitung dasa	pitung dasa		Запомни дека балискиот додава „-ng“ на крајот пред dasa: pitu -> pitung dasa.
+num-80	numbers-money	kepara	false	true	осумдесет (80)	delapan puluh	ulung dasa	ulung dasa		Балиски 80 е „ulung dasa“ (не kutus dasa!) — посебен стар корен „ulung“.
+num-90	numbers-money	kepara	false	true	деведесет (90)	sembilan puluh	siang dasa	siang dasa		Кај sia (9) се додава „-ng“ -> siang dasa.
+num-100	numbers-money	kepara	false	false	сто (100)	seratus	satus			Црвената банкнота од 100.000 рупии е „seratus ribu“ / „satus tali“.
+num-200	numbers-money	kepara	false	false	двесте (200)	dua ratus	satak			ОГРОМЕН балиски хит! На Бали за 200 не се вели „duang atus“, туку „satak“ (СА-так)!
+num-400	numbers-money	kepara	false	false	четиристотини (400)	empat ratus	samas			Уникатен балиски број: „samas“ = 400 (а 300 = telung atus, 500 = limang atus).
+num-1000	numbers-money	kepara	false	false	илјада (1.000)	seribu	siu			1.000 е „siu“ (самостојно), но кај 2.000, 5.000, 10.000 во балиски се користи „tali“ (на пр. duang tali).
+num-5000	numbers-money	kepara	false	false	пет илјади (5.000)	lima ribu	limang tali			Честа кафеава банкнота за паркинг, овошје и ситници (во сленг: goceng).
+num-10000	numbers-money	kepara	false	false	десет илјади (10.000)	sepuluh ribu	dasa tali			Традиционалниот збор за 10.000 е „alaksa / laksa“, но на пазар секогаш се вели „dasa tali“.
+num-50000	numbers-money	kepara	false	false	педесет илјади (50.000)	lima puluh ribu	seket tali			По боја веднаш се препознава: сина = 50.000 Rp (seket tali).
+num-100000	numbers-money	kepara	false	false	сто илјади (100.000)	seratus ribu	satus tali			Црвената банкнота од 100.000 Rp е околу 5,5–6 евра. Не ја мешај со розовата од 1.000 / 2.000!
+num-1000000	numbers-money	kepara	false	false	милион (1.000.000)	sejuta	ayuta			На Индонезија сите се „милионери“ — 1.000.000 рупии е отприлика 55–60 евра!
+num-half	numbers-money	kepara	false	true	половина (½)	setengah	atenga	atenga		Корисен и за храна и за време (setengah jam = пола час).
+mon-money	numbers-money	kepara	false	false	пари	uang / duit	pipis		jinah	Смешно за Македонци: „pipis“ на балиски значи ПАРИ! (Не го мешај со српско/хрватското значење — на индонезиски „мочка“ е kencing, а понекогаш и pipis, затоа пази во контекст!). Во Alus се вели „jinah“.
+mon-rupiah	numbers-money	universal	false	false	рупија (валута IDR)	rupiah	rupiah			Се пишува скратено „Rp“ пред бројот, на пр. Rp 25.000 (се чита „dua puluh lima ribu rupiah“).
+mon-seceng	numbers-money	slang	false	false	илјадарка (сленг 1.000 Rp)	seceng / seribu	siu			Од кинеско-индонезискиот сленг: seceng = 1.000, noceng = 2.000, goceng = 5.000, ceban = 10.000. Многу популарно на пазари!
+mon-goceng	numbers-money	slang	false	false	пет илјади (сленг 5.000 Rp)	goceng	limang tali			Многу често го користат младите и возачите на Grab/Gojek за брзи суми.
+mon-ceban	numbers-money	slang	false	false	десет илјади (сленг 10.000 Rp)	ceban	dasa tali			На цела Јава и Бали „ceban“ веднаш се разбира како 10.000 рупии.
+mon-change	numbers-money	kepara	false	false	кусур	kembalian	susuk			Многу практичен балиски збор: „susuk“ = кусур (се слуша на секој warung!).
+mon-price	numbers-money	kepara	false	false	цена	harga	aji		pangarga	На Бали „aji“ значи цена, НО и „татко“ во повисоки касти! Од контекстот секогаш е јасно.
+mon-expensive	numbers-money	kepara	false	false	скапо	mahal	mael			Насмевни се додека го кажуваш за да останеш симпатичен при пазарење.
+mon-cheap	numbers-money	kepara	false	false	евтино	murah	mudah			ВНИМАВАЈ НА ЗАМКАТА: на индонезиски „mudah“ значи ЛЕСНО, а на балиски „mudah“ значи ЕВТИНО!
+mon-discount	numbers-money	universal	false	false	попуст	diskon	diskon / potongan aji			Зборот „diskon“ е универзален и во моловите и на пазарите.
+mon-pay	numbers-money	kepara	false	false	плаќа	bayar	mayah		naur	Alus формата „naur“ (НА-ур) се користи учтиво за плаќање или подмирување долг.
+mon-cash	numbers-money	universal	false	false	готовина (кеш)	tunai / cash	tunai / cash			Секогаш носи ситни банкноти од 10k, 20k и 50k за warung, паркинг и пазар.
+mon-qris	numbers-money	universal	false	false	QRIS (плаќање со QR код)	QRIS	QRIS			Индонезија има генијален унифициран QR систем — „QRIS“ се чита како „КРИС“ и го има дури и на пазари!
+mon-card	numbers-money	universal	false	false	картичка (дебитна/кредитна)	kartu	kartu			Додади „debit“ или „kredit“ по „kartu“ ако те прашаат каква картичка.
+mon-atm	numbers-money	universal	false	false	банкомат (ATM)	ATM	ATM			Секогаш користи банкомати залепени до банка (BCA, Mandiri, BNI) за да избегнеш скиминг.
+mon-bill	numbers-money	universal	false	false	сметка / фискална	tagihan / nota / bill	nota / bon			Во ресторан вели „minta bill“ или „minta nota“, а за струја/вода „tagihan“.
+mon-free	numbers-money	universal	false	false	бесплатно	gratis	gratis			Омилениот збор насекаде — исто се изговара и на македонски!
+mon-coin	numbers-money	universal	false	false	ситни пари / монети	uang koin / receh	pipis receh / koin			„Receh“ во сленг значи и „евтин/глупав хумор“ (шеги за ситни пари!).
+mon-paper	numbers-money	universal	false	false	хартиени пари (банкноти)	uang kertas	pipis kertas			Банкноти од 1.000 до 100.000 — првите денови двапати проверувај го бројот на нули!
+mon-exact	numbers-money	universal	false	false	точни пари (без кусур)	uang pas	pipis pas			На секој продавач му свети лицето кога ќе дадеш „uang pas“ наутро.
+mon-how-much	numbers-money	kepara	false	false	Колку чини?	Berapa harganya?	Kuda ajine?		Kuda pangargane?	Најкорисната реченица на цел Бали! Со „Berapa harganya?“ или балиското „Kuda ajine?“ почнува секој пазар.
+mon-total	numbers-money	kepara	false	false	Колку е вкупно?	Totalnya berapa?	Kuda totalne?			Додади „semua“ (ID) или „makejang“ (Bali) за „сè заедно“.
+mon-keep-change	numbers-money	kepara	false	false	Задржи го кусурот	Ambil saja kembaliannya	Kanggoang susukne			Бакшиш не е задолжителен на Бали, но оставање 2k–5k со насмевка многу се цени.
+mon-no-change	numbers-money	kepara	false	false	Нема кусур	Tidak ada kembalian	Sing ada susuk		Tan wenten susuk	Ова е фраза што често ќе ја чуеш ако платиш со 100.000 за кафе од 10.000.
+time-mon	time-calendar	kepara	false	true	понеделник	Senin	Soma	Soma		Балиските имиња на денови (Saptawara) потекнуваат од санскрит и астрономија: Soma = Месечина.
+time-tue	time-calendar	kepara	false	true	вторник	Selasa	Anggara	Anggara		Anggara = Марс. Поврзано со балискиот 210-дневен календар Pawukon.
+time-wed	time-calendar	kepara	false	true	среда	Rabu	Buda	Buda		Buda = Меркур. Празникот Galungan секогаш паѓа во среда (Buda Kliwon Dungulan).
+time-thu	time-calendar	kepara	false	false	четврток	Kamis	Wrespati			Wrespati = Јупитер. Многу балиски имиња на храмови и церемонии ги користат овие имиња.
+time-fri	time-calendar	kepara	false	true	петок	Jumat	Sukra	Sukra		Sukra = Венера. По џамиите во Индонезија во петок напладне има голема молитва (Sholat Jumat).
+time-sat	time-calendar	kepara	false	true	сабота	Sabtu	Saniscara	Saniscara		Saniscara = Сатурн. Се чита со „ч“ (sa-nis-ЧА-ра). Најчест ден за свадби и церемонии.
+time-sun	time-calendar	kepara	false	false	недела (ден)	Minggu	Redite			Redite = Сонце. Во Индонезија „minggu“ значи и „недела“ (ден) и „седмица“ (7 дена).
+time-today	time-calendar	kepara	false	true	денес	hari ini	jani	janie	mangkin	Во Денпасар често велат „jani“, а во северен Бали често се слуша „janie / dini jani“. Во Alus: „mangkin“!
+time-tomorrow	time-calendar	kepara	false	false	утре	besok	mani		benjang	Многу често на Бали се изговара „mani“ (МА-ни), а со родителите Alus: „benjang“ (БЕН-џанг).
+time-yesterday	time-calendar	kepara	false	false	вчера	kemarin	ibi		dibi	Краток и лесен балиски збор: „ibi“! Во Alus додаваш „d-“ напред: „dibi“.
+time-day-after	time-calendar	kepara	false	true	задутре	lusa	buin puan	bin puan		На Бали „buin“ (повторно/уште) често се крати на „bin“ во Булеленг: „bin puan“.
+time-day-before	time-calendar	kepara	false	false	завчера (пред два дена)	kemarin lusa	ibi puan			Во балиски само ги спојуваш „ibi“ (вчера) + „puan“ (претходно/последно).
+time-tonight	time-calendar	kepara	false	false	вечерва / вечер	nanti malam / malam ini	nyanan peteng / jani peteng			Зборот „malam“ секогаш оди по „nanti“ (после) или пред „ini“ (овој).
+time-morning	time-calendar	kepara	false	false	утро / наутро	pagi	semeng			Трае од изгрејсонце (~05:30) до околу 10:30–11:00. Поздрав: „Selamat pagi“ / „Rahajeng semeng“.
+time-noon	time-calendar	kepara	false	false	пладне / ден (11–15ч)	siang	tengai			Точно пладне (12:00) е „tengah hari“ / „tengai tepet“.
+time-afternoon	time-calendar	kepara	false	true	попладне (15–18ч)	sore	sanja	sanja		Балиски „sanja“ е златен час за шетање на плажа! Денпасар „САН-џə“, Булеленг „САН-џа“.
+time-night	time-calendar	kepara	false	false	вечер / ноќ	malam	peteng		wengi	Во учтив поздрав се користи Alus формата: „Rahajeng wengi“ (добра вечер / добра ноќ).
+time-midnight	time-calendar	kepara	false	false	полноќ	tengah malam	tengah lemeng			На Бали „lemeng“ значи доцна ноќ / темница.
+time-hour	time-calendar	universal	false	false	час / часовник	jam	jam			Исто значи и „рачен часовник“ (jam tangan) и „часови на денот“ (jam tujuh = 7:00).
+time-minute	time-calendar	universal	false	false	минута	menit	menit			Индонезиски „dua menit“ — кога некој ќе рече „5 menit“, рачунај на 15 (види jam karet!).
+time-second	time-calendar	universal	false	false	секунда	detik	detik			„Sebentar“ значи „еден миг / малку“ — многу почесто се користи од „detik“.
+time-half-hour-trap	time-calendar	universal	false	false	пола час ПРЕД (jam setengah...)	setengah tujuh (= 06:30!)	setengah pitu (= 06:30!)			ГОЛЕМА ЗАМКА! „Jam setengah tujuh“ буквално е „пола до седум“ = 06:30, НЕ 07:30! (Како германски „halb sieben“.)
+time-week	time-calendar	universal	false	false	седмица / недела (7 дена)	minggu / pekan	wuku / minggu			На Бали има и 30 традиционални „wuku“ (недели) кои го градат 210-дневниот календар.
+time-month	time-calendar	kepara	false	false	месец	bulan	sasih / bulan			„Bulan“ значи и месец и Месечината на небото. Во балискиот календар се користи „sasih“.
+time-year	time-calendar	kepara	false	true	година	tahun	warsa / tahun	warsa / tahun		Балиската Нова година (Nyepi) го означува почетокот на новата Saka година (warsa anyar).
+time-what-time	time-calendar	kepara	false	true	Колку е часот сега?	Jam berapa sekarang?	Jam kuda jani?	Jam kuda janie?	Jam kuda mangkin?	Кратко и секојдневно — можеш и само „Jam berapa?“ / „Jam kuda?“.
+time-birthday	time-calendar	kepara	false	false	роденден	ulang tahun	otonan / ulang tahun			КУЛТУРНО ЗЛАТО: Балијците имаат и „otonan“ — традиционален роденден на секои 210 дена според балискиот календар!
+time-date	time-calendar	universal	false	false	датум	tanggal	tanggal			Во Индонезија често се пишува ден/месец/година исто како во Македонија.
+time-now	time-calendar	kepara	false	true	сега	sekarang	jani	janie	mangkin	Во WhatsApp често се крати „skrg“ (ID). Со родителите Alus: „mangkin“.
+time-later	time-calendar	kepara	false	false	подоцна / после	nanti	nyanan		malih ajebos	Во индонезиски „nanti“ значи и „после денес“ и „уште некогаш во животот“ — секогаш провери конкретен час!
+time-earlier	time-calendar	kepara	false	false	пред малку / прееска	tadi	ibusan			„Tadi pagi“ = утрово, „tadi malam“ = синоќа, „tadi“ = пред малку.
+time-already	time-calendar	kepara	false	true	веќе (свршено дејство)	sudah	suba	suba	sampun	Еден од најчестите зборови! Во Денпасар се скратува и на „be“ (СУ-бə -> БЕ), во Булеленг е јасно „SU-ба“. Со родители: „sampun“!
+time-not-yet	time-calendar	kepara	false	false	сè уште не / уште не	belum	konden		durung	Културно злато! Кога ќе те прашаат „Sudah makan?“ не вели „tidak“ — речи „belum“ (уште не) или „sudah“!
+time-soon	time-calendar	kepara	false	true	за малку / наскоро	sebentar lagi	binjep	buin ajahan / binjep		Многу често го користат во WhatsApp: „otw, bentar lagi!“ (на пат, за малку!).
+time-late	time-calendar	kepara	false	false	доцна / задоцни	telat / terlambat	kasep / telat			„Telat“ е секојдневно, „terlambat“ е поформално, а „kasep“ е типично балиски.
+time-early	time-calendar	kepara	false	false	рано	lebih awal / pagi-pagi	gasik			Балиските пазари се најживи многу рано — „gasik“ значи уште од 6 наутро!
+time-always	time-calendar	kepara	false	false	секогаш	selalu	sai-sai		setata	Во Alus формално: „setata“ (се-ТА-та).
+time-never	time-calendar	kepara	false	false	никогаш	tidak pernah	sing taen		tan naenin	Запомни го „taen“ (некогаш/искусено): „Suba taen?“ = Си пробал ли некогаш?
+time-jam-karet	time-calendar	slang	false	false	„гумено време“ (лежерно доцнење)	jam karet	jam karet			КУЛТУРЕН ХИТ: Буквално „часовник од гума“! На Бали и Индонезија времето се растегнува — ако договорот е во 19:00, не се нервирај ако стигнат во 19:45.
+time-day	time-calendar	kepara	false	true	ден	hari	dina	dina	rahina	Во Булеленг чисто „ДИ-на“, во Денпасар помеко „ДИ-нə“. Во Alus/празници: „rahina“.
+time-weekend	time-calendar	universal	false	false	викенд	akhir pekan / weekend	akhir pekan / weekend			Меѓу младите на Бали се почесто се вели едноставно „weekend“.
+time-everyday	time-calendar	kepara	false	false	секој ден	setiap hari	saban dina / nyabran dina			Во брз индонезиски „setiap“ често се скратува на „tiap hari“.
+time-long-time	time-calendar	kepara	false	false	долго време	lama	makelo		suwe	Скратената индонезиска фраза за пријатели е „Lama gak ketemu!“.
+time-dry-season	time-calendar	kepara	false	false	сушна сезона	musim kemarau	masan panes / entang			На Бали има само 2 сезони: сушна (обично април–октомври) и дождлива (ноември–март).
+time-rainy-season	time-calendar	kepara	false	false	дождлива сезона	musim hujan	masan ujan			Булеленг (северот околу планините) знае да добие кратки попладневни дождови дури и во сушни месеци.
+time-ceremony-day	time-calendar	alus	false	false	балиски празничен ден	hari raya	rahinan			Запомни ги големите празници: Galungan, Kuningan и Nyepi (Ден на тишината — цел остров стои!).
+shop-store	shopping-market	universal	false	false	продавница	toko	toko			Во Булеленг и Денпасар „toko“ е вистинска продавница, а помалите семејни дуќанчиња се „warung“.
+shop-warung	shopping-market	universal	false	false	warung (мала локална продавница / јадилница)	warung	warung			Срцето на Бали! Warung може да биде и мал дуќан за сè и сешто (warung kelontong) и супер евтина домашна гостилница.
+shop-market	shopping-market	kepara	false	false	пазар	pasar	peken			На Бали секој ќе те разбере со „peken“ (пе-КЕН). На пр. Peken Banyuasri во Сингараја (Булеленг)!
+shop-mini	shopping-market	universal	false	false	Indomaret / Alfamart (мини-маркет)	Indomaret / Alfamart	Indomaret / Alfamart			Најчестите 24/7 маркети со фиксни цени, клима, банкомат и доплата за струја/мобилен (pulsa/token PLN).
+shop-supermarket	shopping-market	universal	false	false	супермаркет	supermarket	supermarket			Во Бали познати се Bintang, Pepito, Coco Mart и Tiara Dewata.
+shop-mall	shopping-market	universal	false	false	трговски центар (мол)	mall	mall			Кога е прежешко надвор, „ngadem ke mall“ (да се разладиме во мол) е омилена шема.
+shop-cashier	shopping-market	universal	false	false	касиер / каса	kasir	kasir			Касиерот секогаш ќе те праша „Ada member?“ (имаш картичка за лојалност?) — речи само „Tidak ada“.
+shop-bag	shopping-market	universal	false	false	кеса / најлонска торба	kantong / kresek	kantong / tas kresek			На Бали има закон против еднократна пластика — во маркетите носи платнена торба (tas belanja)!
+shop-open-closed	shopping-market	universal	false	false	отворено / затворено	buka / tutup	buka / tutup			Многу често „tutup“ ќе видиш на натписите кога има балиска церемонија (Piodalan) или Nyepi.
+shop-kilo	shopping-market	universal	false	false	килограм (кило)	kilo (kilogram)	kilo			Во балиски често „едно кило“ се скратува со префиксот „a-“: akilo!
+shop-half-kilo	shopping-market	kepara	false	true	пола кило	setengah kilo	atenga kilo	atenga kilo		Многу практично кога купуваш за двајца на пазар.
+shop-gram-ons	shopping-market	universal	false	false	грам / 100 грама (ons)	gram / ons	gram / ons			ВНИМАВАЈ! Во Индонезија „1 ons“ НЕ е американска унца (28g), туку точно 100 грама!
+shop-pack	shopping-market	universal	false	false	пакет / завиткана порција	bungkus	bungkus			Златен збор! „Bungkus“ значи и „пакетче“ и „за носење (takeaway)“.
+shop-bottle	shopping-market	universal	false	false	шише	botol	botol			Запомни: „abotol“ (а-БО-тол) = едно шише на балиски!
+shop-piece	shopping-market	kepara	false	false	парче / комад	buah / biji	besik / ukud			Индонезиски користи класификатори: „biji“ за мали тркалезни работи, „buah“ за општи предмети.
+shop-pair	shopping-market	universal	false	false	пар (обувки, чорапи)	pasang	pasang			Во романтичен контекст „pasangan“ значи „партнер/дечко/девојка“!
+shop-box	shopping-market	universal	false	false	кутија / картон	kotak / dus	kotak / dus			„Dus“ се користи за поголеми картони (на пр. цела кутија вода или инстант нудли).
+shop-liter	shopping-market	universal	false	false	литар	liter	liter			Најчесто се слуша покрај пат кај малите тезги за бензин во шишиња (bensin eceran).
+shop-buy	shopping-market	kepara	false	false	купува	beli	meli		numbas / tumbas	КЛАСИЧЕН ALUS: со постари луѓе и родителите на девојката кажи „numbas / tumbas“ (ТУМ-бас), не „meli“!
+shop-sell	shopping-market	kepara	false	false	продава	jual	ngadep		ngadol	Во Indomaret нема да ти треба, но на селски пазар во Булеленг „ngadep“ прави чудо.
+shop-can-less	shopping-market	alus	false	false	Може ли поевтино? (пазарење)	Boleh kurang?	Dados kirangin?		Dados kirangin, Bu?	Учтивиот збор „dados kirangin“ со насмевка скоро секогаш носи локална цена! На Бали НИКОГАШ не се кавгај при пазарење.
+shop-fixed-price	shopping-market	universal	false	false	фиксна цена	harga pas	aji pas			Кога продавачот ќе рече „harga pas“ — почит и без напнување, тоа е крајната цена.
+shop-too-expensive	shopping-market	kepara	false	true	премногу е скапо!	terlalu mahal	mael pesan	mael sajan		ЗЛАТНА ДИЈАЛЕКТНА РАЗЛИКА: „многу“ во Денпасар е „pesan“ (пе-САН), а во Булеленг е „sajan“ (СА-џан)! Кога ќе кажеш „mael sajan!“ на север, сите ќе се изнасмеат и ќе ја спуштат цената.
+shop-just-looking	shopping-market	kepara	false	false	само разгледувам	lihat-lihat saja	ningalin dogen		ningalin kemanten	Најљубезниот начин да одбиеш наметливи продавачи на пазар или плажа.
+shop-takeaway	shopping-market	kepara	false	false	завиткај за носење (takeaway)	bungkus bawa pulang	bungkus aba mulih			Спротивното (за јадење тука) е „makan di sini“ (ID) / „madaar dini“ (Bali).
+shop-other-size	shopping-market	kepara	false	false	Има ли друга големина?	Ada ukuran lain?	Ada ukuran len?		Wenten ukuran tiosan?	Кога си со постар продавач, Alus „wenten“ наместо „ada“ звучи многу културно.
+shop-other-color	shopping-market	kepara	false	true	Има ли друга боја?	Ada warna lain?	Ada warna len?	Ada warna len?	Wenten warna tiosan?	Основни бои на Бали: бела = putih, црна = selem, црвена = barak, зелена = gadang.
+shop-can-try	shopping-market	kepara	false	false	Може ли да пробам?	Boleh coba?	Dadi coba?		Dados nyobak?	Функционира и за облека и за храна на пазар (да пробаш овошје)!
+shop-take-this	shopping-market	kepara	false	false	Ќе го земам ова	Saya mau beli ini	Tiang meli ene		Tiang numbas niki	Скратена Alus форма за возрасни: „Tiang numbas niki, Bu“ (Ова ќе го купам, тетка).
+shop-how-many	shopping-market	kepara	false	false	Колку многу / колку парчиња?	Berapa banyak?	Kuda liune?			„Liu“ на балиски значи „многу“ (индонезиски „banyak“).
+shop-need-bag	shopping-market	kepara	false	false	Не ми треба кеса	Tidak perlu kantong	Sing perlu kresek			Во Индомарет редовно прашуваат „Pakai kantong?“ — одговори само „Nggak usah“ или „Sing perlu“.
+shop-have-item	shopping-market	kepara	false	false	Дали имате...?	Apakah ada...?	Ada...?		Wenten...?	Запомни: „Wenten?“ (ВЕН-тен) е еден од најучтивите Alus зборови — задолжително со родителите!
+shop-out-of-stock	shopping-market	kepara	false	false	потрошено е / нема веќе	habis / kosong	telah / kosong		telas	Познатите warung-и за Babi Guling често го слушаш „habis!“ уште во 13:00 часот — оди порано!
+shop-thanks-lot	shopping-market	kepara	false	true	Благодарам многу!	Terima kasih banyak!	Suksma banget!	Suksma sajan!	Suksma pisan	Најформално и најучтиво за почит: „Suksma pisan“ или „Matur suksma“!
+shop-receipt	shopping-market	universal	false	false	сметкопотврда / фискална	struk / nota	nota / struk			„Struk“ е печатената сметка од Indomaret/супермаркет, а „nota“ е рачно пишаната на пазар.
+shop-shirt	shopping-market	kepara	false	false	маица / кошула	baju / kaos	baju / klambi			„Kaos“ е памучна маица, а „baju“ е општо за горен дел облека (кошула, маица, блуза).
+shop-pants	shopping-market	kepara	false	true	панталони	celana	celana / jaler	celana		„Celana dalam“ е долна облека — пази да не нарачаш погрешно на пазар хаха!
+shop-shorts	shopping-market	kepara	false	false	шорцеви (кратки панталони)	celana pendek	celana bawak			На Бали за влез во храм НЕ можеш со шорцеви — ќе ти треба kamen (сарон).
+shop-dress	shopping-market	universal	false	false	фустан	gaun / dress	gaun / baju			Комплимент за девојката: „Jegeg pesan/sajan!“ = преубава си!
+shop-sarong	shopping-market	kepara	false	false	сарон (традиционална балиска сукња)	kain / sarung	kamen			ЗАДОЛЖИТЕЛНО НА БАЛИ: За семеен храм (merajan) и церемонии секогаш ти треба „kamen“ + појас („senteng“). Ќе ги одушевиш нејзините!
+shop-sandals	shopping-market	universal	false	false	сандали / апостолки	sandal / sendal	sandal			Пред секоја балиска куќа се соблекуваат обувките — златно правило за почит!
+shop-shoes	shopping-market	universal	false	false	патики / чевли	sepatu	sepatu			Се сеќаваш на бројот 1 („satu“)? Не го мешај со „sepatu“ (чевли)!
+shop-hat	shopping-market	universal	false	false	шапка / капа	topi	topi			Традиционалната плетена балиска капа за сонце се вика „capil“.
+shop-bag-item	shopping-market	universal	false	false	торба / ранец	tas	tas			Балиските рачно плетени чанти (tas rotan) се супер подарок за дома.
+shop-sunglasses	shopping-market	kepara	false	false	очила за сонце	kacamata hitam	kacamata selem			Буквално „црни очила“. „Kaca“ = стакло, „mata“ = око.
+shop-size	shopping-market	universal	false	false	големина (S / M / L / XL)	ukuran	ukuran			Азиските големини се често 1 број помали од европските — секогаш пробај пред купување!
+shop-fit-good	shopping-market	universal	false	false	точно ми е (таман!)	pas!	pas / cocok			„Cocok“ значи и „одговара / си одговараме“ (на пр. за пар!).
+shop-too-big	shopping-market	kepara	false	false	преголемо ми е	kebesaran	kegedenan			Шаблон: besar/gede (големо) -> ke-besar-an / ke-gede-nan (ПРЕголемо)!
+shop-too-small	shopping-market	kepara	false	false	премало ми е	kekecilan	kecerikan			Шаблон: kecil/cerik (мало) -> ke-kecil-an / ke-cerik-an (ПРЕмало)!
+shop-quality	shopping-market	kepara	false	false	добар квалитет	kualitas bagus	kualitas luung			На Бали „luung“ е главниот секојдневен збор за „добро/убаво“ (Alus: „becik“).
+food-rice	food-drinks	universal	false	false	варен ориз	nasi	nasi		ajengan	Сув (неварен) ориз е „beras“, а сварен на маса е „nasi“. Во Alus пред родители: „ajengan“.
+food-nasi-goreng	food-drinks	universal	false	false	Nasi Goreng (пржен ориз)	Nasi Goreng	Nasi Goreng			Националното јадење! Секогаш додај „pakai telur ceplok“ за пржено јајце одозгора.
+food-nasi-campur	food-drinks	universal	false	false	Nasi Campur (ориз со мешани прилози)	Nasi Campur	Nasi Campur Bali			„Campur“ значи „мешано“ — најдобриот и најевтин балиски ручек! Обично 15k–30k рупии во warung.
+food-babi-guling	food-drinks	universal	false	false	Babi Guling (печено прасе на ражен)	Babi Guling	Be Guling			КУЛТНО БАЛИСКО ЈАДЕЊЕ! Бидејќи Бали е хинду-мнозинство, свинското е крал на празничната трпеза. Крцкавата кожа е „kulit“!
+food-lawar	food-drinks	universal	false	false	Lawar (балиска салата со месо/кокос и зачини)	Lawar	Lawar			Постои „lawar putih“ (бел, без крв) и традиционален „lawar barak“ (црвен, со свежа зачинета крв). Прашај пред да пробаш ако не сакаш изненадување!
+food-sate-lilit	food-drinks	universal	false	false	Sate Lilit (балиски ражничи од мелено месо)	Sate Lilit	Sate Lilit			Завиткано околу стапче од лимонска трева — ароматично, не е премногу луто и супер за почеток.
+food-ayam-betutu	food-drinks	universal	false	false	Ayam Betutu (пилешко во балиски зачини)	Ayam Betutu	Siap Betutu			Готвено со часови во „base genep“ (балиска мешавина од 15+ зачини). Специјалитет од Гиљманук и Џианјар.
+food-bebek	food-drinks	universal	false	false	патка (крцкава / Betutu)	Bebek	Bebek			Два главни стила: „Bebek Goreng“ (крцкаво пржена) и „Bebek Betutu“ (споро печена во лист од банана).
+food-bakso	food-drinks	universal	false	false	Bakso (супа со ќофтиња и нудли)	Bakso	Bakso			Ќе ја слушнеш типичната мелодија „тинг-тинг-тинг“ од количките низ улица — тоа е мајсторот за Bakso!
+food-mie-goreng	food-drinks	universal	false	false	Mie Goreng (пржени нудли)	Mie Goreng	Mie Goreng			И инстант верзијата Indomie Goreng е легенда во цела Индонезија.
+food-tempeh	food-drinks	universal	false	false	темпе (ферментирана соја)	tempe	tempe			Огромна предност за вегетаријанци — го има насекаде, евтин е и полн со протеини!
+food-tahu	food-drinks	universal	false	false	тофу	tahu	tahu			ВНИМАВАЈ НА ИЗГОВОРОТ: „tahu“ = тофу (и „знае“ на индонезиски), а „tau“ во брз говор е исто.
+food-sambal	food-drinks	universal	false	false	самбал (лут сос од чили)	sambal	sambal			Клучна фраза за преживување: „dipisah“ (одвоено), за да си дозираш сам колку ти е луто!
+food-sambal-matah	food-drinks	universal	false	false	Sambal Matah (сиров балиски чили сос)	Sambal Matah	Sambal Matah			„Matah“ значи „сиров“ — ситно сечкан црвен кромид, чили, лимонска трева, лист од лимета и топло кокосово масло. Светост на Бали!
+food-kerupuk	food-drinks	universal	false	false	крцкав чипс (kerupuk)	kerupuk	krupuk			Индонезијците не јадат Nasi Goreng без крцкав kerupuk (од ракчиња или касава).
+food-chicken	food-drinks	kepara	false	false	пилешко / кокошка	ayam	siap			СМЕШНА ЗАМКА: на индонезиски „siap“ значи „Спремен! / Разбрано!“, а на балиски „siap“ значи „КОКОШКА“!
+food-pork	food-drinks	kepara	false	false	свинско / свиња	babi	celeng / be celeng			На Бали „celeng“ е свинско. ВНИМАВАЈ: и „babi“ и „celeng“ може да бидат пцовки ако се упатат кон човек!
+food-beef	food-drinks	kepara	false	false	говедско / крава	sapi / daging sapi	sampi / be sampi			МНОГУ ВАЖНО КАЈ НЕЈЗИНИТЕ: многу хинду-Балијци не јадат говедско од почит. Провери пред да нарачаш за семејството!
+food-fish	food-drinks	kepara	false	false	риба	ikan	be pasih			Буквално „be pasih“ = „месо од море“! На Бали „be“ значи и месо и риба/прилог.
+food-shrimp	food-drinks	universal	false	false	ракчиња (шкампи)	udang	udang			Ако имаш алергија: „Saya alergi udang“ — кажи го веднаш на келнерот!
+food-egg	food-drinks	kepara	false	false	јајце	telur	taluh			Во сленг на пазар често ќе чуеш „telor“ (те-ЛОР) наместо „telur“.
+food-veggies	food-drinks	kepara	false	false	зеленчук / супа од зеленчук	sayur	jukut			ОГРОМЕН балиски збор: „jukut“! (на пр. „jukut urab“ = зеленчук со зачинет кокос, „jukut ares“ = супа од стебло од банана!).
+food-fruit	food-drinks	kepara	false	false	овошје	buah	buah / woh-wohan			Пробај ги локалните ѕвезди: salak (змиско овошје), rambutan, manggis (мангостен) и durian!
+food-mango	food-drinks	kepara	false	false	манго	mangga	poh			Северот (Булеленг/Амед) има најслатко манго! Краток балиски збор: „poh“.
+food-banana	food-drinks	kepara	false	false	банана	pisang	biu			Балиското „biu“ е кратко и супер слатко за изговор. „Pisang goreng“ е омилен уличен десерт.
+food-coconut-young	food-drinks	kepara	false	false	млад кокос (за пиење)	kelapa muda	kuud			Златен збор на Бали: „kuud“ (млад кокос за пиење). Зрел кокос за готвење е „nyuh“!
+food-chili	food-drinks	kepara	false	true	чили (лута пиперка)	cabe / cabai	tabia	tabia		„Cabe rawit“ (малото) е вистинска бомба! Во Булеленг крајот е чисто „ТА-би-а“.
+food-garlic	food-drinks	kepara	false	true	лук	bawang putih	kesuna	kesuna		Во балиски има дури и позната изрека „bawang kesuna“ за кромид и лук (често за озборување и интриги!).
+food-spicy	food-drinks	kepara	false	false	луто	pedas	lalah			„Lalah“ е меѓу првите 10 зборови што секој странец на Бали ги учи од прва рака!
+food-mild-spicy	food-drinks	kepara	false	false	малку луто (благо луто)	sedikit pedas / sedang	bedik lalah / sedang			Запамти: „малку луто“ за Балиец може сепак да биде сериозно луто за Македонец!
+food-not-spicy	food-drinks	kepara	false	false	не е луто (без луто)	tidak pedas	sing lalah		tan lalah	Фраза за спасување стомак: „Tidak pedas“ / „Jangan pedas“ / „Sing lalah“ (или Alus „Tan lalah“).
+food-sweet	food-drinks	universal	false	false	слатко	manis	manis			Исто значи и „мила / симпатична“ (kamu manis banget)!
+food-salty	food-drinks	kepara	false	false	солено	asin	pakeh			„Многу солено“ во Булеленг: „pakeh sajan!“.
+food-sour	food-drinks	kepara	false	false	кисело	asam	masem			На Бали зелената лимета се вика „jeruk nipis“ или „juuk peres“.
+food-bitter	food-drinks	kepara	false	false	горчливо	pahit	pait			Во Булеленг и југ често се слуша „pait“ — многу слично на индонезиски.
+food-delicious	food-drinks	kepara	false	true	вкусно! / превкусно!	enak!	jaen! / nyamleng!	jaen sajan! / nyamleng!		УЛТИМАТИВЕН ПОЕН КАЈ НЕЈЗИНИТЕ! Наместо обично „enak“, речи ѝ на мајка ѝ „Jaen sajan!“ (Булеленг) или „Nyamleng pesan!“ (Денпасар) — ќе те обожава!
+food-hungry	food-drinks	kepara	false	false	гладен сум	lapar	seduk			Во сленг кога си прегладнет и нервозен (hangry) = „laper banget!“.
+food-full	food-drinks	kepara	false	false	сит сум / најаден	kenyang	wareg		wareg / besug	Кога нејзините ти ставаат трета чинија ориз, насмевни се и кажи: „Ampura, sampun wareg, suksma pisan!“.
+food-thirsty	food-drinks	kepara	false	false	жеден сум	haus	bedak			ВНИМАВАЈ НА ЗАМКАТА: на индонезиски „bedak“ значи ПУДРА ЗА ЛИЦЕ, а на балиски значи ЖЕДЕН! Ќе има смеење ако ги помешаш!
+food-no-ice	food-drinks	kepara	false	false	без мраз	tanpa es / tidak pakai es	sing misi es			Може и кратко „no es ya“ или „esnya dikit“ (малку мраз). Во добри ресторани мразот е од филтрирана вода (коцки со дупка во средина).
+food-no-sugar	food-drinks	kepara	false	false	без шеќер	tanpa gula / tawar	sing misi gula			ОГРОМЕН ТРИК: ако кажеш само „es teh“, на Бали 90% ќе ти донесат сируп-сладок чај! Секогаш кажи „es teh TAWAR“!
+food-allergy	food-drinks	universal	false	false	алергија / алергичен сум на...	alergi	alergi			На Бали има многу кикирики (sambal kacang) и паста од ракчиња (terasi) — секогаш напомени!
+food-halal	food-drinks	universal	false	false	халал / не-халал	halal / non-halal	halal / non-halal			Балиските Warung Babi Guling се „non-halal“ (има свинско), додека Warung Java/Padang се речиси секогаш „halal“.
+food-water	food-drinks	kepara	false	false	вода за пиење	air putih	yeh putih		toya putih	Никогаш не пиј вода од чешма на Бали! Пиј само флаширана или од галон (air galon / Aqua).
+food-coffee-bali	food-drinks	universal	false	false	балиско кафе	kopi Bali	kopi Bali			Многу слично на македонското турско кафе! Прашај „pakai gula?“ и не ја пиј последната голтка (талогот).
+food-tea	food-drinks	universal	false	false	чај	teh	teh			„Teh hangat“ = топол чај, „teh panas“ = врел чај, „teh tarik“ = сладок чај со млеко.
+food-iced-tea	food-drinks	universal	false	false	леден чај	es teh	es teh			Во warung чини околу 5.000 Rp (0,30 €). Најпопуларниот пијалак во цела Индонезија.
+food-juice	food-drinks	universal	false	false	овошен сок (џус)	jus	jus			Сокот од авокадо („jus alpukat“) често го служат со чоколаден сируп — пробај го барем еднаш!
+food-bintang	food-drinks	universal	false	false	пиво Бинтанг	bir Bintang	bir Bintang			„Bintang“ значи „ѕвезда“. На плажа пијат ладно Bintang Radler или класично големо Bintang.
+food-arak	food-drinks	universal	false	false	Arak Bali (локална балиска ракија од кокос/палма)	Arak Bali	Arak Bali			Купувај САМО фабрички/проверен Arak Bali (лиценциран, од доверлив извор) — домашен нерегулиран може да биде опасен! Како Македонец, со сигурен Arak веднаш ќе стекнеш другари кај нејзиниот татко!
+food-tuak	food-drinks	universal	false	false	Tuak (слатко-кисело вино од палма)	Tuak	Tuak			Традиционален пијалак со мал процент алкохол — особено популарен во северен Бали (Булеленг и Карангасем).
+food-cheers	food-drinks	kepara	false	false	На здравје! (cheers)	Bersulang! / Cheers!	Rahayu! / Cheers!			Во друштво со Arak/пиво најчесто се вика „Cheers!“ или „Mantap!“ — „Rahayu“ е потрадиционален благослов за мир и здравје.
+food-eat	food-drinks	kepara	false	false	јаде	makan	madaar		ngajeng	НИВОА НА ПОЧИТ (ЗЛАТНО!): со родители кажи „ngajeng“ (НГА-џенг, Alus). Со другари/девојка „madaar“ (Kepara). „Ngamah“ е грубо (за животни или шала меѓу другари — НЕ пред родители!).
+food-drink	food-drinks	kepara	false	false	пие	minum	nginem		nginum	Запомни го Alus „nginum“ (многу лесно зашто е речиси исто со индонезиското „minum“!).
+food-menu-order	food-drinks	alus	false	false	Може ли мени / да порачам?	Boleh pesan? / Minta menu	Ngidih menu		Nunas menu	Разлика за 10/10 почит: „ngidih“ = барам (секојдневно), „nunas“ (НУ-нас) = учтиво молам (Alus — секогаш со постари и персонал)!
+verb-go	verbs-core	kepara	false	false	оди / заминува	pergi	luas	luas	lunga / mamargi	Пред родителите користи „lunga“ (оди — за нив, учтиво) или „mamargi“ (заминува/оди на пат). Во индонезиски неформално се вели и „jalan“.
+verb-come	verbs-core	kepara	false	true	доаѓа / пристигнува	datang	teka	teka	rawuh	Класична разлика во изговорот: Денпасар го изговара крајното -a како „ə“ (ТЕ-кə), а Булеленг чисто „а“ (ТЕ-ка). За постари секогаш „rawuh“.
+verb-eat	verbs-core	kepara	false	false	јаде	makan	makan / ngajeng	makan / ngajeng	ngajeng / nunas	Сосема секојдневно со другари се користи „makan“ или „medaar“, а со родители „ngajeng“ (учтиво за нив) или „nunas“ (скромно за себе: „тианг нунас“).
+verb-drink	verbs-core	kepara	false	false	пие	minum	nginem	nginem	nginum / ngunjuk	Во Булеленг и Денпасар за обичен разговор се слуша „nginem“, додека „nginum“ е поучтиво, а „ngunjuk“ е високо Alus (за родители/постари).
+verb-sleep	verbs-core	kepara	false	false	спие	tidur	pules	pules	sirep / merem	„Pules“ е нормален секојдневен збор. За родителите употреби „sirep“ (Alus). „Merem“ се слуша и во Булеленг и кај постари.
+verb-wake-up	verbs-core	kepara	false	false	се буди / станува	bangun	bangun	bangun	matangi	Во индонезиски „bangun“ значи и „се буди“ и „гради куќа“. Пред постари може да се каже „matangi“ (Alus).
+verb-sit	verbs-core	kepara	false	false	седи	duduk	negak	negak	melinggih	Многу важен Alus збор: „Rarisang melinggih!“ (Повелете седнете!) ќе ги воодушеви родителите на девојката. Со врсници е само „negak“.
+verb-stand	verbs-core	kepara	false	false	стои / станува на нозе	berdiri	ngadeg / majujuk	ngadeg	ngadeg	„Ngadeg“ е универзално и учтиво, а „majujuk“ е чест секојдневен збор во Јужно Бали.
+verb-walk	verbs-core	kepara	false	false	оди пеш / шета	jalan kaki / berjalan	majalan	majalan	mamargi	„Jalan-jalan“ (повторување) значи „шета / излегува на прошетка“, многу омилена активност во Бали.
+verb-run	verbs-core	kepara	false	false	трча	lari	malaib	malaib		„Malaib“ се користи и за „бега“ (на пр. кучето избега).
+verb-buy	verbs-core	kepara	false	false	купува	beli	meli	meli	numbas	На пазар „meli“ е нормално и пријателски, а во учтив разговор со постари употреби „numbas“ (или „tumbas“).
+verb-sell	verbs-core	kepara	false	false	продава	jual	ngadep	ngadep	ngadol	Често се гледа и натпис „Dijual“ (Се продава) покрај патот за земјиште или скутери.
+verb-give	verbs-core	kepara	false	false	дава	kasih / memberi	baang	baang	icén / ngaturang	Важна Alus разлика: кога некој постар ти дава тебе, тоа е „icén“. Кога ти му даваш подарок на постар (на пр. на родителите), кажи „ngaturang“!
+verb-request	verbs-core	kepara	false	false	моли / бара (услуги, нешта)	minta	ngidih	ngidih	nunas	„Nunas“ е златен збор во Бали — се користи за барање сметка, храна, благослов и за учтиво „извинете, ми треба...“.
+verb-ask-question	verbs-core	kepara	false	true	прашува	tanya / bertanya	metakon	matakon	mataken	„Mataken“ е учтива Alus форма; „metakon“/„matakon“ е секојдневно.
+verb-answer	verbs-core	kepara	false	false	одговара	jawab	nyautin	nyautin	nyaurin	Во индонезиски за WhatsApp порака често се вели и „balas“ (враќа порака).
+verb-take	verbs-core	kepara	false	false	зема	ambil	nyemak	nyemak	ngambil	Основниот корен е „jemak“ (земи!), активната форма е „nyemak“, а Alus е „ngambil“.
+verb-bring	verbs-core	kepara	false	true	носи / донесува	bawa	ngaba	ngaba	makta	Повторно јасно се слуша разликата во -a: Денпасар „НГА-бə“, Булеленг „НГА-ба“.
+verb-help	verbs-core	kepara	false	false	помага	bantu / tolong	nulungin / tulung	nulungin / tulung	ngwantu	„Tolong“ (ID) / „tulung“ (Бали) се користи и како „ве молам помогнете“ и како итен повик за помош!
+verb-wait	verbs-core	kepara	false	true	чека	tunggu	antos / ngantos	antios / antos	nyantos	На Бали „tunggu sebentar“ (чекај малку) поради jam karet може да трае и 20 минути — биди трпелив!
+verb-speak	verbs-core	kepara	false	false	зборува / разговара	bicara / ngomong	ngomong	ngomong	ngraos / mabaos	„Ngomong“ е секојдневен жаргон и во ID и во Бали. За родители и постари секогаш „ngraos“ или „mabaos“.
+verb-tell	verbs-core	kepara	false	false	кажува / соопштува	bilang / kasih tahu	ngorahang	ngorahang	matur / ngandika	Во Alus: „matur“ значи „јас му кажувам на постар“, а „ngandika“ значи „постариот/свештеникот кажува“.
+verb-hear	verbs-core	kepara	false	false	слуша / чув	dengar	dingeh	dingeh	mireng	Коренот е „dingeh“ (чув). Активно „слушам“ е „ningehang“. Пред постари кажи „mireng“.
+verb-see	verbs-core	kepara	false	false	гледа / види	lihat	ningalin	ningalin	ngaksi / cingak	„Ningalin“ е секојдневно „види/гледа“. Кога ја гледаш природата или сакаш да покажеш нешто на родители: „cingak“.
+verb-read	verbs-core	kepara	false	true	чита	baca	maca	maca	ngwacen	Во Булеленг „maca“ завршува на јасно „а“, во Денпасар на благо „ə“.
+verb-write	verbs-core	kepara	false	false	пишува	tulis	nulis	nulis	nyurat	„Nyurat“ доаѓа од „surat“ (писмо) и е поформално во балиски.
+verb-know	verbs-core	kepara	false	false	знае	tahu	tawang	tawang	uning	Внимание! Во индонезиски „tahu“ значи и „знае“ и „тофу“ (храна) — контекстот секогаш ги дели! За родители кажи „uning“ (на пр. „sing uning“ = не знам).
+verb-understand	verbs-core	kepara	false	false	разбира	mengerti / paham	ngerti / resep	ngerti	resep / wikan	„Resep“ во балиски значи „јасно сфаќа / разбира“. Во ID често ќе слушнеш скратено „ngerti“.
+verb-think	verbs-core	kepara	false	false	мисли / размислува	pikir	minehin	minehin	mapikayun	„Menurut saya“ (според мене) е многу природна индонезиска фраза за мислење.
+verb-want-desire	verbs-core	kepara	false	false	сака / посакува (желба)	mau / ingin	dot	dot	kayun / meled	„Dot“ се користи за лична желба („тианг дот нгинем копи“). Поучтива форма за да прашаш постар што сака е „kayun“.
+verb-want-willing	verbs-core	kepara	false	false	сака / се согласува (да направи нешто)	mau	nyak	nyak	kayun	Разлика од „dot“: „nyak“ значи „се согласува/сака да учествува“, а „dot“ значи „има желба за нешто“.
+verb-like	verbs-core	kepara	false	false	му се допаѓа / сака	suka	demen	demen	seneng / ledang	Клучна регионална разлика: Денпасар вели „demen pesan“, а Булеленг „demen sajan“!
+verb-love	verbs-core	kepara	false	true	љуби / сака (романтично или семејство)	cinta / sayang	tresna / sayang	tresna / sayang	tresna / asih	„Sayang“ е топло и секојдневно (и за партнер и за семејство). „Tresna“ е подлабока балиска љубов.
+verb-work	verbs-core	kepara	false	true	работи	kerja / bekerja	megaé	magaé	mekarya	„Mekarya“ е учтива Alus форма и за работа и за создавање/уметност.
+verb-study	verbs-core	kepara	false	true	учи	belajar	melajah	malajah	malajah	Локалците обожаваат кога странец ќе каже „Tiang malajah basa Bali“ — веднаш ти се насмевнуваат!
+verb-rest	verbs-core	kepara	false	false	се одмора	istirahat	ngaso	ngaso	mararyan	„Ngaso“ е супер природен збор кога се одморате од возење скутер.
+verb-shower	verbs-core	kepara	false	false	се тушира / се бања	mandi	manjus	manjus	masiram	Во Бали луѓето се тушираат најчесто двапати дневно поради топлината. За постари употреби „masiram“.
+verb-cook	verbs-core	kepara	false	false	готви	masak	masak / nyakan	masak / nyakan	ngolah / ngrarapin	„Nyakan“ посебно значи готвење ориз или секојдневно подготвување оброк дома.
+verb-open	verbs-core	kepara	false	false	отвора	buka	mukak	mukak	ngungkab	Во ID „buka“ значи и „отворен“ и „отвори“ (на пр. „Buka pintu“ = отвори врата).
+verb-close	verbs-core	kepara	false	false	затвора	tutup	ngubet / nutup	nutup / ngubet		„Ubet“ (корен) значи „затвори врата/прозорец“, а за продавница „tutup“ се користи секаде.
+verb-try	verbs-core	kepara	false	true	пробува / се обидува	coba	nyobain / nyoba	nyoba	ngindayang	Кај тезга или во warung „Boleh coba?“ (Може да пробам?) секогаш е корисна фраза.
+verb-pay	verbs-core	kepara	false	false	плаќа	bayar	mayah	mayah	naur	QRIS е QR систем за плаќање што се прифаќа речиси секаде во Бали (дури и во мали warung).
+verb-borrow	verbs-core	kepara	false	false	позајмува	pinjam	nyilih	nyilih	ngampil	„Nyilih“ е секојдневно, „ngampil“ е учтиво Alus.
+verb-return-item	verbs-core	kepara	false	false	враќа (предмет)	mengembalikan / balikin	nguliang	nguliang	ngwaliang	За изнајмен скутер ова е многу корисен збор: „balikin motor“.
+verb-return-home	verbs-core	kepara	false	false	се враќа дома	pulang	mulih	mulih	budal / mantuk	Кога си одиш од кај родителите на девојката кажи учтиво: „Tiang pamit budal dumun“ (Си одам дома, дозволете ми).
+verb-forget	verbs-core	kepara	false	false	заборава	lupa	engsap	engsap	lali	„Engsap“ е супер често во Бали; „ampura tiang lali“ е поучтиво.
+verb-remember	verbs-core	kepara	false	false	се сеќава / помни	ingat	inget	inget	éling	„Éling“ (се сеќава/свесен е) се користи и во балиската музика и молитви.
+verb-laugh	verbs-core	kepara	false	false	се смее	ketawa / tertawa	kedék	kedék	ica	Ако ти излета „ketawa banget“ во друштво, сè е супер — ама „kedék“ е чист балиски!
+verb-smile	verbs-core	kepara	false	false	се насмевнува	senyum	kenyem	kenyem	makenyem	
+verb-cry	verbs-core	kepara	false	false	плаче	menangis	ngeling	ngeling	nangis	Неформално во ID се вели „nangis“ (без „me-“).
+verb-drink-alcohol	verbs-core	kepara	false	false	пие алкохол (arak / tuak)	minum alkohol / minum arak	nginem arak / tuak	nginem arak / tuak		Неутрална културна фраза: „arak“ е традиционална балиска ракија од кокос/палма, а „tuak“ е ферментирано палмино вино. Во селата (особено Булеленг/Карангасем) е дел од дружењето, но пред родители прашај ја девојката прво.
+verb-ride-scooter	verbs-core	kepara	false	true	вози скутер / мотор	naik motor	nyetir motor / negakin motor	nyetir motor / mebalapan		„Nyetir motor“ и „naik motor“ се секаде разбирливи. „Mebalapan“ буквално значи „брзо возење/тркање“ и често се користи на шега со другари во Булеленг.
+verb-stop	verbs-core	kepara	false	false	запира / застанува	berhenti	marérén	marérén	mararyan	Супер корисно за во Grab/Gojek или такси: „Berhenti di sini, Pak/Bli“ (Застанете овде!).
+verb-turn	verbs-core	kepara	false	false	врти / свртува	belok	melok / nikung	melok		
+verb-enter	verbs-core	kepara	false	false	влегува	masuk	macelep	macelep	manjing	„Rarisang manjing“ е класичен учтив пречек кај балиско семејство дома.
+verb-exit	verbs-core	kepara	false	false	излегува	keluar	pesu	pesu	medal	Често го гледаш и на знаци на аеродром или паркинг: „KELUAR“ (Излез).
+verb-search	verbs-core	kepara	false	false	бара / пребарува	cari	ngalih	ngalih	ngrereh	Многу фреквентен глагол во Бали: „ngalih makan“ (барам нешто за јадење), „ngalih pipis“ (барам/заработувам пари).
+verb-meet	verbs-core	kepara	false	false	се среќава / се гледа	ketemu / bertemu	matemu / tepuk	matemu	mapanggih	„Tepuk“ се користи за „најде / виде“ („sing tepuk“ = не го најдов).
+verb-use	verbs-core	kepara	false	false	користи / носи (облека)	pakai	nganggo	nganggo	nganggé	И во ID и во Бали „pakai“/„nganggo“ значи и „употребува“ и „облекува/носи“ (на пр. „pakai helm“ = носи кацига).
+verb-make	verbs-core	kepara	false	false	прави / создава	bikin / buat	ngae	ngae	ngarya	Во секојдневен индонезиски „bikin“ е многу почесто од формалното „membuat“.
+verb-stay-live	verbs-core	kepara	false	false	живее / престојува	tinggal	nongos / meneng	nongos	malinggih / meneng	За родители прашај учтиво: „Bapak/Ibu meneng dija?“ (Каде живеете?).
+verb-send	verbs-core	kepara	false	false	испраќа	kirim	ngirim	ngirim		„Shareloc“ (скратено од share location) е омилена индонезиска WhatsApp фраза!
+verb-call	verbs-core	universal	false	false	се јавува на телефон	telepon / nelpon	nelpon	nelpon		На Бали скоро сите повици одат преку WhatsApp (WA call), многу ретко преку обичен број.
+adj-good	adjectives-colors	kepara	false	false	добар / убав	bagus / baik	melah / bagus	melah / bagus	becik	„Baik“ е за добрина кај човек („dia orang baik“), а „bagus“ за предмети/места. Пред родителите: „becik“ (Alus).
+adj-bad	adjectives-colors	kepara	false	false	лош / грд	jelek / buruk	jelek	jelek	kaon	„Jelek“ се користи секојдневно и за лошо време, лош пат и нешто неубаво. „Kaon“ е учтивото Alus.
+adj-big	adjectives-colors	kepara	false	false	голем	besar	gedé	gedé	ageng	Интересно: „Gede“ во Бали е и име за првородено дете (на пр. Bli Gede)!
+adj-small	adjectives-colors	kepara	false	true	мал	kecil	cerik	cenik	alit	Златна Булеленг/Денпасар разлика: во Денпасар почесто е „cerik“, во Булеленг „cenik“ (пр. „nak cenik“ = мало дете)!
+adj-hot	adjectives-colors	kepara	false	false	жежок / топол	panas	kebus / panas	kebus / panas		„Kebus“ се користи за жешко време и температура/треска; за жешка храна/вода често се вели и „panas“.
+adj-cold	adjectives-colors	kepara	false	false	ладен / студено	dingin	dingin / enyem	dingin		Над планините (Bedugul / Kintamani) температурата навечер паѓа под 15°C — понеси дуксер!
+adj-fast	adjectives-colors	kepara	false	false	брз / брзо	cepat	enggal / gancang	enggal / gancang	gelis	„Enggal“ е секојдневно „брзо“, а „gelis“ е учтивата форма (Alus).
+adj-slow	adjectives-colors	kepara	false	true	бавен / полека	pelan / pelan-pelan	alon-alon / adeng-adeng	adeng-adeng / alon	alon	Повторувањето „pelan-pelan“ / „adeng-adeng“ го прави тонот понежен и природен.
+adj-new	adjectives-colors	kepara	false	false	нов	baru	baru	baru	anyar	„Baru“ значи и „штотуку“ во ID (на пр. „baru datang“ = штотуку дојдов). „Anyar“ често се слуша во имиња на села/улици.
+adj-old-time	adjectives-colors	kepara	false	true	стар / одамна (за предмети и време)	lama	lawas / sué	lawas / makelo	sué	Разлика: „lama“ е за предмети и траење на време, а „tua“ е за возраст на луѓе/животни.
+adj-old-age	adjectives-colors	kepara	false	true	стар (по возраст)	tua	tua / lingsir	tua	lingsir	За постари луѓе со почит користи „lingsir“ (Alus). Корисна напомена за пол во Бали: „luh“ значи женско, а „muani“ машко (се користи и за луѓе и за животни)!
+adj-young	adjectives-colors	kepara	false	true	млад	muda	muda / bajang / truna	bajang / truna		Во балиски се разликува пол: „truna“ е млад маж/момче, „bajang“ е млада девојка (од „luh“ = женско, „muani“ = машко).
+adj-clean	adjectives-colors	kepara	false	false	чист	bersih	kedas	kedas	resik / suci	„Suci“ се користи за духовна/ритуална чистота (храм, вода, облека за церемонија).
+adj-dirty	adjectives-colors	kepara	false	false	валкан / нечист	kotor	daki / leteh	daki / daki sajan		Важна културна разлика: „daki“ е физички валкано, додека „leteh“ е духовно/ритуално нечисто (на пр. не смееш во храм кога си „cuntaka/leteh“).
+adj-full	adjectives-colors	kepara	false	false	полн / преполн	penuh	bek	bek		За стомак (сит) НЕ вели „penuh“ туку „kenyang“ (ID) / „wareg“ (Бали)!
+adj-empty	adjectives-colors	kepara	false	false	празен	kosong	puyung	puyung		„Kantong kosong“ (ID) / „kantong puyung“ (Бали) на шега значи „шворц сум / празен џеб“.
+adj-heavy	adjectives-colors	kepara	false	false	тежок	berat	baat	baat		
+adj-light	adjectives-colors	kepara	false	false	лесен (по тежина)	ringan	ingan	ingan		
+adj-far	adjectives-colors	kepara	false	false	далеку	jauh	joh	joh	doh	Сингараџа/Булеленг е околу 2,5–3 часа возење скутер од Чангу/Денпасар преку планините Бедугул.
+adj-near	adjectives-colors	kepara	false	false	блиску	dekat	paek	paek	nampek	За прашање каде има банкомат/продавница: „Ada ATM dekat sini?“
+adj-easy	adjectives-colors	kepara	false	false	лесен (едноставен)	mudah / gampang	aluh / gampang	aluh / gampang		Во Бали „aluh“ често се користи и како „лесно/пријатно/нема проблем“.
+adj-hard	adjectives-colors	kepara	false	false	тежок / комплициран	susah / sulit	kéweh	kéweh	méweh	Кога нешто е тешко и емотивно или финансиски: „hidup lagi susah“ / „idup kéweh“.
+adj-smart	adjectives-colors	kepara	false	false	паметен / вешт	pintar / pinter	dueg	dueg	wikan	„Dueg“ е прекрасен комплимент за готвење, учење јазик или работа!
+adj-silly	adjectives-colors	kepara	false	false	наивен / смешен (неумесен)	polos / lucu	belog / polos	belog		„Belog“ во блага самокритика е смешно, но упатено сериозно кон друг е навреда (внимавај со тонот!). Понежно е „polos“ (наивен).
+adj-honest	adjectives-colors	kepara	false	false	искрен / чесен	jujur	jujur / satya	jujur		„Jujur aja“ (да ти кажам искрено) е ултра честа фраза во WhatsApp и разговори.
+adj-lazy	adjectives-colors	kepara	false	false	мрзлив	malas	mayus	mayus		Во индонезиски сленг „mager“ (malas gerak = ме мрзи да мрднам) е омилена кратенка!
+adj-tired	adjectives-colors	kepara	false	false	уморен	capek / lelah	kenyel	kenyel	lesu	
+adj-fresh	adjectives-colors	kepara	false	false	свеж / одморен / здрав	segar	seger	seger	kenak / seger	„Seger“ во балиски значи и „здрав / здравје“ („seger oger“ = да сте живи и здрави!).
+adj-quiet	adjectives-colors	kepara	false	true	тивок / мирен / празен	sepi / tenang	sepi / tenang	sepi / suung		Од истиот корен доаѓа и празникот Nyepi (Балиската Нова година на тишината!).
+adj-noisy	adjectives-colors	kepara	false	false	бучен / жив (со многу луѓе)	ramai / berisik	ramé / biut	ramé / brisik		„Ramai/ramé“ е позитивно (живо, полно со народ), додека „berisik/biut“ значи непријатна врева.
+adj-wet	adjectives-colors	kepara	false	false	мокар / влажен	basah	belus	belus		
+adj-dry	adjectives-colors	kepara	false	false	сув	kering	tuh	tuh		
+adj-dark	adjectives-colors	kepara	false	false	темен / мрачен	gelap	peteng	peteng		„Peteng“ во балиски значи и „темно“ и „ноќ“ (на пр. „peteng ne“ = вечерва).
+adj-bright	adjectives-colors	kepara	false	false	светол / јасен	terang	galang	galang		
+adj-busy	adjectives-colors	kepara	false	false	зафатен	sibuk	sibuk / répót	sibuk / répot		Во Бали „repot“ често значи зафатен со семејни церемонии (odalan/ngaben) — тогаш секогаш имај разбирање!
+adj-free	adjectives-colors	kepara	false	false	слободен (без обврски)	kosong / luang	selang / luang	selang		За „бесплатно“ НЕ се вели „luang“ туку „gratis“!
+adj-safe	adjectives-colors	universal	false	false	безбеден / сигурен	aman	aman / rahayu	aman	rahayu	„Rahayu“ е прекрасно балиско посакување за мир, среќа и безбедност.
+adj-dangerous	adjectives-colors	universal	false	false	опасен	bahaya / berbahaya	bahaya	bahaya		
+col-white	adjectives-colors	kepara	false	false	бела (боја)	putih	putih	putih	petak	За церемонии во балиски храмови белата боја (симбол на чистота) е класичен избор!
+col-black	adjectives-colors	kepara	false	false	црна (боја)	hitam	selem	selem	ireng	Кафето „Kopi Bali“ секогаш се служи црно со талог на дното.
+col-red	adjectives-colors	kepara	false	false	црвена (боја)	merah	barak	barak	bang	„Lampu merah“ (црвено светло) е секојдневниот збор за семафор.
+col-blue	adjectives-colors	kepara	false	false	сина (боја)	biru	pelung / biru	biru / pelung		„Pelung“ е традиционалниот балиски збор за темно сина/сина боја.
+col-green	adjectives-colors	kepara	false	false	зелена (боја)	hijau	gadang	gadang		Внимание: во некои контексти во Бали „gadang“ значи зелена боја, а во индонезиски „ijo“ е честа кратенка за „hijau“ (на пр. „es teh ijo“).
+col-yellow	adjectives-colors	universal	false	false	жолта (боја)	kuning	kuning	kuning		Ист збор и во ID и во Бали! Поврзано и со празникот Kuningan.
+col-brown	adjectives-colors	universal	false	false	кафеава (боја)	coklat / cokelat	coklat	coklat		Значи и „чоколадо“!
+col-gray	adjectives-colors	kepara	false	false	сива (боја)	abu-abu	klabu / abu-abu	abu-abu		
+col-orange	adjectives-colors	universal	false	false	портокалова (боја)	oranye / oren	orén	orén		Во секојдневен говор сите велат „oren“, а за овошјето портокал е „jeruk“.
+col-pink	adjectives-colors	universal	false	false	розова (боја)	merah muda / pink	pink / dadu	pink		
+dir-kaja	scooter-directions	kepara	false	true	кон планините (Kaja — ВО БУЛЕЛЕНГ = ЈУГ, ВО ДЕНПАСАР = СЕВЕР!)	arah gunung (kaja)	kaja (СЕВЕР во Денпасар)	kaja (ЈУГ во Булеленг!)		НАЈВАЖНИОТ ТРИК ВО БАЛИ! Балискиот компас не е север–југ туку ПЛАНИНА–МОРЕ. Во Денпасар (Јужно Бали) планините се на север па „kaja = СЕВЕР“. Но во Булеленг/Сингараџа/Ловина (Северно Бали) планините Бедугул се на југ, па **„kaja = ЈУГ“**! Кога нејзините ти велат „оди kaja“, мислат кон планините!
+dir-kelod	scooter-directions	kepara	false	true	кон морето (Kelod — ВО БУЛЕЛЕНГ = СЕВЕР, ВО ДЕНПАСАР = ЈУГ!)	arah laut (kelod)	kelod (ЈУГ во Денпасар)	kelod (СЕВЕР во Булеленг!)		Обратно од kaja! Во Денпасар/Кута морето е на југ (kelod = ЈУГ). Во Булеленг/Ловина морето е на север, па **„kelod = СЕВЕР“**! Секогаш проверувај каде е морето кога слушаш „kelod“!
+dir-kangin	scooter-directions	kepara	false	false	исток (кон изгрејсонце)	timur (kangin)	kangin	kangin		Добра вест: „kangin“ (исток) е СЕКОГАШ ИСТО и во Денпасар и во Булеленг — сонцето секогаш изгрева од иста страна!
+dir-kauh	scooter-directions	kepara	false	false	запад (кон зајдисонце)	barat (kauh)	kauh	kauh		„Kauh“ (запад) исто така НЕ се менува — исто е и во Северно и во Јужно Бали.
+dir-kaja-kangin	scooter-directions	kepara	false	true	североисток (Денпасар) / југоисток (Булеленг)	timur laut / arah kaja kangin	kaja kangin (СИ)	kaja kangin (ЈИ!)		Најсветиот правец во балиската архитектура! Поради обратниот компас, во Булеленг тоа е кон југоисток (кон планината и изгрејсонцето).
+dir-kelod-kauh	scooter-directions	kepara	false	true	југозапад (Денпасар) / северозапад (Булеленг)	barat daya / arah kelod kauh	kelod kauh (ЈЗ)	kelod kauh (СЗ!)		Во балиските домови „kelod kauh“ (кон морето и зајдисонцето) е традиционално место за кујна/отпад/бања.
+dir-left	scooter-directions	kepara	false	false	лево	kiri	kébot	kébot		Многу важно: во Индонезија/Бали се вози од ЛЕВАТА страна на патот! „Kiri!“ во автобус/ангот значи „застани“.
+dir-right	scooter-directions	kepara	false	false	десно	kanan	tengen	tengen		Во Бали десната рака („tangan kanan“) секогаш се користи за подавање храна, пари и подароци — никогаш левата!
+dir-straight	scooter-directions	kepara	false	false	право напред	lurus / lurus terus	beneng / lurus	lurus / beneng		
+dir-turn-left	scooter-directions	kepara	false	false	сврти лево	belok kiri	melok kébot	melok kébot		
+dir-turn-right	scooter-directions	kepara	false	false	сврти десно	belok kanan	melok tengen	melok tengen		
+dir-uturn	scooter-directions	kepara	false	false	заврти назад / полукружно (U-turn)	putar balik	mabalik / putar balik	mabalik		Забрането е на места со знак „Dilarang Putar Balik“ — полицијата често чека баш таму!
+dir-stop-here	scooter-directions	kepara	false	false	застани овде	berhenti di sini / stop di sini	marérén dini	marérén dini		
+dir-opposite	scooter-directions	kepara	false	false	од спротива / преку улица	di seberang	di sisi lén / di balin	di seberang		
+dir-front	scooter-directions	kepara	false	false	напред / пред	di depan	di arep / di malu	di malu / di arep	ring ajeng	
+dir-behind	scooter-directions	kepara	false	false	позади / зад	di belakang	di duri	di duri	ring pungkur	
+scoot-motor	scooter-directions	universal	false	false	скутер / мотор	motor / sepeda motor	motor	motor		На Бали сите скутери (Scoopy, Vario, NMAX, PCX) се нарекуваат „motor“.
+scoot-helmet	scooter-directions	universal	false	false	кацига	helm	hélém	hélém		Секогаш носи закопчана кацига — и за безбедност и за да избегнеш казна.
+scoot-key	scooter-directions	universal	false	false	клуч (од скутер)	kunci motor	kunci motor	kunci motor		
+scoot-stnk-sim	scooter-directions	universal	false	false	сообраќајна и возачка дозвола	STNK dan SIM	STNK ajak SIM	STNK ajak SIM		STNK е сообраќајната (секогаш провери да ти ја дадат при изнајмување!). SIM е возачка — за туристи е задолжителна меѓународна возачка (IDP) со категорија за мотор.
+scoot-fuel	scooter-directions	universal	false	false	бензин (Pertamax / Pertalite)	bensin (Pertamax / Pertalite)	bénsin	bénsin		Pertamax (син, 92 октани) е подобар за понови скутери од Pertalite (зелен, 90). „Pertamini“ е мала селска пумпа покрај пат.
+scoot-full-tank	scooter-directions	kepara	false	false	наполни до врв	isi penuh / full tank	isi bek	isi bek		Полн резервоар за просечен скутер во Бали чини само ~50.000–70.000 Rp!
+scoot-flat-tire	scooter-directions	universal	false	false	дупната гума / крпење гума	ban bocor / tambal ban	ban bocor / tambal ban	ban bocor		„Tambal ban“ има на речиси секој километар и чини околу Rp 15.000–35.000.
+scoot-workshop	scooter-directions	universal	false	false	сервис / работилница за мотори	bengkel	béngkél	béngkél		
+scoot-brake	scooter-directions	universal	false	false	кочница	rem	rém	rém		Секогаш провери ги кочниците пред да изнајмиш скутер, особено за спуштањето од Бедугул кон Сингараџа!
+scoot-light	scooter-directions	universal	false	false	светло / фар	lampu motor	lampu	lampu		Во Индонезија со закон предното светло на мотор треба да е вклучено и преку ден.
+scoot-parking	scooter-directions	universal	false	false	паркинг	parkir	parkir	parkir		
+scoot-parking-guy	scooter-directions	universal	false	false	паркинг-редар (обично Rp 2.000)	tukang parkir	tukang parkir	tukang parkir		Не е измама! Пред маркети, плажи и warung стандардно се дава Rp 2.000 за скутер (Rp 5.000 за кола) кога ти помага да излезеш.
+scoot-traffic	scooter-directions	universal	false	false	гужва / сообраќаен метеж	macet	macet	macet		Светла точка: Булеленг/Сингараџа е многу помирен за возење од Јужно Бали!
+scoot-police-ticket	scooter-directions	universal	false	false	полиција / казна	polisi / kena tilang	polisi / tilang	polisi / tilang		Секогаш остани мирен и учтив ако те застанат („selamat siang, Pak“). Имај ги кацигата, STNK и возачката подготвени.
+scoot-accident	scooter-directions	universal	false	false	сообраќајка / несреќа	kecelakaan / tabrakan	tabrakan / kecelakaan	tabrakan		
+scoot-drive-safe	scooter-directions	kepara	false	true	внимавај по патот!	hati-hati di jalan	yatna di jalan / alon-alon di jalan	adeng-adeng di jalan	yatna ring margi	Најтоплата фраза што можеш да ѝ ја напишеш на девојката или на нејзините родители кога тргнуваат на пат!
+scoot-ojol	scooter-directions	universal	false	false	Grab / Gojek (апликации за превоз)	ojek online (ojol) / Grab / Gojek	ojol	ojol / ojek		Најлесен начин за движење и нарачка на храна (GoFood / GrabFood). Во некои мали туристички села има локална „мафија“ на таксисти што не пуштаат ojol пред главниот влез.
+scoot-rain-poncho	scooter-directions	universal	false	false	кабаница за дожд	jas hujan	jas ujan	jas ujan		Во дождовната сезона (ноември–март) или кога ја преминуваш планината Бедугул, кабаницата е спас!
+place-beach	scooter-directions	kepara	false	false	плажа	pantai	pasih	pasih		
+place-mountain	scooter-directions	universal	false	false	планина	gunung	gunung	gunung		
+place-temple	scooter-directions	universal	false	true	балиски хинду храм	pura	pura	pura		НЕ мешај „pura“ (храм) со „puri“ (кралска палата/традиционална куќа)!
+place-airport	scooter-directions	universal	false	true	аеродром	bandara	bandara	bandara		
+place-harbor	scooter-directions	universal	false	false	пристаниште / ферибот	pelabuhan	pelabuhan	pelabuhan		
+place-hospital	scooter-directions	universal	false	false	болница	rumah sakit	rumah sakit	rumah sakit		
+place-bank	scooter-directions	universal	false	false	банка / банкомат	bank / ATM	bank / ATM	bank / ATM		Совет за безбедност: избегнувај улични незаштитени банкомати; користи BCA, Mandiri или BNI во самиот објект.
+place-hotel	scooter-directions	universal	false	false	хотел	hotel	hotél	hotél		
+place-villa	scooter-directions	universal	false	false	вила	vila / villa	villa	villa		
+place-road	scooter-directions	kepara	false	false	улица / пат	jalan	margi / jalan	jalan / margi	margi	Скратено на знаци и адреси: „Jl.“ (на пр. Jl. Ahmad Yani, Singaraja).
+place-alley	scooter-directions	universal	false	false	тесно сокаче / уличка	gang	gang	gang		На Бали „gang“ (често скратено „Gg.“) е многу честа адреса — само за скутер и пешаци!
+place-bridge	scooter-directions	kepara	false	false	мост	jembatan	kreteg / jembatan	kreteg		
+place-traffic-light	scooter-directions	kepara	false	false	семафор	lampu merah	lampu barak	lampu barak		Иако има и зелена и жолта боја, Индонезијците цел семафор го викаат „црвено светло“ (lampu merah).
+place-denpasar	scooter-directions	universal	false	false	Денпасар (главен град на Бали)	Denpasar	Denpasar	Denpasar		Културен, административен и јазичен центар на Јужно Бали (крајно -a → „ə“).
+place-singaraja	scooter-directions	universal	false	false	Сингараџа (центар на Булеленг)	Singaraja	Singaraja	Singaraja		Стариот колонијален главен град на Бали! Луѓето се познати по директен, искрен говор и многу срдечно гостопримство.
+place-buleleng	scooter-directions	universal	false	false	Булеленг (северниот округ на Бали)	Buleleng	Buleleng	Buleleng		Прекрасен планинско-морски округ: водопади (Секумпул, Алинг-Алинг), делфини во Ловина и автентичен северен дијалект.
+place-bedugul	scooter-directions	universal	false	false	Бедугул (планинска зона меѓу Денпасар и Сингараџа)	Bedugul	Bedugul	Bedugul		Познат по езерото Бератан и храмот Ulun Danu Beratan. Понеси јакна — често има магла и дожд!
+place-lovina	scooter-directions	universal	false	false	Ловина (мирна плажа кај Сингараџа)	Lovina	Lovina	Lovina		Само 15–20 минути западно (kauh) од центарот на Сингараџа!
+place-ubud	scooter-directions	universal	false	false	Убуд (културното срце на Бали)	Ubud	Ubud	Ubud		
+place-canggu	scooter-directions	universal	false	false	Чангу (популарно место за сурфање и кафулиња)	Canggu	Canggu	Canggu		Познато по неверојатната сообраќајна гужва („macet Canggu“) и зајдисонцата.
+place-kuta	scooter-directions	universal	false	true	Кута (позната туристичка плажа кај аеродромот)	Kuta	Kuta	Kuta		
+home-house	home-utilities	kepara	false	false	куќа / дом	rumah	umah	umah	jero / griya / puri	Балиските куќи имаат прекрасна традиционална каста-терминологија: „umah“ (обична куќа), „griya“ (брахманска), „jero“ (учтиво за дом/благородништво) и „puri“ (кралска палата)!
+home-kos	home-utilities	universal	false	false	соба под кирија / пансион (kos)	kos / kamar kos	kos-kosan	kos-kosan		„Kos“ е најчест вид сместување во Индонезија за млади и студенти — месечно се плаќа и многу е поевтино од вила.
+home-villa	home-utilities	universal	false	false	вила (сместување)	vila / villa	villa	villa		
+home-door	home-utilities	kepara	false	false	врата	pintu	jelanan	jelanan	kori	Традиционалната украсена балиска влезна порта се нарекува „angkul-angkul“ или „kori“.
+home-key	home-utilities	universal	false	false	клуч (од дома/соба)	kunci	kunci	kunci		
+home-kitchen	home-utilities	kepara	false	false	кујна	dapur	paon	paon	pawon	Во традиционалните балиски дворови „paon“ е одвоена градба — секогаш поставена кон страната kelod (море).
+home-bathroom	home-utilities	universal	false	false	купатило / тоалет	kamar mandi / WC	kamar mandi / WC	kamar mandi / WC		Секаде се користи вода и „bum gun“ (туш-рачка) покрај школката — хартија не се фрла во шолјата, туку во кантата!
+home-bedroom	home-utilities	kepara	false	false	спална соба	kamar tidur	kamar pules / metén	kamar		„Metén“ е традиционалниот северен павилјон за спиење во балискиот семеен комплекс.
+home-living-room	home-utilities	universal	false	false	дневна соба / соба за гости	ruang tamu	ruang tamu	ruang tamu		
+home-bale	home-utilities	kepara	false	false	отворен балиски павилјон (bale)	bale	balé	balé		Срцето на секој балиски дом! На „bale dangin“ се прават семејните церемонии, а на „bale dauh“ се примаат гости и се одмора.
+home-merajan	home-utilities	kepara	false	false	семеен храм (merajan / sanggah)	merajan / sanggah	merajan / sanggah	sanggah / merajan	mrajan	Секогаш однесувај се со голема почит кон семејниот храм во дворот (обично е во аголот kaja kangin). Не се фотографирај несоодветно и не се качувај на скалите без дозвола!
+home-courtyard	home-utilities	kepara	false	false	двор (во балиски комплекс)	halaman	natah	natah		Во средината на секој балиски двор („natah“) се палат дневните дарови — canang sari.
+home-roof	home-utilities	kepara	false	false	покрив	atap	raab	raab		
+home-window	home-utilities	universal	false	true	прозорец	jendela	jendela	jendela		
+home-mattress	home-utilities	universal	false	false	душек / кревет	kasur	kasur	kasur		
+home-pillow	home-utilities	kepara	false	false	перница	bantal	bantal / galeng	galeng / bantal		
+home-blanket	home-utilities	kepara	false	false	ќебе / јорган	selimut	saput	saput		
+home-ac	home-utilities	universal	false	false	клима уред (AC)	AC (air conditioner)	AC	AC		Запомни: изговорот во Индонезија е „а-СЕ“ (не „еј-си“)!
+home-fan	home-utilities	universal	false	false	вентилатор	kipas angin	kipas angin	kipas angin		
+home-fridge	home-utilities	universal	false	false	фрижидер	kulkas	kulkas	kulkas		
+home-stove	home-utilities	universal	false	false	шпорет / решо на плин	kompor	kompor	kompor		Зелените мали боци (3 кг) чинат околу Rp 18.000–22.000 и ги доставуваат директно до дома.
+home-gallon-water	home-utilities	universal	false	false	балон со вода за пиење (19 л)	galon air (Aqua)	galon yeh	galon yeh		Водата од чешма НЕ се пие! Замена на полн Aqua балон чини ~Rp 19.000–22.000 (нарачај преку WhatsApp до локалниот warung).
+home-lamp	home-utilities	universal	false	false	сијалица / светилка	lampu	lampu	lampu		
+home-outlet	home-utilities	universal	false	false	штекер / приклучок	colokan / stop kontak	colokan	colokan		Добра вест за Македонци: Индонезија користи европски тип C/F штекери (220V) — исти како дома!
+home-wifi	home-utilities	universal	false	false	Wi-Fi / безжичен интернет	wifi	wifi	wifi		
+home-wifi-password	home-utilities	universal	false	false	лозинка за Wi-Fi	password wifi	password wifi	password wifi		
+home-table	home-utilities	universal	false	true	маса	meja	méja	méja		
+home-chair	home-utilities	kepara	false	false	столица	kursi	kursi / tegakan	kursi		
+home-rent	home-utilities	universal	false	true	кирија / договор за закуп	sewa / kontrak	séwa / kontrak	séwa / kontrak		Секогаш прашај дали струјата, водата и интернетот се вклучени во киријата („sudah termasuk listrik dan wifi?“).
+home-electricity	home-utilities	universal	false	false	струја / PLN припејд токен	listrik / token PLN	listrik / token	listrik / token		Најчесто струјата е припејд: купуваш код од 20 бројки во Indomaret или преку апликација (GoPay/Tokopedia) и го внесуваш на кутијата пред да почне да пишти!
+home-water	home-utilities	kepara	false	false	вода (општо / чешма)	air	yéh	yéh	toya	За света вода во храм секогаш се вели „tirta“, а обично учтиво Alus за вода е „toya“.
+home-trash	home-utilities	kepara	false	false	ѓубре / отпад	sampah	luu	luu		
+home-cleaning	home-utilities	kepara	false	false	чистење / поспремување	bersih-bersih	ngedasin / meresik	ngedasin		
+home-broken	home-utilities	kepara	false	false	расипан / скршен	rusak	rusak / benyah	rusak / benyah		
+home-leaking	home-utilities	kepara	false	false	прокапува / тече	bocor	bocor / tiris	tiris / bocor		Истиот збор „bocor“ се користи и за дупната гума (ban bocor)!
+home-blackout	home-utilities	universal	false	false	нема струја / прекин на струја	mati lampu	mati lampu / peteng	mati lampu		Се случува понекогаш при големо невреме или пред церемонии — секогаш имај полн powerbank!
+home-laundry	home-utilities	kepara	false	false	перење алишта / перална (laundry)	cuci baju / laundry	ngumbah baju / laundry	ngumbah baju		Локален „laundry kiloan“ (на килограм) чини само Rp 7.000–15.000/kg и ти ги враќаат испеглани и миризливи!
+home-mosquito-net	home-utilities	kepara	false	false	мрежа или средство против комарци	kelambu / obat nyamuk	kelambu / obat legu	obat legu		Во Indomaret/Alfamart барај „Soffell“ (крема) или електрична спирала „Baygon“.
+home-landlord	home-utilities	universal	false	false	газда / сопственик на куќата	pemilik rumah / ibu kos	anu ngelah umah / ibu kos	ibu kos / bapak kos		Секогаш обраќај се со „Pak“ или „Bu“ — добрите односи со газдата решаваат сè многу побрзо!
+home-soap-detergent	home-utilities	universal	false	false	сапун / детергент	sabun / deterjen	sabun	sabun		„Sabun mandi“ = гел/сапун за тело, „sabun cuci piring“ = детергент за садови.
+hlth-head	health-emergency	universal	false	true	Глава	kepala	tendas / sirah	tendas	prabu / ulu	tendas е секојдневен збор (кај другари, понекогаш звучи грубо!). За родители и доктор користи sirah или prabu.
+hlth-eye	health-emergency	universal	false	false	Око / очи	mata	mata / peningalan	mata	panyingakan	peningalan/panyingakan е учтивата форма за очи кај постари и на доктор.
+hlth-ear	health-emergency	universal	false	false	Уво / уши	telinga	kuping		karna	Во секојдневен индонезиски често се слуша и kuping (исто како на балиски).
+hlth-nose	health-emergency	universal	false	false	Нос	hidung	cunguh		irung	Внимавај на изговорот: c секогаш се чита „ч“ → cunguh = ЧУ-нгух.
+hlth-mouth	health-emergency	universal	false	false	Уста / усни	mulut / bibir	bungut / bibih		cangkem / lambe	bungut е секојдневно, а пред родители подобро кажи cangkem или индонезиски mulut.
+hlth-tooth	health-emergency	universal	false	false	Заб / заби	gigi	gigi / untu		untu	dokter gigi = стоматолог (буквално: „доктор за заби“).
+hlth-neck	health-emergency	universal	false	false	Врат	leher	baong		kanta	Корисно и кај масерка: leher sakit = „ме боли вратот“.
+hlth-hand	health-emergency	universal	false	false	Рака / дланка	tangan	lima		tangan	Забавен факт: lima на балиски значи и „пет“ и „рака“! Левата рака не се користи за подавање.
+hlth-finger	health-emergency	universal	false	false	Прст	jari	jeriji		jariji	j се чита „џ“! jari = ЏА-ри.
+hlth-stomach	health-emergency	universal	false	false	Стомак	perut	basang		waduk	Еден од најчестите зборови на Бали — научи го веднаш за во аптека.
+hlth-back	health-emergency	universal	false	false	Грб	punggung	tundun		ungkur	На масажа: fokus di punggung ya = „фокус на грбот, те молам“.
+hlth-leg	health-emergency	universal	false	false	Нога / стапало	kaki	batis		cokor	pijat kaki = масажа на стапала / нозе (рефлексологија).
+hlth-skin	health-emergency	universal	false	false	Кожа	kulit	kulit		carmma	Исто е на индонезиски и на балиски — лесен бонус збор!
+hlth-heart	health-emergency	universal	false	false	Срце	jantung	jantung		pepusu	jantung = физичкото срце (органот). hati = црн дроб, ама и „срце/чувства“ во љубовни муабети.
+hlth-chest	health-emergency	universal	false	false	Гради / граден кош	dada	tangkah		wijang	Важен медицински збор за итна ситуација — секогаш оди на лекар ако боли градниот кош.
+hlth-knee	health-emergency	universal	false	false	Колено	lutut	entud			Корисно за „Бали тетоважа“ (паѓање од скутер).
+hlth-sick	health-emergency	universal	false	true	Болен / боли	sakit	sakit / gelem	gelem / sakit	sungkan	gelem = болен (општо состојба). sakit = боли конкретно место (sakit perut). За родители учтиво: sungkan!
+hlth-fever	health-emergency	universal	false	true	Температура / треска	demam / panas	kebus dingin / demam	kebus		demam tinggi = висока температура. На Бали при долга температура секогаш тестирај се за денга (DBD).
+hlth-dizzy	health-emergency	universal	false	false	Вртоглавица / главоболка	pusing / puyeng	pengeng / puyeng	pengeng		pusing се користи и за „збунет сум / ми е преку глава“ во секојдневен разговор.
+hlth-nausea	health-emergency	universal	false	false	Гадење / ми се лоши	mual	seneb / enek			Класичен симптом за Bali Belly или морска болест на брод до Nusa Penida.
+hlth-vomit	health-emergency	universal	false	false	Повраќа / повраќање	muntah	ngutah			При повраќање на Бали, веднаш купи oralit (електролити) во аптека.
+hlth-diarrhea	health-emergency	universal	false	false	Дијареа / Bali Belly	diare / mencret	mencret / ngising			diare е пристојно за во аптека. mencret е поразговорно. Барај и Diatabs или Oralit + многу вода!
+hlth-masuk-angin	health-emergency	universal	false	false	Настинка / „ме фати промаја“	masuk angin	kena angin			Буквално „влезе ветер“! Најпознатата индонезиска „дијагноза“ — се лечи со Tolak Angin (жолто кесиче) или топол чај од ѓумбир.
+hlth-cough	health-emergency	universal	false	false	Кашлица / кашла	batuk	dekah / batuk			batuk kering = сува кашлица; batuk berdahak = со шлајм.
+hlth-cold	health-emergency	universal	false	false	Течење на нос / настинка	pilek / flu	paad / pilek			Класично од преладна клима во соба или мини-маркет.
+hlth-allergy	health-emergency	universal	false	false	Алергија	alergi	alergi			Научи ја оваа реченица напамет ако имаш алергија — ја разбираат секаде!
+hlth-itchy	health-emergency	universal	false	false	Чешање / ме чеша	gatal	genit			Кај машки другари gatal понекогаш е и шега за некој што „се чеша“ по флерт.
+hlth-mosquito-bite	health-emergency	universal	false	false	Каснување од комарец	digigit nyamuk	gutgut legu	gutgut legu		nyamuk (ID) / legu (Bali) = комарец. Корисно при патување во Убуд и Булеленг.
+hlth-insect-bite	health-emergency	universal	false	false	Каснување од инсект	gigitan serangga	gutgut serangga			Кај убод од Tomcat буба (црвено-црна мравка) НЕ триј — само измиј со вода и сапун.
+hlth-sunburn	health-emergency	universal	false	false	Изгореница од сонце	terbakar matahari	puun matanai			Во Indomaret барај „lidah buaya“ (алое вера гел) — вистински спас!
+hlth-wound	health-emergency	universal	false	false	Рана / исекотина	luka	matatu / tatune			Во секоја аптека на Бали има Betadine — стандард за чистење рани.
+hlth-bleeding	health-emergency	universal	false	false	Крвари	berdarah	mesuang getih			darah (ID) / getih (Bali) = крв.
+hlth-sprain	health-emergency	universal	false	false	Истегнување / шинато	keseleo	keceklek / salah urat			Многу локалци за keseleo одат кај tukang pijat urut (традиционален костоправач/масер).
+hlth-weak	health-emergency	universal	false	false	Слаб / исцрпен	lemas	lemes / kenyel			lemas = без сила/малаксан (од болест или жештина). kenyel = уморен од работа/пат.
+hlth-stomachache	health-emergency	universal	false	false	Стомачна болка	sakit perut	sakit basang			Брз совет: не пиј вода од чешма на Бали — секогаш само флаширана или галон.
+hlth-headache	health-emergency	universal	false	true	Главоболка	sakit kepala	sakit tendas / pengeng	pengeng tendas		Во секој Indomaret има Paracetamol / Panadol за ~5.000–10.000 IDR.
+hlth-pharmacy	health-emergency	universal	false	false	Аптека	apotek	apotek			Големи ланци на Бали: Kimia Farma и Guardian (отворени и до доцна навечер).
+hlth-medicine	health-emergency	universal	false	false	Лек / апче	obat	ubad			Забележи: во ID се вели „minum obat“ = буквално „пиј лек“.
+hlth-doctor	health-emergency	universal	false	false	Доктор / лекар	dokter	dokter			Во Булеленг/Ловина и Денпасар има и приватни доктори што доаѓаат во вила.
+hlth-hospital	health-emergency	universal	false	false	Болница / клиника	rumah sakit / klinik	rumah sakit			Познати болници со англиски: BIMC, Siloam, Sanglah/Prof. Ngoerah (Denpasar), RSUD Buleleng (Singaraja).
+hlth-puskesmas	health-emergency	universal	false	false	Јавна амбуланта / здравствен дом	puskesmas	puskesmas			Кратенка од Pusat Kesehatan Masyarakat — многу евтино, ама за сериозни случаи и туристи подобро приватна клиника.
+hlth-prescription	health-emergency	universal	false	false	Рецепт (од лекар)	resep	resep dokter			Интересно: resep значи и „рецепт за готвење“!
+hlth-vitamin	health-emergency	universal	false	false	Витамини	vitamin	vitamin			Може да ги купиш во секој мини-маркет (како UC1000 пијалак или Enervon-C).
+hlth-bandaid	health-emergency	universal	false	false	Фластер	plester	plester			Во Indomaret сите го викаат Hansaplast (исто како брендот!).
+hlth-mosquito-cream	health-emergency	universal	false	false	Крема / спреј против комарци	krim nyamuk / obat nyamuk	ubad legu			Бренд што сите го знаат на Бали: Autan (крема) и Soffell (спреј/лосион).
+hlth-sunscreen	health-emergency	universal	false	false	Крема за сончање (SPF)	tabir surya / sunblock	sunblock			Во секојдневен говор сите велат само „sunblock“ — и многу локалци ја бараат во продавница.
+hlth-massage	health-emergency	universal	false	false	Масажа	pijat / massage	urut / pijat			Во спа центри велат „pijat/massage“, а за баба/традиционална терапевтска масажа велат „urut“.
+hlth-stronger	health-emergency	universal	false	true	Посилно (притисни повеќе)	lebih kuat	buin kerasan	kerasan buin		Златна фраза за секоја балиска масажа!
+hlth-gentler	health-emergency	universal	false	true	Полесно / понежно	lebih pelan	alon-alon dogen	alon-alon gen		Ако кажеш „sakit, pelan-pelan ya!“ масерката веднаш ќе попушти.
+hlth-hurts-here	health-emergency	universal	false	false	Ме боли тука	sakit di sini	sakit dini			Најпрактична фраза: покажи со прст и кажи „sakit di sini“.
+hlth-help	health-emergency	universal	false	false	Помош!	tolong!	tulung!			tolong значи и учтиво „те молам“ (Tolong ambilkan air = „Те молам, донеси вода“).
+hlth-danger	health-emergency	universal	false	false	Опасност / опасно	bahaya	baya / bahaya			Често го има на знаци покрај плажи (Awas! Bahaya Arus Deras = опасни струи).
+hlth-police-110	health-emergency	universal	false	false	Полиција — 110	polisi (110)	polisi (110)			Службен број на индонезиската полиција низ цела држава е 110.
+hlth-ambulance-118	health-emergency	universal	false	false	Брза помош / амбуланта — 118	ambulans (118)	ambulans (118)			Запомни: 118 е брза помош (а 112 е општиот европски тип итен број!).
+hlth-emergency-112	health-emergency	universal	false	false	Општ итен број — 112	nomor darurat (112)	nomor darurat (112)			darurat = итен случај. Бројот 112 работи и на Бали (полиција/пожарна/медицинска помош).
+hlth-fire-113	health-emergency	universal	false	false	Пожарна — 113	pemadam kebakaran (113)	damkar (113)			На Бали сите скратено ја викаат пожарната „Damkar“ (помагаат дури и за змии во двор!).
+hlth-call-doctor	health-emergency	universal	false	false	Викнете доктор / Ми треба помош	panggil dokter / saya butuh bantuan	kaukin dokter / tiang perlu tulungan			butuh bantuan = ми треба помош (јасно, кратко и веднаш делува).
+hlth-lost-passport	health-emergency	universal	false	false	Го изгубив пасошот / паричникот	paspor / dompet saya hilang	paspor / dompet tiange ilang			За осигурување ќе ти треба „surat keterangan hilang“ (полициска потврда за изгубен предмет).
+hlth-thief	health-emergency	universal	false	false	Крадец!	pencuri / maling	maling / dusta	maling		maling е зборот што сите го викаат на улица (за џепчија или крадец на торба од скутер).
+slang-santuy	slang-humor	slang	false	false	Опуштено / без стрес	santuy / santai	santai dogen	santuy gen		santuy е по-мем, интернет верзија на santai („кулирај си, без гајле“).
+slang-gaskeun	slang-humor	slang	false	false	Ајде, одиме! / Само гас!	gaskeun	gas / mai luas	gas jeg!		Од „gas“ (гас на скутер) + сундански наставок -keun. Сите млади во Индонезија го користат!
+slang-mantap	slang-humor	slang	false	true	Топ / закон / одлично!	mantap / mantul	mantap pesan / melah	mantap sajan!		mantul = скратеница од „mantap betul“ (вистински топ!).
+slang-keren	slang-humor	slang	false	false	Кул / стилски / ѕверски	keren	keren / kece			Работи и за облека, и за музика, и кога некој ќе каже добра реченица на балиски!
+slang-gokil	slang-humor	slang	false	false	Лудо / ненормално јако!	gila / gokil	buduh / gokil	gokil sajan!		gokil е позитивно „лудо добро / хаос смешно“. gila може да е и буквално „луд“.
+slang-baper	slang-humor	slang	false	false	Преемотивен / сè сфаќа лично	baper	baper / ngambul			Од „bawa perasaan“ (носи чувства). Огромно популарен збор и во љубовни и во другарски шали!
+slang-kepo	slang-humor	slang	false	false	Радознал / нос во туѓи работи	kepo	kepo / dot nawang			Идеално за задевање кога девојката или другарите те испрашуваат за ситници.
+slang-mager	slang-humor	slang	false	false	Мрза ми е / не ми се мрда	mager	mayus / mager	mayus sajan		Кратенка од „malas gerak“ (мрзлив да се движи). Балискиот брат на mager е mayus!
+slang-lebay	slang-humor	slang	false	false	Претерано / драма кралица	lebay	lebay / bes lebih			Од „lebih“ (премногу). Совршена реакција со насмевка кога некој преувеличува.
+slang-gabut	slang-humor	slang	false	false	Досадно ми е (немам што да правам)	gabut	sing ada gae / gabut			Од „gaji buta“ (плата без работа) → денес значи просто „ми е досадно“.
+slang-bucin	slang-humor	slang	false	false	Ропче на љубовта / заљубен до уши	bucin	bucin / budak cinta			Кратенка од „budak cinta“ (роб на љубовта). 100% ќе ти го кажат другарите штом видат дека учиш балиски за неа!
+slang-php	slang-humor	slang	false	false	Лажна надеж / да те влече за нос	PHP	PHP / ngemaang harapan palsu			Кратенка од „Pemberi Harapan Palsu“ (давач на лажни надежи). Не, нема врска со програмирање!
+slang-receh	slang-humor	slang	false	false	Глупаво-смешна шега (ама сепак се смееш)	receh	receh / banyol tipis			Буквално „ситни пари / кусур“ → за „тапа“ шега што е толку глупа што е смешна.
+slang-jayus	slang-humor	slang	false	false	Тапа шега (никој не се смее)	jayus	jayus / sing lucu			Најдобрата реплика кога другар ќе каже лоша игра на зборови!
+slang-zonk	slang-humor	slang	false	false	Празно / промашување / фејл	zonk	zonk / puyung			Кај Балеленг и Денпасар често се меша со puyung („празно/ништо“).
+slang-ngakak	slang-humor	slang	false	false	Паѓање од смеа / умирам од смеа	ngakak	kedek ngakak			Во чет се пишува и „ngakak sampe bengek“ (се смеам додека не останам без здив).
+slang-anjay	slang-humor	slang	false	false	Човече! / Уау! (меко улично извикнување)	anjay	anjay / beh	beh / anjay		Ублажена верзија од пцовката anjing — меѓу другари е ОК, пред родители НЕ!
+slang-parah	slang-humor	slang	false	true	Екстремно / страшна работа / претерано	parah	parah pesan	parah sajan		Буквално значи „тешко/сериозно“, а во сленг може и „неверојатно добро“ (enak parah!).
+slang-cuan	slang-humor	slang	false	false	Профит / добра пара	cuan	cuan / untung gede			Кинеско-индонезиски (Hokkien) збор што стана главен сленг за заработка и бизнис.
+slang-bokek	slang-humor	slang	false	false	Шворц сум / без пари	bokek	sing ngelah pipis	bokek / kantong bolong		tanggal tua (букв. „стар датум“) = крај на месец кога си без плата!
+slang-nongkrong	slang-humor	slang	false	false	Блеја / седење со друштво	nongkrong	nongkrong / mabuang			Омилениот балиски спорт: nongkrong со ледено кафе (es kopi) или Bintang и смеење со часови.
+slang-cabut	slang-humor	slang	false	false	Ајде да тргнеме / „кидам“	cabut	mulih malu / cabut			Буквално значи „да откорнеш/извлечеш“, а во сленг „да си отидеш“.
+slang-chill	slang-humor	slang	false	false	Кул / мирно и ладнокрвно	chill / adem	tis / adem			Во балиски tis/adem = пријатно свежо (за воздух, за душа и за друштво).
+slang-sip	slang-humor	slang	false	false	Важи / супер / ОК	sip	sip / nah			Најкраткиот и најпријатен одговор на WhatsApp!
+slang-siap	slang-humor	slang	false	false	Спремно! / Примено! / Ќе биде!	siap!	siap!			Локалците велат „siap 86!“ (полициски радио-код што значи „разбрано, веднаш се решава!“).
+slang-ya-ampun	slang-humor	slang	false	true	Леле мајко! / О боже!	ya ampun!	beh, ya ampun!	mih, dewa ratu!		Чиста универзална реакција на изненадување — смешно и безопасно секаде.
+slang-masa-sih	slang-humor	slang	false	true	Ајде бе, сериозно? / Не е можно!	masa sih?	saja to?	sajan to ci?		Еден од најживописните начини да покажеш неверување со насмевка.
+slang-beneran	slang-humor	slang	false	true	Навистина? / За озбилно?	beneran?	seken?	seken sajan?		seken е балискиот хит за „озбилно / вистина“ (и одговорот е просто: seken!).
+slang-bohong	slang-humor	slang	false	false	Лаже / тресе глупости	bohong / ngawur	mogbog / ngawag	mogbog sajan!		mogbog (Bali) = лажеш! Кога се кажува со насмевка, е омилена шега меѓу другари.
+slang-gampang-banget	slang-humor	slang	false	true	Ептен лесно / боза работа	gampang banget	aluh pesan	aluh sajan		Во интернет сленг велат и „ez“ или „kecil!“ (ситница!).
+slang-pusing-tujuh	slang-humor	slang	false	false	Глава ми пукна / ми се врти мозокот	pusing tujuh keliling	pengeng ulian liu pikire			Буквално: „вртоглавица седум круга“ — класичен комичен индонезиски идиом.
+slang-mampir	slang-humor	slang	false	false	Намини / сврати на кратко	mampir	singgah	singgah malu		На Бали „сврати“ (mampir/singgah) е еден од најтоплите локални повици.
+slang-gaspol	slang-humor	slang	false	false	До даска / со полна пареа	gaspol	gas pol!			Од „gas penuh / full gas“ — често се пишува и со емоџи за ракета или скутер.
+slang-woles	slang-humor	slang	false	false	Полека / кул (превртен збор од slow)	woles	woles / santai			Многу индонезиски сленг зборови се прават наопаку: slow → woles, habis → sabi (ајде/може)!
+slang-bul-wake	slang-humor	slang	false	true	Јас / мене (Булеленг другарски стил)	aku / gue	cang / icang	wake / ake	tiang	ЗАШТИТЕН ЗНАК на Булеленг! Кога Македонец ќе каже „wake“, локалците во Сингараџа одма се топат од смеа! САМО со другари — кај родителите секогаш tiang.
+slang-bul-ci	slang-humor	slang	false	true	Ти (машки другар — Булеленг тон)	kamu / lo (cowok)	ci / cai	ci / cai		Во Булеленг „ci/cai“ се користи многу погласно, подиректно и позадевачки меѓу другари. За постари или родители — НИКОГАШ ci, користи Pak/Bu/ragane!
+slang-bul-nyai	slang-humor	slang	false	true	Ти (женско — Булеленг задевање)	kamu (cewek)	nyai / ci (cewek)	nyai		Во Булеленг, парови и другарки знаат на шега да се викаат nyai, ама внимавај: на странец или на постари жени звучи премногу дрско! Секогаш провери со девојката дали ѝ е слатко.
+slang-bul-jeg	slang-humor	slang	false	true	Просто / право / скроз (универзален зачин!)	langsung / banget / pokoknya	jeg / langsung	jeg		Ако сакаш да звучиш како роден во Булеленг, стави „jeg“ пред придавка или глагол: „jeg jaen!“ (ептен вкусно!), „jeg gas!“ (само напред!).
+slang-bul-sajan	slang-humor	slang	false	true	Многу / ептен (Булеленг #1 збор!)	banget / sekali	pesan	sajan		ГЛАВЕН ТЕСТ Север vs Југ: Денпасар вели „pesan“, а Булеленг (Сингараџа, Ловина) вели „sajan“! Толку е препознатливо што локалците одма ќе се насмеат.
+slang-bul-beh	slang-humor	slang	false	true	Леле! / Уау! / Не зезај! (шок/неверување)	wah! / buset!	beh!	beh! / mih!		Со една долга „бееееех!“ можеш да коментираш сè: цена, жештина, голотија, лут самбал или добра шега.
+slang-bul-mih	slang-humor	slang	false	true	Оф леле! / Боже мој! (восхит или чудо)	astaga! / waduh!	aduh / mih	mih! / mih ratu!		Изговори го со мелодична интонација — „мииих!“ — и веднаш звучиш балиски.
+slang-bul-uduh	slang-humor	slang	false	true	Уф! / Оф, грешка / штета!	aduh!	uduh! / aduh!	uduh!		Звучи слично на македонското „уф/удух“, се користи за болка, срам или ситна мака.
+slang-bul-sing-kenken	slang-humor	slang	false	true	Нема гајле / не е ништо	nggak apa-apa / aman	sing kenken	sing kenken / sing kenapi	ten punapi	sing kenapi (со чисто -a) е топлата северна (Булеленг) верзија. Пред родители кажи ten punapi!
+slang-bul-banyol	slang-humor	slang	false	true	Булеленг хумор / гласни шеги и задевање	guyonan / bercandaan khas Bali Utara	banyol / macanda	banyol Buleleng		За разлика од по-мирниот југ, во Булеленг хуморот е директен, енергичен и малку „остар“, ама со огромно срце.
+slang-bul-kedek-ngakak	slang-humor	slang	false	true	Гласно кикотење / пукање од смеа	ketawa ngakak	kedek ngakak	kedek ngakak sajan		kedek = се смее (балиски). ngakak = звучно кикотење („ХА-ХА-ХА!“).
+slang-bul-nak-cenik	slang-humor	slang	false	true	Мало дете (на шега: „почетник/дете!“)	anak kecil	cerik / anak cerik	nak cenik		Денпасар често вели cerik, а Булеленг cenik! На шала се користи за другар што „не издржува“ самбал или ракија.
+slang-bul-ngalih-demen	slang-humor	slang	false	true	Барам добра енергија / забава	cari senang / hiburan	ngalih demen	ngalih demen		demen = радост/сака, ngalih = бара. Животната филозофија на викенд во Бали!
+slang-bul-de-ngambul	slang-humor	slang	false	true	Не се лути / не се мурти!	jangan ngambek!	eda ngambul	de ngambul!		Златна реченица! Во Булеленг eda се крати на кратко „de“!
+slang-bul-nyai-jegeg	slang-humor	slang	false	true	Убава си / лепотице (Булеленг флерт!)	kamu cantik banget	ci jegeg pesan	nyai jegeg sajan!		Гарантирана насмевка ако ѝ го кажеш на девојката од Булеленг (со блага насмевка, не на рандом баба!).
+slang-bul-sing-pipis	slang-humor	slang	false	true	Немам пари / празен џеб	nggak punya uang / lagi bokek	sing ngelah pipis	sing ngelah pipis sajan		Смешна балиска класика за делење сметка со другари — „ти плаќаш денес!“
+slang-bul-tusing-dadi	slang-humor	slang	false	true	Не смее / не може / нема шанси!	nggak boleh / nggak bisa	sing dadi	tusing dadi / sing dadi	ten dados	tusing е поцелосната форма на негација (од која доаѓа краткото sing). Во Булеленг често се нагласува „tusing dadi!“ за комичен драматичен ефект.
+slang-bul-kenapi	slang-humor	slang	false	true	Што се случи таму? / Како бе?	kenapa tuh?	kenken to?	kenapi to?		Во Северно Бали често се слуша „kenapi“ наместо „kenken“ — звучи многу локално!
+slang-bul-baan-ci	slang-humor	slang	false	true	Сето е заради тебе! (задевање)	gara-gara kamu nih!	ulian ci ne!	baan ci / baan nyai ne!		Се кажува со насмевка кога бараш „виновник“ за доцнење или за тоа што пак сте нарачале Arak.
+slang-bul-jeg-melah	slang-humor	slang	false	true	Просто предобро / врвно!	bagus banget!	melah pesan!	jeg melah sajan!		Чиста комбинација од Булеленг: jeg + melah + sajan!
+slang-dps-kenken-bro	slang-humor	slang	false	true	Што има, брат? / Како си?	apa kabar bro?	kenken bro?	kenken kabare ci?		Омилениот Денпасар поздрав — и за Балијци и за странци што сакаат да бидат во друштвото!
+slang-dps-pesan	slang-humor	slang	false	true	Многу / ептен (Денпасар стил)	banget / sangat	pesan	sajan		Ако слушнеш „pesan“ — дечкото е од југ (Денпасар/Бадунг/Гиањар)!
+slang-dps-be-sube	slang-humor	slang	false	true	Веќе (скратено во брз говор)	sudah / udah	be / sube	ba / suba		Денпасар: крајното -a преминува во -ə („sube / be“). Булеленг: чисто -a („suba / ba“)!
+slang-dps-sing-ja-apa	slang-humor	slang	false	false	Ма ништо страшно / ситница	ah nggak apa-apa kok	sing ja apa	sing ja kenken		Зборчето „ja“ дава опуштен, ноншалантен балиски призвук.
+slang-dps-lengeh-lengeh	slang-humor	slang	false	false	Будалесто-смешен / удрен на забава	agak gila / konyol	lengeh-lengeh	lengeh-lengeh ci		Двојното lengeh-lengeh е СИМПАТИЧНО задевање („шантав/будалка“), за разлика од едно „lengeh!“ кога си лут.
+slang-dps-nyame	slang-humor	slang	false	true	Брат / наш човек / Балиец	saudara / sesama / bro	nyame / nyama	nyama		Буквално „роднина/брат“. Многу топол збор кога некој сака да ти каже дека си „од нашите“!
+slang-dps-ajum	slang-humor	slang	false	false	Фалбаџија / се прави важен	pamer / sombong	ajum	ajum sajan		Совршена шега кога другар ќе купи нови патики или телефон и цело време ги слика.
+slang-dps-memang	slang-humor	slang	false	false	Се разбира / па таков си е	memang	mula keto / memang			Многу често го кажуваат во Денпасар со кренати рамена: „Memang!“ („Тоа ти е!“).
+slang-dps-gengsi	slang-humor	slang	false	false	Его / гордост (му е срам да признае)	gengsi	gengsi / jengah			Многу важен културен поим во Индонезија: „повисоко му е егото од гладот“.
+slang-dps-mabuang	slang-humor	slang	false	false	Седење и тепање време со другари	nongkrong / buang waktu santai	mabuang / nongkrong			Традиционално балиско дружење без агенда и без часовник.
+slang-dps-ngiring	slang-humor	slang	false	false	Ајде / повелете (учтиво, често и на шала)	ayo / mari	ngiring		ngiring	Инаку е Alus (за родители/церемонии), ама млади знаат на шала „кралски“ да им речат „Ngiring bos!“ на другарите.
+slang-dps-sing-ada-uyah	slang-humor	slang	false	false	Блуткаво / досадно / нема „зачин“ (идиом)	hambar / nggak seru	sing ada uyah			Буквално: „нема сол“ (uyah = сол). Може да се каже и за досадна храна и за досаден човек!
+slang-dps-cicing-ngongkong	slang-humor	slang	false	false	Како куче што лае (само празни зборови)	tong kosong nyaring bunyinya	kadi cicing ngongkong			Поговорка што постои и на македонски: „куче што лае, не каса“! На индонезиски е „празно буре силно ечи“.
+slang-dps-ngelah-otak	slang-humor	slang	false	false	Имаш мозок / „размислувај малку“ (саркастично!)	pakai otak dong	ngelah otak / nganggo otak			Меѓу другари е смешно пецкање, ама со лут тон преминува во сериозна навреда.
+slang-dps-kewala	slang-humor	slang	false	false	Ама / само што / сè додека	tapi / asal	tapi / nanging / kewala			Многу згоден сврзник што секојдневно го слушаш во Денпасар.
+slang-dps-tusing-bani	slang-humor	slang	false	true	Нема храброст / „кукавица“	nggak berani / pengecut	sing bani	tusing bani		Омилената реплика за предизвик меѓу другари на Бали!
+slang-dps-kedek	slang-humor	slang	false	false	Се смее / смешкање	ketawa	kedek			Секогаш полезен збор — „De kedek!“ = „Не се смеј!“ (кога и самиот едвај се воздржуваш).
+slang-dps-megbeg	slang-humor	slang	false	false	Седење доцна и муабетење / „киснење“	begadang / nongkrong lama	megbeg / megebagan			Традиционално „megebagan“ е кога луѓето се собираат ноќе на церемонии да чуваат и да муабетат до зора!
+slang-dps-malu	slang-humor	slang	false	false	Срам ми е / срамлив (или „прво“ на балиски!)	malu	kimud (срам) / malu (прво)			ВНИМАНИЕ — НАЈСМЕШЕН ЛАЖЕН ПРИЈАТЕЛ! На индонезиски „malu“ значи срам/срамежливост. На балиски „malu“ значи ПРВО („ngajeng malu“ = јади прво)! „Срам“ на балиски е kimud!
+slang-dps-mengkeb	slang-humor	slang	false	false	Се крие (за да избегне сметка или работа!)	ngumpet / sembunyi	mengkeb	mengkeb di batan meja		Совршена шега за другар што „случајно“ оди во тоалет баш кога келнерот носи сметка.
+slang-fun-cieee	slang-humor	slang	false	false	Оооо, некој се зацрвени! (задевање парови)	cieee!	cieee, demen ne!	cieee, nyai demen!		Цело село во Бали ќе викне „CIEEEE!“ ако двајца се погледнат повеќе од 2 секунди!
+slang-fun-halu	slang-humor	slang	false	false	Не сонувај / престани да фантазираш	jangan halu	de halu dogen	de halu ci!		Кратенка од „halusinasi“ (халуцинација) — најзабавното пецкање за преголеми соништа.
+slang-fun-modus	slang-humor	slang	false	false	„Намерна фора“ за флерт / скриена намера	modus	modus / ngalih selah			Од „modus operandi“. Супер слатко за задевање кога девојката „случајно“ ќе ти пише.
+slang-fun-jomblo	slang-humor	slang	false	false	Сингл / си нема девојка/дечко	jomblo	jomblo / pedidi			Во Индонезија има безброј мемиња за „jomblo ngenes“ (тажен вечен сингл).
+slang-fun-sultan	slang-humor	slang	false	false	„Богаташ / шеик“ (шега кога некој части)	sultan	sultan / sugih			Најдобрата пофалба/шега за другар што нарачал пијачки за цела маса!
+slang-fun-kudet	slang-humor	slang	false	false	Касниш со вести / „не си во тек“	kudet	kudet			Кратенка од „kurang update“ (малку ажуриран).
+slang-fun-pansos	slang-humor	slang	false	false	Трча по внимание / лајкови	pansos	pansos			Од „panjat sosial“ (качување по општествената скала).
+slang-fun-sotoy	slang-humor	slang	false	false	Паметњакович (а всушност греши)	sotoy	sotoy / dueg-duegan			Исклучително смешно за другар што „сигурно“ знае кратенка па ве носи во оризово поле!
+slang-fun-alay	slang-humor	slang	false	false	Кринџ / претерано кичесто	alay	alay			Од „anak layangan“ — за драматичен стил, чудни фонтови во пораки или претерани филтри.
+slang-fun-no-debat	slang-humor	slang	false	false	Без дискусија / чиста вистина!	no debat	no debat, seken!			Омилена фраза на Gen-Z и миленијалците низ цела Индонезија.
+slang-fun-astungkara	slang-humor	slang	false	false	Дај боже / фала богу (балиска класика!)	astungkara / semoga	astungkara			Технички е учтив балиски збор (од санскрит), ама на Бали го користат и во секоја шега: „Astungkara утре плата!“
+slang-fun-bisa-aja	slang-humor	slang	false	false	Абе ајде, знаеш да ласкаш! / Ма не зезај!	bisa aja lu!	dadi dogen ci!	bisa gen ci!		Најприродниот флертувачки одговор на комплимент на Бали.
+kasar-naskeleng	kasar-adult	kasar	true	true	Куров главичка / „мајку му!“ (главна балиска пцовка)	kepala kontol / anjir! (kasar)	naskeleng / nas kleng	nas kleng! / naskeleng!		Потекло: ndas (глава) + keleng (машки полов орган). Шала со другари („Beh naskeleng, колку е луто!“) vs. сериозна навреда кон странец (почеток на тепачка!). НИКОГАШ пред родители!
+kasar-cicing	kasar-adult	kasar	true	true	Куче / џукела (балиска навреда и шала)	anjing! (konteks kasar)	cicing!	cicing ci!		Буквално: куче. Шала со другари: многу често меѓу момци (исто како македонско „копиле/куче мое!“). Навреда кон странец/постар = голема расправија. НИКОГАШ пред родители!
+kasar-bangkung	kasar-adult	kasar	true	false	Маторица / свиња (тешка навреда)	babi betina (kasar)	bangkung	bangkung ci!		Буквално: женска свиња (маторица). Ретко е „симпатично“ — кон жена е брутална навреда и може да заврши со тепачка! НИКОГАШ пред родители и девојки!
+kasar-babi-celeng	kasar-adult	kasar	true	false	Свиња / вепар (пцовка)	babi!	celeng!	celeng / babi!		Нормално значи свиња/вепар (на мени е „babi guling“). Како пцовка кон човек е сериозна навреда! Шала само меѓу најблиски другари. НИКОГАШ пред родители!
+kasar-lengeh	kasar-adult	kasar	true	true	Глупав / удрен в глава / идиот	bodoh / sinting	lengeh	lengeh sajan ci!		Меѓу другари со насмевка = „будалка“ (помеко). Во сериозна кавга = „ненормален идиот“. НИКОГАШ пред родители!
+kasar-belog	kasar-adult	kasar	true	true	Глуп / туп / овца	bodoh / goblok	belog	belog sajan!		Корисно да го кажеш за самиот себе на шега (сите ќе пукнат од смеа!). Кон странец е тешка навреда — НИКОГАШ пред родители!
+kasar-buduh	kasar-adult	kasar	true	false	Луд / психа / откачен	gila / edan	buduh	buduh sajan!		Шала со другари: „откачен/луд“. Во кавга = „лудак!“. НИКОГАШ пред родители или постари луѓе!
+kasar-lecek	kasar-adult	kasar	true	false	Лигав / гаден / прљав (жаргон навреда)	licik / kotor / menyebalkan	lecek	lecek sajan!		Внимание: на индонезиски „lecek“ значи „изгужвано“ (облека). На балиска улица значи „мрсен/одвратен/подмолен“. Сериозна навреда кон непознат — НИКОГАШ пред родители!
+kasar-sekel	kasar-adult	kasar	true	false	Проклет / дрзок / „напален“ (груб жаргон)	sialan / kurang ajar / sange (konteks)	sekel	sekel sajan ci!		Регионален балиски израз што се користи и за „напорен/гад/проклет“ и во 18+ друштво како „напален“. Груба улица — НИКОГАШ пред родители!
+kasar-punduh	kasar-adult	kasar	true	false	Задник / глупак (груб балиски уличен збор)	brengsek / nyebelin	punduh	punduh ci!		Кога се користи како пцовка на балиска улица („punduh!“), е остро пцуење за човек што те нервира. Не го користи кон странци — НИКОГАШ пред родители!
+kasar-sundel	kasar-adult	kasar	true	false	Курва / ороспија (тешка навреда)	sundel / pelacur	sundel / luh jalang			Екстремно навредлив збор! НИКОГАШ на шала, НИКОГАШ кон жена, НИКОГАШ пред родители — учи го само за да разбереш ако некој го каже!
+kasar-lonte	kasar-adult	kasar	true	false	Курва / проститутка (брутален сленг)	lonte	lonte			Една од најтешките навреди во Индонезија и Бали — предизвикува физички конфликт. НИКОГАШ не го кажувај на никого, особено не пред родители!
+kasar-kemplung	kasar-adult	kasar	true	false	Тапанар / глупак / без мозок	tolol / dongo	kemplung	kemplung sajan!		Шала со блиски другари (смешно звучи!). Кон странец е навреда за интелигенција. НИКОГАШ пред родители!
+kasar-ndasmu	kasar-adult	kasar	true	false	„Твоја глава!“ / „Мало морген!“ / „Ај не сери!“	ndasmu! (Jawa/Bali)	ndasmu / tendas ci!			Оригинално јавански сленг, масовно се користи и на Бали. Шала со другари („Мало морген!“). Грубо кон постари — НИКОГАШ пред родители!
+kasar-tai	kasar-adult	kasar	true	false	Гомно / срање!	tahi / tai	tai / tain			Буквално: измет. Шала со другари за лоша среќа („каков шит!“). Навреда кон човек е многу грдо. НИКОГАШ пред родители!
+kasar-kentut	kasar-adult	kasar	true	false	Прдеж / да прднеш	kentut	ngentut / entut			Невино-смешно со другари и девојка. ВНИМАНИЕ: НЕ го мешај со името Ketut (4-то дете) — кај родители пази на изговор!
+kasar-ngentot	kasar-adult	kasar	true	false	Да ебеш / ебење (вулгарен секс глагол)	ngentot	ngelut / magelut (нежно) | ngentot (вулгарно)			Директен еквивалент на англиското „fuck“ во сексуална смисла. НЕ се користи во секојдневен говор, НИКОГАШ пред родители — само меѓу највулгарни другари или во кревет со согласност!
+kasar-memek	kasar-adult	kasar	true	false	Пичка (вулгарен збор)	memek	memek / teli (Bali вулгарен)			Многу вулгарен израз (исто како англиското „cunt/pussy“). На улица може да донесе тепачка или сериозен срам. НИКОГАШ пред родители!
+kasar-kontol	kasar-adult	kasar	true	false	Кур (вулгарен збор)	kontol	keleng / kontol			Вулгарен израз. Шала само меѓу екстремно блиски машки другари — на секое друго место е груба навреда. НИКОГАШ пред родители!
+kasar-peju	kasar-adult	kasar	true	false	Сперма (уличен 18+ сленг)	peju	peju			Медицинскиот збор е sperma / air mani. peju е улична/безобразна верзија — НИКОГАШ пред родители!
+kasar-jembut	kasar-adult	kasar	true	false	Срамни влакна (честа улична пцовка!)	jembut	jembut / bulun teli			Во Индонезија и Бали често се користи и како случајна пцовка за нервоза (слично на „мајку му!“). НИКОГАШ пред родители!
+kasar-coli	kasar-adult	kasar	true	false	Дркање / мастурбирање (машки сленг)	coli	coli / ngocok			Од „colmek“ (женска верзија) и „coli“ (машка). Само за безобразни 18+ шеги со другари — НИКОГАШ пред родители!
+kasar-sange	kasar-adult	kasar	true	false	Напален/а (сексуално возбуден)	sange	sange / kenceng			Еден од најчестите 18+ сленг зборови низ цела Индонезија. Се кажува на шала меѓу другари или флертувачки во интимен пар — НИКОГАШ пред родители!
+kasar-mesum	kasar-adult	kasar	true	false	Перверзен / „мрсен“ ум	mesum	mesum / pikiran kotor			Прилично смешно кога ќе го фатиш другарот или девојката како мисли двосмислено. Сепак, не пред родители!
+kasar-bokep	kasar-adult	kasar	true	false	Порно / филм за возрасни	bokep	bokep / video biru			Од „bo“ (bokong/blue film) + „kep“. Во Индонезија порното е официјално блокирано (Kominfo), а зборот е синоним за секоја валкана шега. НИКОГАШ пред родители!
+kasar-tete	kasar-adult	kasar	true	false	Цицки / гради (уличен сленг)	tete / susu	nyonyo / susu			СУПЕР ВНИМАНИЕ: „susu“ значи млеко! Кај келнерот „es kopi susu“ е нормално ледено кафе со млеко — само во безобразен контекст значи гради. НИКОГАШ не кажувај „tete/nyonyo“ пред родители!
+kasar-pantat	kasar-adult	kasar	true	false	Газ / задник	pantat / bokong	jit / silit			bokong = помеко. jit (Bali) = уличен збор за газ (смешно со другари, ама не за пред родители!). „Jit ci!“ = буквално „твој газ / мало морген!“
+kasar-kencing	kasar-adult	kasar	true	false	Мочање / да се измочам	kencing / pipis	ngenceh	ngenceh malu		pipis е „културно“ за во ресторан (ВНИМАНИЕ: на балиски „pipis“ значи ПАРИ!!). Затоа на балиски НИКОГАШ не вели „dot pipis“ — ќе мислат дека сакаш пари! Пред родители кажи „ke toilet“.
+kasar-berak	kasar-adult	kasar	true	false	Серење / да одам по голема нужда	berak / boker	meju	meju di WC		berak / meju е грубо (за со другари на смеа). За пред родители или доктор кажи „buang air besar“ (BAB) или „ke belakang“.
+kasar-punyah	kasar-adult	kasar	true	true	Пијан / „тапа пијан“	mabuk / teler	punyah	punyah sajan ci!		mabuk значи и морска/патна мачнина (mabuk perjalanan). На Бали „punyah“ значи чисто „пијан од Arak/Tuak“! Весело за со другари, ама не се фали пред родителите на девојката!
+kasar-goblok	kasar-adult	kasar	true	false	Морон / идиот (остра пцовка)	goblok	goblok / belog			Многу популарна индонезиска пцовка. Шала само меѓу момци додека играат фудбал/игри — кон непознат е тешка навреда. НИКОГАШ пред родители!
+kasar-anjing	kasar-adult	kasar	true	false	Куче / „да ти ебам!“ (најчеста ID пцовка)	anjing!	anjing! / cicing!			Иако значи куче, во Индонезија е еквивалент на „fuck!/shit!“ — извикување при шок и смеа со другари. НИКОГАШ кон странец или пред родители!
+kasar-bangsat	kasar-adult	kasar	true	false	Ѓубре / копиле (груба пцовка)	bangsat	bangsat			Старо значење: стеница (бубачка што цица крв). Денес значи „копиле/ѓубре“. На шала само со најблизок другар — инаку тепачка! НИКОГАШ пред родители!
+kasar-bajingan	kasar-adult	kasar	true	false	Скот / бандит / бараба	bajingan	bajingan			Поостра од bangsat — звучи како од акционен филм или сериозна кавга. НЕ ја користи за шега со луѓе што не ги знаеш добро. НИКОГАШ пред родители!
+kasar-brengsek	kasar-adult	kasar	true	false	Гад / кретен / проклетник	brengsek	brengsek			Често го користат и девојки кога се лути на лош бивш дечко („cowok brengsek“). НИКОГАШ пред родители!
+kasar-tai-kucing	kasar-adult	kasar	true	false	Мачкино гомно / „срање, не вреди ни пет пари!“	tai kucing	tai meng / tai kucing			Комично-груба фраза за некој што збори глупости или ветува празно. Помеко од пцуење на мајка, ама сепак НЕ пред родители!
+kasar-asu	kasar-adult	kasar	true	false	Куче! (јаванска пцовка што се слуша и на Бали)	asu (Jawa)	asu / cicing			Јавански еквивалент на anjing / cicing — многу често го зборат студенти и работници од Јава на Бали. НИКОГАШ пред родители!
+kasar-jancuk	kasar-adult	kasar	true	false	Ебати! / У пичку матер! (јаванско „fuck!“)	jancuk / cok (Jawa)	jancuk (од Јава) / naskeleng			Легендарна пцовка од Источна Јава (Сурабаја) — на Бали ја слушаш постојано по кафулиња. Меѓу другари е братска шега („Еј чок!“), кон странец = кавга! НИКОГАШ пред родители!
+kasar-pelacur	kasar-adult	kasar	true	false	Проститутка / курва (навреда)	pelacur	pelacur / luh lacur			Навреда без простор за шала! Запомни го само пасивно. НИКОГАШ кон никого и НИКОГАШ пред родители!
+kasar-bego	kasar-adult	kasar	true	false	Глуп / тупав (Џакарта/Бали сленг)	bego	bego / belog			Помеко од goblok — се користи постојано меѓу млади со смеење. Кон странец или постар е неучтиво! НИКОГАШ пред родители!
+kasar-sialan	kasar-adult	kasar	true	false	Проклет да е / по ѓаволите!	sialan!	sialan! / lacur!			Средно-груба пцовка (како „damn it!“). OK меѓу другари за малери, ама не пред родители или во храм!
+kasar-kampret	kasar-adult	kasar	true	false	Смрдлив лилјак / „ѓубре едно“ (комична пцовка)	kampret!	kampret!			Буквално: мал лилјак. Доста смешна и „помека“ пцовка за другар што прави бељи — сепак не пред родители!
+kasar-cupu	kasar-adult	kasar	true	false	Нуб / неспособен / „штребер без осет“	cupu	cupu / cemen			Од гејминг и улично пецкање („кукавица/почетник“). Многу безбедно за шала со врсници, само не го кажувај на сериозни луѓе.
+kasar-bacot	kasar-adult	kasar	true	false	Муцка / „јадење гомна“ (премногу зборење)	bacot	bungut gede / bacot			Совршена задевачка реплика кога некој се фали. Агресивно кон непознати — НИКОГАШ пред родители!
+kasar-bacot-lu	kasar-adult	kasar	true	true	Заќути бе! / Затни ја муцката!	bacot lu! / diem lu!	siep ci! / mendep!	mendep ci!		Со насмевка меѓу другари = „ај не замарај!“. Со лут тон = директна провокација за тепачка. НИКОГАШ пред родители!
+kasar-ngomong-tok	kasar-adult	kasar	true	true	Само празни муабети / „лае без врска“	omong doang / ngomong tok	ngomong dogen / bunyi dogen	ngomong gen ci!		Омилено „пецкање“ за другар што цело време вели „ќе дојдам утре“ ама никогаш не доаѓа. Не е екстремно вулгарно, ама е дрско — НИКОГАШ пред родители!
+kasar-bodo-amat	kasar-adult	kasar	true	false	Баш ме брига / ич не ми е гајле!	bodo amat!	sing peduli / bodo amat	masa bodo! / sing rungu!		Буквално: „многу глупо“. Во сленг значи „кур ме боли / баш ми е гајле!“. Урнебесно со другари, дрско со шеф и НИКОГАШ пред родители!

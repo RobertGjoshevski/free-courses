@@ -140,6 +140,50 @@ window.RGSOFT_COURSES = [
     },
   },
   {
+    id: 'indonesian-balinese',
+    title: 'Indonesian & Balinese for Macedonians',
+    subtitle: 'Bahasa Indonesia & Basa Bali (Buleleng & Denpasar) од нула',
+    category: 'Languages',
+    level: 'Absolute Beginner (A0–A1)',
+    status: 'live',
+    url: './courses/indonesian-balinese/',
+    coverImage: './assets/indonesian-balinese-cover.jpg',
+    accent: '#F97316',
+    description:
+      'Complete interactive course for Macedonians learning Bahasa Indonesia and Basa Bali side by side: sounds & phonetics in Cyrillic, Buleleng vs. Denpasar dialects, politeness levels (Alus/Kepara), 700+ searchable vocab entries, 12 hands-on labs, WhatsApp slang, opt-in 18+ Kasar decoder, and random tests.',
+    stats: {
+      modules: 12,
+      lessons: 36,
+      labs: 12,
+      examQuestions: 50,
+    },
+    highlights: [
+      '12 Structured Modules',
+      '700+ ID + Bali Vocab',
+      'Buleleng vs. Denpasar Notes',
+      'Printable Certificate',
+    ],
+    storageKey: 'id_bali_mk_rgsoft_course_progress_v1',
+    ctaLabel: 'Open Course',
+    i18n: {
+      mk: {
+        title: 'Индонезиски и Балиски за Македонци',
+        subtitle: 'Bahasa Indonesia и Basa Bali (Булеленг и Денпасар) од нула',
+        category: 'Јазици',
+        level: 'Апсолутен почетник (A0–A1)',
+        description:
+          'Комплетен интерактивен курс за Македонци што учат индонезиски и балиски јазик паралелно: кирилична фонетика, разлики Булеленг vs. Денпасар, нивоа на учтивост (Alus/Kepara), 700+ зборови и фрази, 12 практични лабови, WhatsApp сленг, опционален 18+ Kasar дел и случајни тестови.',
+        highlights: [
+          '12 структурирани модули',
+          '700+ ID и Bali зборови',
+          'Белешки Булеленг vs. Денпасар',
+          'Сертификат за печатење',
+        ],
+        ctaLabel: 'Отвори го курсот',
+      },
+    },
+  },
+  {
     id: 'more-courses-upcoming',
     title: 'Next Free Course in Development',
     subtitle: 'New practical skills track coming soon',
